@@ -1,0 +1,85 @@
+diff -ruN a/bsnes/sfc/cartridge/save.cpp b/bsnes/sfc/cartridge/save.cpp
+--- a/bsnes/sfc/cartridge/save.cpp	2026-12-08 13:05:09.584865084 -0500
++++ b/bsnes/sfc/cartridge/save.cpp	2026-12-08 13:05:09.588324000 -0500
+@@ -43,10 +43,16 @@
+ 
+ //
+ 
++// --- 16-Bit Den patch (third_party/patches/0002-sram-regions.patch) ---
++// When set, battery-backed memory blocks are reported here instead of being written to disk.
++void (*denSramCollector)(uint8* data, uint size) = nullptr;
++// --- end patch ---
++
+ auto Cartridge::saveMemory(Memory& ram, Markup::Node node) -> void {
+   if(auto memory = game.memory(node)) {
+     if(memory->type == "RAM" && !memory->nonVolatile) return;
+     if(memory->type == "RTC" && !memory->nonVolatile) return;
++    if(denSramCollector) { denSramCollector(ram.data(), ram.size()); return; }  // 16-Bit Den patch
+     if(auto fp = platform->open(pathID(), memory->name(), File::Write)) {
+       fp->write(ram.data(), ram.size());
+     }
+diff -ruN a/bsnes/target-libretro/libretro.cpp b/bsnes/target-libretro/libretro.cpp
+--- a/bsnes/target-libretro/libretro.cpp	2026-12-08 13:05:09.580470039 -0500
++++ b/bsnes/target-libretro/libretro.cpp	2026-12-08 13:05:09.586411086 -0500
+@@ -29,6 +29,11 @@
+ 	}
+ }
+ 
++// --- 16-Bit Den patch (third_party/patches/0002-sram-regions.patch) ---
++// While true, Program::open refuses writes, so "save" only collects memory pointers.
++static bool den_collecting_sram = false;
++// --- end patch ---
++
+ #include "program.cpp"
+ 
+ static string sgb_bios;
+@@ -772,6 +777,37 @@
+ 	return true;
+ }
+ 
++// --- 16-Bit Den patch (third_party/patches/0002-sram-regions.patch) ---
++// Lists every battery-backed memory block (the bytes that go into .srm files) without
++// writing anything. The Android frontend reads them to make sure rewinding never
++// overwrites a newer in-game save on disk.
++namespace SuperFamicom { extern void (*denSramCollector)(uint8* data, uint size); }
++static uint8_t** den_region_data = nullptr;
++static size_t* den_region_sizes = nullptr;
++static unsigned den_region_max = 0;
++static unsigned den_region_count = 0;
++
++extern "C" RETRO_API unsigned retro_bsnes_sram_regions(void** data, size_t* sizes, unsigned max)
++{
++	den_region_data = reinterpret_cast<uint8_t**>(data);
++	den_region_sizes = sizes;
++	den_region_max = max;
++	den_region_count = 0;
++	SuperFamicom::denSramCollector = [](uint8* p, uint n) {
++		if (den_region_count < den_region_max) {
++			den_region_data[den_region_count] = p;
++			den_region_sizes[den_region_count] = n;
++		}
++		den_region_count++;
++	};
++	den_collecting_sram = true;
++	if (emulator->loaded()) emulator->save();
++	den_collecting_sram = false;
++	SuperFamicom::denSramCollector = nullptr;
++	return den_region_count < den_region_max ? den_region_count : den_region_max;
++}
++// --- end patch ---
++
+ // --- 16-Bit Den patch (see third_party/patches/0001-flush-sram.patch) ---
+ // Writes battery-backed cartridge RAM (.srm) to the save directory right now, without
+ // unloading the game. The Android frontend calls this whenever the app pauses or goes to
+diff -ruN a/bsnes/target-libretro/program.cpp b/bsnes/target-libretro/program.cpp
+--- a/bsnes/target-libretro/program.cpp	2026-12-08 13:05:09.581477405 -0500
++++ b/bsnes/target-libretro/program.cpp	2026-12-08 13:05:09.586449307 -0500
+@@ -245,6 +245,8 @@
+ {
+ 	shared_pointer<vfs::file> result;
+ 
++	if (den_collecting_sram && mode == vfs::file::mode::write) return {};  // 16-Bit Den patch 0002
++
+ 	if (name == "ipl.rom" && mode == vfs::file::mode::read) {
+ 		result = vfs::memory::file::open(iplrom, sizeof(iplrom));
+ 	}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8–11 Auto Backup (Google Drive, 25 MB per app).
+     Backed up: battery saves (files/saves) and settings. That's what can't be recreated.
+     Left out: save states and covers (large; would push the app past 25 MB, and then NOTHING
+     is backed up), the library database (its folder permissions don't survive a restore, and
+     rescanning rebuilds it; saves match up again by name), purchase cache, temp ROM copy. -->
+<full-backup-content>
+    <exclude domain="file" path="states/" />
+    <exclude domain="file" path="covers/" />
+    <exclude domain="file" path="patches/" />
+    <exclude domain="database" path="den.db" />
+    <exclude domain="database" path="den.db-shm" />
+    <exclude domain="database" path="den.db-wal" />
+    <exclude domain="database" path="den.db-journal" />
+    <exclude domain="sharedpref" path="entitlements.xml" />
+</full-backup-content>

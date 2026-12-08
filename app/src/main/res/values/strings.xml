@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Working name; change any time before launch (the applicationId stays com.quillandcell.bitden). -->
+    <string name="app_name">16-Bit Den</string>
+</resources>

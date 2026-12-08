@@ -1,0 +1,129 @@
+16-Bit Den - open source notices
+================================
+
+16-Bit Den
+  Copyright (C) 2026 Quill and Cell LLC
+  License: GNU General Public License v3 (see "GNU General Public License v3")
+  Source:  https://github.com/quillandcell-commits/16-bit-den
+  This program comes with ABSOLUTELY NO WARRANTY. It is free software, and you are welcome
+  to redistribute it under the conditions of the GPLv3.
+
+  Den Test Pattern (the built-in homebrew test ROM) was written for this app and is
+  dedicated to the public domain (CC0).
+
+----------------------------------------------------------------------
+bsnes (libretro port) - Super Nintendo emulator core
+  Copyright (C) 2004-2019 byuu, and the bsnes/libretro contributors
+  License: GNU General Public License v3
+  Source:  https://github.com/libretro/bsnes
+           commit 63ee22f7af8f5d1ada295c2c98fd7bf261fa62a7
+  Modified by Quill and Cell LLC (third_party/patches in the app source):
+    0001-flush-sram.patch   - writes battery saves when the app pauses
+    0002-sram-regions.patch - lets the app read battery RAM, so rewinding never
+                              overwrites a newer in-game save
+
+----------------------------------------------------------------------
+libco - C cooperative threading library
+nall  - C++ template library
+ruby  - Hardware abstraction library
+hiro  - User interface library
+
+  Copyright © 2006-2019 byuu
+
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all
+copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+SameBoy (Game Boy core inside bsnes, used for Super Game Boy)
+MIT License
+
+Copyright (c) 2015-2019 Lior Halphon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+libretro API header (libretro.h)
+  Copyright (C) 2010-2018 The RetroArch team
+  License: MIT
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify, merge,
+  publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+  to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+  FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.
+
+----------------------------------------------------------------------
+LZ4 (compresses rewind history)
+  Copyright (c) 2011-2020, Yann Collet. All rights reserved.
+  License: BSD 2-Clause
+  Source:  https://github.com/lz4/lz4 (version 1.10.0, unmodified lib/lz4.c, lib/lz4.h)
+
+  Redistribution and use in source and binary forms, with or without modification, are
+  permitted provided that the following conditions are met:
+  * Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice, this list of
+    conditions and the following disclaimer in the documentation and/or other materials
+    provided with the distribution.
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
+  OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+  COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+  TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+----------------------------------------------------------------------
+Oboe (audio)
+  Copyright 2015-2026 The Android Open Source Project
+  License: Apache License 2.0 (see "Apache License 2.0")
+  Source:  https://github.com/google/oboe (version 1.10.0, built from unmodified source)
+
+----------------------------------------------------------------------
+Android Jetpack libraries (Compose, Material 3, Room, Activity, Lifecycle, Core),
+Kotlin standard library and kotlinx.coroutines
+  Copyright The Android Open Source Project / JetBrains s.r.o.
+  License: Apache License 2.0 (see "Apache License 2.0")
+
+----------------------------------------------------------------------
+"Super Nintendo", "SNES" and "Super Famicom" are trademarks of Nintendo. 16-Bit Den is not
+affiliated with or endorsed by Nintendo. No Nintendo software, BIOS, firmware or artwork is
+included in this app.

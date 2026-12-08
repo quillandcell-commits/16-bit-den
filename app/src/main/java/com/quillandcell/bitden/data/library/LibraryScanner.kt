@@ -1,0 +1,224 @@
+package com.quillandcell.bitden.data.library
+
+import com.quillandcell.bitden.data.db.GameEntity
+import com.quillandcell.bitden.rom.RomFormats
+import com.quillandcell.bitden.rom.RomPayload
+import com.quillandcell.bitden.rom.RomReader
+import com.quillandcell.bitden.rom.SaveNames
+import java.io.IOException
+import java.io.InputStream
+
+/** One file or folder inside a user-granted folder. */
+data class DocEntry(
+    val uri: String,
+    val name: String,
+    val isDirectory: Boolean,
+    val size: Long,
+    val lastModified: Long,
+)
+
+/** A folder tree the scanner can walk. On Android: SafDocumentTree. In tests: a fake. */
+interface DocumentTree {
+    val rootUri: String
+
+    /** @throws IOException if the folder can't be listed (permission lost, SD card removed ...) */
+    fun listChildren(dirUri: String): List<DocEntry>
+
+    fun open(fileUri: String): InputStream
+}
+
+/** What the scanner needs from the database. Blocking calls: always run off the main thread. */
+interface LibraryStore {
+    fun gamesInFolder(folderId: Long): List<GameEntity>
+    /** CRC of the game that already uses [saveName], or null if nobody does. */
+    fun crcOwningSaveName(saveName: String): Long?
+    /** A game the user opened on its own (no folder) with this CRC, if any. */
+    fun singleFileGameWithCrc(crc32: Long): GameEntity?
+    fun upsert(game: GameEntity): Long
+    fun delete(ids: List<Long>)
+    fun markScanned(folderId: Long, time: Long)
+}
+
+data class ScanResult(
+    val found: Int = 0,
+    val added: Int = 0,
+    val updated: Int = 0,
+    val moved: Int = 0,
+    /** Games first opened as single files, now found in this folder (no duplicate entry). */
+    val adopted: Int = 0,
+    val removed: Int = 0,
+    val notGames: Int = 0,
+    /** False if part of the tree couldn't be listed; then nothing was removed. */
+    val complete: Boolean = true,
+    val unreadable: List<String> = emptyList(),
+)
+
+/**
+ * Finds SNES games (.sfc, .smc, .zip) in a folder tree and keeps the library in step with it.
+ *
+ *  * Fast rescans: files whose size and date haven't changed are not opened again.
+ *  * Renamed / moved files keep their library entry (favorite, play time, save) by CRC match.
+ *  * Removed files leave the library, but only after a complete listing: if the SD card is
+ *    out or permission was lost, nothing is deleted.
+ */
+class LibraryScanner(
+    private val store: LibraryStore,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
+    companion object {
+        const val MAX_DEPTH = 8
+        const val MAX_FILES = 20_000
+
+        /** "Chrono Trigger (USA) [!].sfc" -> "Chrono Trigger". Falls back to the full name. */
+        fun displayTitleOf(fileName: String): String {
+            val stem = fileName.substringBeforeLast('.')
+            val cleaned = stem.replace(Regex("\\s*[(\\[][^)\\]]*[)\\]]"), "").replace('_', ' ').trim()
+            return cleaned.ifEmpty { stem }
+        }
+    }
+
+    /** @throws IOException if the folder itself can't be listed (nothing is changed then). */
+    fun scanFolder(folderId: Long, tree: DocumentTree, onProgress: (Int) -> Unit = {}): ScanResult {
+        val (files, complete) = walk(tree)
+        val existing = store.gamesInFolder(folderId)
+        val byUri = existing.associateBy { it.documentUri }
+        val walkedUris = files.mapTo(HashSet()) { it.uri }
+        // Library entries whose file wasn't found: maybe renamed/moved (matched by CRC below).
+        val orphans = existing.filter { it.documentUri !in walkedUris }.toMutableList()
+        val noLongerGames = mutableListOf<Long>()
+        val unreadable = mutableListOf<String>()
+        var added = 0
+        var updated = 0
+        var moved = 0
+        var adopted = 0
+        var notGames = 0
+
+        files.forEachIndexed { index, file ->
+            onProgress(index + 1)
+            val old = byUri[file.uri]
+            if (old != null && old.fileSize == file.size && old.fileLastModified == file.lastModified) return@forEachIndexed
+
+            val payload = try {
+                tree.open(file.uri).use { RomReader.read(it, file.name) }
+            } catch (e: IOException) {
+                unreadable += file.name
+                return@forEachIndexed
+            }
+            val header = payload?.header
+            if (payload == null || header == null) {
+                notGames++
+                if (old != null) noLongerGames += old.id
+                return@forEachIndexed
+            }
+
+            when {
+                old != null -> {
+                    store.upsert(old.withFileInfo(file, payload))
+                    updated++
+                }
+                else -> {
+                    val movedFrom = orphans.firstOrNull { it.crc32 == header.crc32 }
+                    if (movedFrom != null) {
+                        orphans.remove(movedFrom)
+                        store.upsert(movedFrom.withFileInfo(file, payload).copy(documentUri = file.uri))
+                        moved++
+                    } else {
+                        val single = store.singleFileGameWithCrc(header.crc32)
+                        if (single != null) {
+                            // Opened on its own earlier: move it into this folder, keeping its
+                            // favorite, play time and save, instead of listing it twice.
+                            store.upsert(single.withFileInfo(file, payload).copy(folderId = folderId, documentUri = file.uri))
+                            adopted++
+                        } else {
+                            store.upsert(newGame(folderId, file, payload))
+                            added++
+                        }
+                    }
+                }
+            }
+        }
+
+        val toRemove = if (complete) orphans.map { it.id } + noLongerGames else emptyList()
+        if (toRemove.isNotEmpty()) store.delete(toRemove)
+        store.markScanned(folderId, clock())
+        return ScanResult(
+            found = files.size, added = added, updated = updated, moved = moved, adopted = adopted,
+            removed = toRemove.size, notGames = notGames, complete = complete, unreadable = unreadable,
+        )
+    }
+
+    /** Builds the library entry for a game opened on its own (no folder). Null if not a game. */
+    fun identifySingleFile(file: DocEntry, open: () -> InputStream): GameEntity? {
+        val payload = open().use { RomReader.read(it, file.name) } ?: return null
+        if (payload.header == null) return null
+        return newGame(folderId = null, file = file, payload = payload)
+    }
+
+    private fun walk(tree: DocumentTree): Pair<List<DocEntry>, Boolean> {
+        val files = mutableListOf<DocEntry>()
+        var complete = true
+        val stack = ArrayDeque<Pair<String, Int>>()
+        tree.listChildren(tree.rootUri).let { root -> // root failure propagates: abort the scan
+            stack.addAll(root.filter { it.isDirectory && !it.name.startsWith(".") }.map { it.uri to 1 })
+            files += root.filter { !it.isDirectory && !it.name.startsWith(".") && RomFormats.isSupported(it.name) }
+        }
+        while (stack.isNotEmpty() && files.size < MAX_FILES) {
+            val (dir, depth) = stack.removeLast()
+            val children = try {
+                tree.listChildren(dir)
+            } catch (e: IOException) {
+                complete = false
+                continue
+            }
+            for (child in children) {
+                if (child.name.startsWith(".")) continue
+                if (child.isDirectory) {
+                    if (depth < MAX_DEPTH) stack.addLast(child.uri to depth + 1)
+                } else if (RomFormats.isSupported(child.name)) {
+                    files += child
+                }
+            }
+        }
+        if (files.size >= MAX_FILES) complete = false
+        return files.take(MAX_FILES) to complete
+    }
+
+    private fun newGame(folderId: Long?, file: DocEntry, payload: RomPayload): GameEntity {
+        val header = payload.header!!
+        return GameEntity(
+            folderId = folderId,
+            documentUri = file.uri,
+            fileName = file.name,
+            displayTitle = displayTitleOf(file.name),
+            headerTitle = header.title.ifBlank { null },
+            region = header.region.name,
+            mapMode = header.mapMode.name,
+            chip = header.chip.name,
+            romSizeBytes = payload.bytes.size,
+            sramSizeBytes = header.sramSizeBytes,
+            crc32 = header.crc32,
+            saveName = SaveNames.choose(file.name, header.crc32) { store.crcOwningSaveName(it) },
+            fileSize = file.size,
+            fileLastModified = file.lastModified,
+            addedAt = clock(),
+        )
+    }
+
+    /** Refreshes file-derived fields, keeping id, favorite, play time and the save name. */
+    private fun GameEntity.withFileInfo(file: DocEntry, payload: RomPayload): GameEntity {
+        val header = payload.header!!
+        return copy(
+            fileName = file.name,
+            displayTitle = displayTitleOf(file.name),
+            headerTitle = header.title.ifBlank { null },
+            region = header.region.name,
+            mapMode = header.mapMode.name,
+            chip = header.chip.name,
+            romSizeBytes = payload.bytes.size,
+            sramSizeBytes = header.sramSizeBytes,
+            crc32 = header.crc32,
+            fileSize = file.size,
+            fileLastModified = file.lastModified,
+        )
+    }
+}

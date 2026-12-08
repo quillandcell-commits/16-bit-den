@@ -1,0 +1,36 @@
+# Android Studio / Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+core-bsnes/build/
+app/.cxx/
+core-bsnes/.cxx/
+.cxx/
+local.properties
+captures/
+.externalNativeBuild/
+*.iml
+.idea/
+.DS_Store
+*.apk
+*.aab
+
+# Signing keys: never publish these
+*.jks
+*.keystore
+keystore.properties
+
+# Your own games and saves: never commit or publish these
+test-roms/
+*.sfc
+*.smc
+*.srm
+# (the one exception: our own homebrew test ROM)
+!app/src/main/assets/testrom/den_test_pattern.sfc
+
+# Signed release outputs
+app/release/
+
+# Delivery archive
+*.tgz

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window theme only (shown for a split second at launch). Compose draws everything else. -->
+    <style name="Theme.Den" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/den_plum_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

@@ -1,0 +1,19 @@
+--- a/bsnes/target-libretro/libretro.cpp
++++ b/bsnes/target-libretro/libretro.cpp
+@@ -772,6 +772,16 @@
+ 	return true;
+ }
+ 
++// --- 16-Bit Den patch (see third_party/patches/0001-flush-sram.patch) ---
++// Writes battery-backed cartridge RAM (.srm) to the save directory right now, without
++// unloading the game. The Android frontend calls this whenever the app pauses or goes to
++// the background, so RPG progress is never lost if Android kills the process.
++extern "C" RETRO_API void retro_bsnes_flush_sram(void)
++{
++	program->save();
++}
++// --- end patch ---
++
+ RETRO_API void retro_unload_game()
+ {
+ 	program->save();
