@@ -51,11 +51,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,9 +74,9 @@ import androidx.compose.ui.unit.dp
 import com.quillandcell.bitden.R
 import com.quillandcell.bitden.data.db.GameEntity
 import com.quillandcell.bitden.family.DenApp
-import com.quillandcell.bitden.family.DenFamilyDialog
+import com.quillandcell.bitden.den.DenHomeSection
+import com.quillandcell.bitden.den.DenMoreDialog
 import com.quillandcell.bitden.family.DenFamilyFindCard
-import com.quillandcell.bitden.family.DenFamilyRow
 import com.quillandcell.bitden.family.rememberInstalledDens
 import com.quillandcell.bitden.ui.launchSafely
 import com.quillandcell.bitden.ui.library.LibraryUiState
@@ -131,7 +131,7 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
     var patchPicker by rememberSaveable { mutableStateOf(false) }
     var familyDialog by rememberSaveable { mutableStateOf(false) }
     val installedDens = rememberInstalledDens(actions.familyApps)
-    if (familyDialog) DenFamilyDialog(actions.familyApps, installedDens, onDismiss = { familyDialog = false })
+    if (familyDialog) DenMoreDialog(onDismiss = { familyDialog = false })
 
     val backupPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         uri?.let(actions.onBackupAllSaves)
@@ -179,7 +179,7 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                                 }
                                 HorizontalDivider()
                                 if (actions.familyApps.isNotEmpty()) {
-                                    DropdownMenuItem(text = { Text("More Dens") }, onClick = { settingsOpen = false; familyDialog = true })
+                                    DropdownMenuItem(text = { Text("More from the Den") }, onClick = { settingsOpen = false; familyDialog = true })
                                 }
                                 DropdownMenuItem(text = { Text("How it works") }, onClick = { settingsOpen = false; actions.onHowItWorks() })
                                 DropdownMenuItem(text = { Text("Open source licenses") }, onClick = { settingsOpen = false; actions.onLicenses() })
@@ -277,14 +277,8 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                     }
                 }
 
-                if (actions.familyApps.isNotEmpty()) {
-                    item(key = "family") {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            SectionTitle("More from the Den family")
-                            DenFamilyRow(actions.familyApps, installedDens)
-                        }
-                    }
-                }
+                // The shared "More from the Den" section (den/DenFamily.kt), last on the page.
+                item(key = "family") { DenHomeSection() }
             }
         }
     }

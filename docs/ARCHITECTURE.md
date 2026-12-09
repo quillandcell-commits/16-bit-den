@@ -239,3 +239,15 @@ nothing has shipped yet, so the schema was edited in place.
   `referrer=utm_source=<app>&utm_medium=den_family` so Play Console shows where installs came from.
   `<queries>` lists just the four sister packages (Open vs Get). No INTERNET permission needed.
 * When an app goes live: set its `listed = true` in DenFamily.kt and ship that file to the others.
+
+## Shared "More from the Den" section (rc8)
+
+* `den/DenFamily.kt` is the family's shared, View-based file, copied from Cartridge Den with only
+  the package line changed (keep it identical across apps). Its icons are the ten
+  `res/drawable/den_icon_<key>_{bg,fg}.xml` copies, kept from shrinking by `res/raw/keep.xml`.
+* `den/DenFamilyCompose.kt` is 16-Bit Den's glue: `DenHomeSection` (last item on Home, 18 dp top
+  margin), `DenMoreDialog` (⚙ → More from the Den: `settingsRows`, since there's no settings page),
+  `DenAppIcon`, and the `DenFamily.Style` from the theme (surfaceContainerHigh, onSurface,
+  onSurfaceVariant, primary, onPrimary). Rebuilt on every resume so Open / Get it stay current.
+* Still 16-Bit Den's own: `family/` (extension → sister app for the scanner and the "Found N games"
+  card, which now shows the sister app's real icon).
