@@ -1,6 +1,8 @@
 package com.quillandcell.bitden.data.library
 
 import com.quillandcell.bitden.data.db.GameEntity
+import com.quillandcell.bitden.family.DenFamily
+import com.quillandcell.bitden.family.ThisDen
 import com.quillandcell.bitden.rom.RomFormats
 import com.quillandcell.bitden.rom.RomPayload
 import com.quillandcell.bitden.rom.RomReader
@@ -51,6 +53,8 @@ data class ScanResult(
     /** False if part of the tree couldn't be listed; then nothing was removed. */
     val complete: Boolean = true,
     val unreadable: List<String> = emptyList(),
+    /** Files for the other Den apps (package -> count), e.g. .gba files: Cartridge Den. */
+    val otherConsoles: Map<String, Int> = emptyMap(),
 )
 
 /**
@@ -79,7 +83,8 @@ class LibraryScanner(
 
     /** @throws IOException if the folder itself can't be listed (nothing is changed then). */
     fun scanFolder(folderId: Long, tree: DocumentTree, onProgress: (Int) -> Unit = {}): ScanResult {
-        val (files, complete) = walk(tree)
+        val otherConsoles = mutableMapOf<String, Int>()
+        val (files, complete) = walk(tree, otherConsoles)
         val existing = store.gamesInFolder(folderId)
         val byUri = existing.associateBy { it.documentUri }
         val walkedUris = files.mapTo(HashSet()) { it.uri }
@@ -144,6 +149,7 @@ class LibraryScanner(
         return ScanResult(
             found = files.size, added = added, updated = updated, moved = moved, adopted = adopted,
             removed = toRemove.size, notGames = notGames, complete = complete, unreadable = unreadable,
+            otherConsoles = otherConsoles,
         )
     }
 
@@ -154,13 +160,20 @@ class LibraryScanner(
         return newGame(folderId = null, file = file, payload = payload)
     }
 
-    private fun walk(tree: DocumentTree): Pair<List<DocEntry>, Boolean> {
+    /** Counts a file another Den app plays (by extension only: nothing is opened). */
+    private fun countSibling(name: String, into: MutableMap<String, Int>) {
+        DenFamily.siblingFor(name, ThisDen.PACKAGE)?.let { into.merge(it.packageName, 1, Int::plus) }
+    }
+
+    private fun walk(tree: DocumentTree, otherConsoles: MutableMap<String, Int>): Pair<List<DocEntry>, Boolean> {
         val files = mutableListOf<DocEntry>()
         var complete = true
         val stack = ArrayDeque<Pair<String, Int>>()
         tree.listChildren(tree.rootUri).let { root -> // root failure propagates: abort the scan
             stack.addAll(root.filter { it.isDirectory && !it.name.startsWith(".") }.map { it.uri to 1 })
             files += root.filter { !it.isDirectory && !it.name.startsWith(".") && RomFormats.isSupported(it.name) }
+            root.filter { !it.isDirectory && !it.name.startsWith(".") && !RomFormats.isSupported(it.name) }
+                .forEach { countSibling(it.name, otherConsoles) }
         }
         while (stack.isNotEmpty() && files.size < MAX_FILES) {
             val (dir, depth) = stack.removeLast()
@@ -176,6 +189,8 @@ class LibraryScanner(
                     if (depth < MAX_DEPTH) stack.addLast(child.uri to depth + 1)
                 } else if (RomFormats.isSupported(child.name)) {
                     files += child
+                } else {
+                    countSibling(child.name, otherConsoles)
                 }
             }
         }

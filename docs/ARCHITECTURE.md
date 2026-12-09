@@ -225,3 +225,17 @@ nothing has shipped yet, so the schema was edited in place.
 | **4 — Controls** ✅ | real SNES touch overlay (diagonal assist, haptics, opacity, layout editor), controller auto-detect + remapping, hotkeys | comfortable on phone, tablet, foldable and with a Bluetooth pad |
 | **5 — Saves & cheats** ✅ | thumbnail save-state slots, .srm export/import (SAF), Game Genie / PAR manager | saves move to/from PC emulators |
 | **6 — Billing & polish** ✅ | Play Billing 9 Pro unlock (`freemium`) + paid-upfront flavor (`paid`), Pro sheet, restore, debug toggle, R8 rules, store listing, release AAB | ready for Play review |
+
+## Den family cross-links (rc7)
+
+* `family/DenFamily.kt` is identical in every Den app (only its package line differs): the five
+  apps, what each plays (file extensions), badge text and colour, and a `listed` switch per app.
+  Release builds show only listed apps; debug builds show all so the UI can be tested.
+  `family/ThisDen.kt` says which member this app is. No brand names (trademark rules).
+* Home: a "Found N games for <sister app>" card when a complete scan saw files only a sister app
+  plays (counted by extension in `LibraryScanner`, never opened; persisted in GlobalSettings;
+  "Not now" hides it for good), a "More from the Den family" row, and ⚙ → More Dens.
+* Buttons open the sister app if installed, else its Play page (`market://`, web fallback), with
+  `referrer=utm_source=<app>&utm_medium=den_family` so Play Console shows where installs came from.
+  `<queries>` lists just the four sister packages (Open vs Get). No INTERNET permission needed.
+* When an app goes live: set its `listed = true` in DenFamily.kt and ship that file to the others.

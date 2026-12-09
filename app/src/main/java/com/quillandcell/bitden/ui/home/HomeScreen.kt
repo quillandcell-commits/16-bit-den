@@ -73,6 +73,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.quillandcell.bitden.R
 import com.quillandcell.bitden.data.db.GameEntity
+import com.quillandcell.bitden.family.DenApp
+import com.quillandcell.bitden.family.DenFamilyDialog
+import com.quillandcell.bitden.family.DenFamilyFindCard
+import com.quillandcell.bitden.family.DenFamilyRow
+import com.quillandcell.bitden.family.rememberInstalledDens
 import com.quillandcell.bitden.ui.launchSafely
 import com.quillandcell.bitden.ui.library.LibraryUiState
 import com.quillandcell.bitden.ui.library.RecentGameCard
@@ -107,6 +112,11 @@ class HomeActions(
     val onBackupAllSaves: (Uri) -> Unit,
     val onHowItWorks: () -> Unit,
     val onLicenses: () -> Unit,
+    /** The other Den apps to show (listed ones; debug builds show all). */
+    val familyApps: List<DenApp>,
+    /** Sister apps with games found in the player's folders. */
+    val familyFinds: List<Pair<DenApp, Int>>,
+    val onDismissFamilyFind: (DenApp) -> Unit,
 )
 
 /**
@@ -119,6 +129,9 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
     var settingsOpen by remember { mutableStateOf(false) }
     var syncDialog by remember { mutableStateOf(false) }
     var patchPicker by rememberSaveable { mutableStateOf(false) }
+    var familyDialog by rememberSaveable { mutableStateOf(false) }
+    val installedDens = rememberInstalledDens(actions.familyApps)
+    if (familyDialog) DenFamilyDialog(actions.familyApps, installedDens, onDismiss = { familyDialog = false })
 
     val backupPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         uri?.let(actions.onBackupAllSaves)
@@ -165,6 +178,9 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                                     )
                                 }
                                 HorizontalDivider()
+                                if (actions.familyApps.isNotEmpty()) {
+                                    DropdownMenuItem(text = { Text("More Dens") }, onClick = { settingsOpen = false; familyDialog = true })
+                                }
                                 DropdownMenuItem(text = { Text("How it works") }, onClick = { settingsOpen = false; actions.onHowItWorks() })
                                 DropdownMenuItem(text = { Text("Open source licenses") }, onClick = { settingsOpen = false; actions.onLicenses() })
                             }
@@ -210,6 +226,19 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                     }
                 }
 
+                // "Found 14 games for Cartridge Den": the most likely way people discover a sister app.
+                actions.familyFinds.firstOrNull()?.let { (app, count) ->
+                    item(key = "family-find") {
+                        DenFamilyFindCard(
+                            app = app,
+                            count = count,
+                            installed = app.packageName in installedDens,
+                            thisAppName = "16-Bit Den",
+                            onDismiss = { actions.onDismissFamilyFind(app) },
+                        )
+                    }
+                }
+
                 item(key = "tiles") {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -244,6 +273,15 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                                     RecentGameCard(game, onPlay = { actions.onPlay(game) }, onDetails = actions.onOpenLibrary)
                                 }
                             }
+                        }
+                    }
+                }
+
+                if (actions.familyApps.isNotEmpty()) {
+                    item(key = "family") {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            SectionTitle("More from the Den family")
+                            DenFamilyRow(actions.familyApps, installedDens)
                         }
                     }
                 }

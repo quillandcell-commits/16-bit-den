@@ -121,6 +121,16 @@ class GlobalSettings(context: Context) {
         get() = prefs.getBoolean("welcome_seen", false)
         set(v) = prefs.edit { putBoolean("welcome_seen", v) }
 
+    /** Den family: files for sister apps found by the last full scan ("pkg=n;..."). */
+    var familyFound: String
+        get() = prefs.getString("family_found", "") ?: ""
+        set(v) = prefs.edit { putString("family_found", v) }
+
+    /** Den family: "found games for X" notes the player closed. */
+    var familyDismissed: Set<String>
+        get() = prefs.getStringSet("family_dismissed", emptySet())?.toSet() ?: emptySet()
+        set(v) = prefs.edit { putStringSet("family_dismissed", v) }
+
     var layouts: LayoutPair
         get() = LayoutPair.decode(prefs.getString("touch_layout", null))
         set(v) = prefs.edit { putString("touch_layout", v.encode()) }

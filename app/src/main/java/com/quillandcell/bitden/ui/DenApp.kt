@@ -17,6 +17,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.quillandcell.bitden.BuildConfig
 import com.quillandcell.bitden.DenApplication
 import com.quillandcell.bitden.emu.EmulatorState
+import com.quillandcell.bitden.family.DenFamily
+import com.quillandcell.bitden.family.ThisDen
 import com.quillandcell.bitden.ui.emulator.EmulatorScreen
 import com.quillandcell.bitden.ui.home.HomeActions
 import com.quillandcell.bitden.ui.home.HomeScreen
@@ -47,6 +49,8 @@ fun DenApp(app: DenApplication) {
     val proSheetOpen by denVm.proSheetOpen.collectAsStateWithLifecycle()
     val patchVersion by libraryVm.patchVersion.collectAsStateWithLifecycle()
     val syncFolder by libraryVm.syncFolder.collectAsStateWithLifecycle()
+    val familyFinds by libraryVm.familyFinds.collectAsStateWithLifecycle()
+    val familyApps = remember { DenFamily.siblingsOf(ThisDen.PACKAGE, showUnlisted = BuildConfig.DEBUG) }
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     var cameFrom by rememberSaveable { mutableStateOf(Screen.HOME) }
     fun open(next: Screen) { cameFrom = screen; screen = next }
@@ -114,6 +118,9 @@ fun DenApp(app: DenApplication) {
                 onBackupAllSaves = { libraryVm.backupAllSaves(it) },
                 onHowItWorks = denVm::showWelcome,
                 onLicenses = { open(Screen.LICENSES) },
+                familyApps = familyApps,
+                familyFinds = familyFinds,
+                onDismissFamilyFind = libraryVm::dismissFamilyFind,
             ),
         )
         else -> {

@@ -8,6 +8,15 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
 
+    <!-- Den family: lets the home screen tell whether a sister app is installed ("Open" vs "Get").
+         Only these packages are visible to the app; no broad package-visibility permission. -->
+    <queries>
+        <package android:name="com.quillandcell.cartridgeden" />
+        <package android:name="com.quillandcell.dsden" />
+        <package android:name="com.quillandcell.discden" />
+        <package android:name="com.quillandcell.den64" />
+    </queries>
+
     <application
         android:name=".DenApplication"
         android:allowBackup="true"

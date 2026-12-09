@@ -117,6 +117,27 @@ class LibraryScannerTest {
     }
 
     @Test
+    fun countsFilesForTheOtherDenAppsWithoutOpeningThem() {
+        tree.put("Mine.sfc", rom(1))
+        tree.put("Handheld/Pocket Quest.gba", ByteArray(10))
+        tree.put("Handheld/Old/Tiny.GBC", ByteArray(10))
+        tree.put("Discs/Big Adventure.cue", ByteArray(10))
+        tree.put("Discs/Big Adventure.bin", ByteArray(10)) // ambiguous: not counted
+        tree.put("Dual.nds", ByteArray(10))
+        tree.put("Mixed.zip", ByteArray(10))                // archives belong to us (and aren't counted)
+        tree.put(".hidden/Secret.gba", ByteArray(10))
+
+        val result = scanner.scanFolder(1, tree)
+
+        assertEquals(1, result.added)
+        assertEquals(
+            mapOf("com.quillandcell.cartridgeden" to 2, "com.quillandcell.discden" to 1, "com.quillandcell.dsden" to 1),
+            result.otherConsoles,
+        )
+        assertTrue("sister-app files must not be opened", tree.opened.none { it.endsWith(".gba") || it.endsWith(".cue") })
+    }
+
+    @Test
     fun rescanSkipsUnchangedFilesAndKeepsUserData() {
         tree.put("A.sfc", rom(1))
         scanner.scanFolder(1, tree)

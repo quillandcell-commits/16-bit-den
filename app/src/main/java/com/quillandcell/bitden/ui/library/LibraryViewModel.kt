@@ -15,6 +15,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import com.quillandcell.bitden.BuildConfig
+import com.quillandcell.bitden.family.DenApp
+import com.quillandcell.bitden.family.DenFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +43,36 @@ data class LibraryUiState(
 /** Unidirectional data flow for the library: one immutable [state], intent functions below. */
 class LibraryViewModel(private val app: DenApplication) : ViewModel() {
     private val library = app.library
+
+    // ---- Den family: "we found games for a sister app" notes on the home screen ----
+    private val _familyFinds = MutableStateFlow(visibleFinds())
+    /** Sister apps with games waiting in the player's folders, most games first. */
+    val familyFinds: StateFlow<List<Pair<DenApp, Int>>> = _familyFinds.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            library.scanStatus.collect { status ->
+                val found = status.otherConsoles ?: return@collect // only complete scans count
+                app.globalSettings.familyFound = DenFamily.encodeCounts(found)
+                _familyFinds.value = visibleFinds()
+            }
+        }
+    }
+
+    fun dismissFamilyFind(app: DenApp) {
+        this.app.globalSettings.familyDismissed = this.app.globalSettings.familyDismissed + app.packageName
+        _familyFinds.value = visibleFinds()
+    }
+
+    private fun visibleFinds(): List<Pair<DenApp, Int>> {
+        val settings = app.globalSettings
+        return DenFamily.decodeCounts(settings.familyFound)
+            .filterKeys { it !in settings.familyDismissed }
+            .mapNotNull { (pkg, count) ->
+                DenFamily.byPackage(pkg)?.takeIf { it.listed || BuildConfig.DEBUG }?.let { it to count }
+            }
+            .sortedByDescending { it.second }
+    }
     private val query = MutableStateFlow("")
     private val filter = MutableStateFlow(LibraryFilter.ALL)
 

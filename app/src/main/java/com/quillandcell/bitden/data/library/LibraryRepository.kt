@@ -30,6 +30,11 @@ data class ScanStatus(
     /** Folders that couldn't be read on the last scan (permission lost, SD card removed ...). */
     val unreachableFolders: List<String> = emptyList(),
     val lastSummary: String? = null,
+    /**
+     * After a scan that read every folder: files for the other Den apps (package -> count).
+     * Null while scanning, or when a folder couldn't be read (counts would be partial).
+     */
+    val otherConsoles: Map<String, Int>? = null,
 )
 
 /**
@@ -82,6 +87,7 @@ class LibraryRepository(
                 val unreachable = mutableListOf<String>()
                 var added = 0
                 var removed = 0
+                val otherConsoles = mutableMapOf<String, Int>()
                 for (folder in folders) {
                     _scanStatus.update { it.copy(running = true, folderName = folder.displayName, filesChecked = 0) }
                     try {
@@ -92,6 +98,7 @@ class LibraryRepository(
                         }
                         added += result.added
                         removed += result.removed
+                        result.otherConsoles.forEach { (pkg, n) -> otherConsoles.merge(pkg, n, Int::plus) }
                         if (!result.complete) unreachable += folder.displayName
                     } catch (e: IOException) {
                         unreachable += folder.displayName
@@ -103,7 +110,10 @@ class LibraryRepository(
                     if (added > 0) add("$added new game${if (added == 1) "" else "s"}")
                     if (removed > 0) add("$removed removed")
                 }.joinToString(", ").ifEmpty { null }
-                _scanStatus.value = ScanStatus(running = false, unreachableFolders = unreachable, lastSummary = summary)
+                _scanStatus.value = ScanStatus(
+                    running = false, unreachableFolders = unreachable, lastSummary = summary,
+                    otherConsoles = if (unreachable.isEmpty()) otherConsoles else null,
+                )
             }
         }
     }

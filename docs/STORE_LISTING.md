@@ -52,6 +52,8 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > Free software: the app is GPLv3. Full source code is available at
 > github.com/quillandcell-commits/16-bit-den.
 >
+> **Part of the Den family** of emulators from Quill and Cell: no ads, no tracking, bring your own games.
+>
 > 16-Bit Den is not affiliated with, endorsed by, or sponsored by Nintendo. Trademarks belong to
 > their owners.
 
