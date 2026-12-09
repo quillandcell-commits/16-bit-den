@@ -1,0 +1,61 @@
+--- a/bsnes/target-libretro/program.cpp
++++ b/bsnes/target-libretro/program.cpp
+@@ -235,10 +235,30 @@
+ 	delete emulator;
+ }
+ 
++// --- 16-Bit Den patch (see third_party/patches/0003-atomic-saves-and-rtc.patch) ---
++// Battery saves are written to "<name>.srm.tmp" and renamed over "<name>.srm" once complete,
++// so a power cut or a killed app mid-write leaves the previous save intact, never a torn file.
++static vector<string> den_pending_saves;
++
++static auto den_open_save(const string& path, vfs::file::mode mode) -> shared_pointer<vfs::file>
++{
++	if (mode != vfs::file::mode::write) return vfs::fs::file::open(path, mode);
++	den_pending_saves.append(path);
++	return vfs::fs::file::open(string{path, ".tmp"}, mode);
++}
++
++static auto den_commit_saves() -> void
++{
++	for (auto& path : den_pending_saves) ::rename(string{path, ".tmp"}.data(), path.data());
++	den_pending_saves.reset();
++}
++// --- end patch ---
++
+ auto Program::save() -> void
+ {
+ 	if(!emulator->loaded()) return;
+ 	emulator->save();
++	den_commit_saves();  // 16-Bit Den patch 0003: the files are closed by now
+ }
+ 
+ auto Program::open(uint id, string name, vfs::file::mode mode, bool required) -> shared_pointer<vfs::file>
+@@ -558,7 +578,26 @@
+ 		else
+ 			save_path = { base_name.trimRight(suffix, 1L), ".srm" };
+ 
+-		return vfs::fs::file::open(save_path, mode);
++		return den_open_save(save_path, mode);  // 16-Bit Den patch 0003
++	}
++
++	// 16-Bit Den patch 0003: keep the clock of S-RTC / SPC7110 cartridges (Tengai Makyou Zero,
++	// Daikaijuu Monogatari II) in "<name>.rtc" next to the .srm. Upstream drops it, so the
++	// in-game clock restarts every time.
++	if(name == "time.rtc")
++	{
++		string save_path;
++
++		auto suffix = Location::suffix(base_name);
++		auto base = Location::base(base_name.transform("\\", "/"));
++
++		const char *save = nullptr;
++		if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save) && save)
++			save_path = { string(save).transform("\\", "/"), "/", base.trimRight(suffix, 1L), ".rtc" };
++		else
++			save_path = { base_name.trimRight(suffix, 1L), ".rtc" };
++
++		return den_open_save(save_path, mode);
+ 	}
+ 
+ 	return {};

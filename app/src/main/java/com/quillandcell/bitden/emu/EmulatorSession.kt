@@ -201,6 +201,8 @@ class EmulatorSession(
         NativeBridge.nativeSetRewinding(false)
         NativeBridge.nativeSetSpeed(1)
         NativeBridge.nativeSetTurbo(prefs.turboButtons)
+        applyPicture(prefs)
+        applyAudio(prefs)
         currentSaveName = saveName
         applyCheatsLocked(gameId)
         // Auto-resume: continue from slot 0 (the automatic save made when the game was left).
@@ -451,7 +453,27 @@ class EmulatorSession(
             NativeBridge.nativeSetRewindEnabled(prefs.rewindEnabled && entitlements.has(ProFeature.REWIND))
             NativeBridge.nativeSetTurbo(prefs.turboButtons)
         }
+        applyPicture(prefs)
+        applyAudio(prefs)
         _state.update { if (it is EmulatorState.Running) it.copy(prefs = prefs) else it }
+    }
+
+    // The screen tells us which way the phone is held; each orientation has its own placement.
+    @Volatile private var landscape = true
+
+    fun setPictureOrientation(landscape: Boolean) {
+        this.landscape = landscape
+        applyPicture(settingsRepo.global.app)
+    }
+
+    private fun applyPicture(prefs: AppPreferences) {
+        val p = prefs.picture(landscape)
+        NativeBridge.nativeSetPicturePlacement(p.sizePercent, p.position)
+    }
+
+    private fun applyAudio(prefs: AppPreferences) {
+        NativeBridge.nativeSetVolume(prefs.volume)
+        NativeBridge.nativeSetLargeAudioBuffer(prefs.bluetoothAudio)
     }
 
     private fun applyDisplay(d: DisplaySettings) {
@@ -577,6 +599,9 @@ class EmulatorSession(
     fun setPointer(x: Int, y: Int, down: Boolean, buttons: Int) { if (coreReady) NativeBridge.nativeSetPointer(x, y, down, buttons) }
     fun addMouseMotion(dx: Int, dy: Int) { if (coreReady && (dx != 0 || dy != 0)) NativeBridge.nativeAddMouseMotion(dx, dy) }
     fun setMouseButtons(buttons: Int) { if (coreReady) NativeBridge.nativeSetMouseButtons(buttons) }
+
+    /** Shows a short message over the game (snackbar). */
+    fun notify(message: String) { _messages.tryEmit(message) }
 
     // ------------------------------------------------------------------ quick save --------
 

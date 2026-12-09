@@ -9,7 +9,7 @@ Working name **16-Bit Den** (sibling of Cartridge Den and DS Den). Application I
 SNES Emulator/
 ├─ core-bsnes/            GPLv3 emulator core ONLY → libbsnes_libretro.so (no app code)
 │   └─ src/main/cpp/CMakeLists.txt   builds third_party/bsnes (same file list as upstream's Android.mk)
-├─ third_party/bsnes/     vendored libretro/bsnes @ 63ee22f, + patches/0001-flush-sram.patch
+├─ third_party/bsnes/     vendored libretro/bsnes @ 63ee22f, + patches/0001-0003
 ├─ third_party/oboe/      Oboe 1.10.0 source (Apache 2.0), built with add_subdirectory (no Prefab)
 ├─ app/                   the app (Kotlin + Compose) and its own native frontend
 │   ├─ src/main/cpp/frontend/   portable C++ libretro frontend (host-tested)
@@ -164,6 +164,26 @@ nothing has shipped yet, so the schema was edited in place.
   consumed on read. `ui/emulator/TouchAim.kt` maps touches on the picture via the renderer's
   last viewport (`nativeViewport`).
 * **Touch themes** (`ui/emulator/TouchTheme.kt`): Lavender, Midnight, Sunset, Outline.
+* **Archives & formats** (rc4): `.zip` and `.7z` (Apache Commons Compress + XZ for Java; the
+  archive is read into memory, max 64 MB, decoder memory capped at 192 MB) plus `.fig` / `.swc`
+  copier dumps. `cheats/CheatFiles.kt` imports RetroArch, Snes9x/bsnes text and old Snes9x
+  binary `.cht` files.
+
+## 1.0 review fixes (rc5, from competitors' 1-3 star reviews)
+
+* **Picture size & position** (`frontend/picture_rect.h`, pure + host-tested; `PicturePlacement`
+  in settings, one per orientation): size 50-100 %, position top → bottom of the free space. The
+  GL view now fills the screen in both orientations; the renderer places the picture inside it.
+  Portrait default = top (same as before), landscape = centred.
+* **Stretch to fill** (`AspectMode.STRETCH` = 2): whole screen in landscape, full width at 4:3 in
+  portrait; integer scaling ignored.
+* **Sound** (`frontend/audio_gain.h`): game volume (squared curve, applied in the Oboe callback)
+  and "Bluetooth headphones": 8 Oboe bursts instead of 2 and a 128 ms pacing target instead of 64.
+* **Saves**: the host writes the `.srm` within ~5 s of the game changing battery RAM
+  (`LibretroHost::autoFlushSram`, every 300 frames, only when changed, skipped mid-rewind, save
+  guard respected). Core patch 0003 writes saves via `.tmp` + rename, and keeps S-RTC / SPC7110
+  clocks in `<game>.rtc` (upstream dropped them).
+* **First run**: `ui/WelcomeCards.kt` (games folder, Quick Menu, saves); reopen from ⋮ → How it works.
 
 ## Billing & flavors (Phase 6)
 

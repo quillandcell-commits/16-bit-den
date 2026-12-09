@@ -139,6 +139,7 @@ class SnesHeaderTest {
     fun recognisesSupportedFileTypes() {
         assertTrue(RomFormats.isSupported("game.ZIP"))
         assertTrue(RomFormats.isSupported("game.smc"))
-        assertFalse(RomFormats.isSupported("game.7z"))
+        assertTrue(RomFormats.isSupported("game.7z"))
+        assertFalse(RomFormats.isSupported("game.rar"))
     }
 }

@@ -17,7 +17,7 @@ android {
         applicationId = "com.quillandcell.bitden"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 for new apps
-        versionCode = 8
+        versionCode = 10
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -140,6 +140,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.documentfile:documentfile:1.1.0")
+    // .7z game archives (Apache-2.0 and public domain: both GPLv3-compatible). xz is optional in
+    // commons-compress's own build, so it's listed here: it decodes LZMA / LZMA2, 7-Zip's methods.
+    implementation("org.apache.commons:commons-compress:1.28.0")
+    implementation("org.tukaani:xz:1.10")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
     // room-testing (androidTest) needs kotlinx-serialization 1.8.1 while the app classpath

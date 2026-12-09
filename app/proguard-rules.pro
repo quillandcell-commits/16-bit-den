@@ -33,3 +33,13 @@
 # about the purchase flow working in minified builds.
 -keep class com.android.billingclient.api.** { *; }
 -dontwarn com.android.billingclient.**
+
+# .7z support (commons-compress + its commons-io/lang3/codec helpers). Optional formats it can
+# also handle (Brotli, Zstandard, Pack200) need libraries the app doesn't ship and never calls.
+-dontwarn org.brotli.dec.**
+-dontwarn com.github.luben.zstd.**
+-dontwarn org.objectweb.asm.**
+-dontwarn org.osgi.**
+-dontwarn java.beans.**
+-dontwarn java.lang.StackWalker**
+-dontwarn javax.annotation.**

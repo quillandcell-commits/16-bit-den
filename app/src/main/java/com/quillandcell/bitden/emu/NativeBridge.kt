@@ -68,6 +68,12 @@ object NativeBridge {
     @JvmStatic external fun nativeSetAspectMode(mode: Int)
     @JvmStatic external fun nativeSetIntegerScale(enabled: Boolean)
     @JvmStatic external fun nativeSetShader(shader: Int)
+    /** Picture size 50-100 % and position (0 top, 0.5 centre, 1 bottom). Any thread. */
+    @JvmStatic external fun nativeSetPicturePlacement(sizePercent: Int, position: Float)
+
+    // Audio
+    @JvmStatic external fun nativeSetVolume(percent: Int)
+    @JvmStatic external fun nativeSetLargeAudioBuffer(large: Boolean)
 
     // Test helpers (instrumented tests only; the emulation thread must be stopped).
     @JvmStatic external fun nativeRunFramesForTest(count: Int)

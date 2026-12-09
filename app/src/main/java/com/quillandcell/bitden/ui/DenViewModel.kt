@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.quillandcell.bitden.DenApplication
 import com.quillandcell.bitden.billing.StoreState
 import com.quillandcell.bitden.cheats.CheatCodes
+import com.quillandcell.bitden.cheats.CheatFiles
 import com.quillandcell.bitden.data.db.CheatEntity
 import com.quillandcell.bitden.data.db.GameEntity
 import com.quillandcell.bitden.saves.SaveSlot
@@ -149,6 +150,34 @@ class DenViewModel(private val app: DenApplication) : ViewModel() {
         return null
     }
 
+    /** Adds every usable cheat from a RetroArch / Snes9x / bsnes cheat file. */
+    fun importCheats(gameId: Long, source: Uri) = viewModelScope.launch {
+        val result = runCatching {
+            withContext(Dispatchers.IO) {
+                val bytes = app.contentResolver.openInputStream(source)?.use { com.quillandcell.bitden.saves.SaveFiles.readAtMost(it, 1024 * 1024) }
+                    ?: error("Couldn't read that file")
+                val parsed = CheatFiles.parse(bytes)
+                for (e in parsed.entries) {
+                    val format = (CheatCodes.parse(e.code) as CheatCodes.Result.Valid).format
+                    app.database.cheats().upsert(
+                        CheatEntity(gameId = gameId, description = e.description.take(80), code = e.code, format = format, enabled = e.enabled),
+                    )
+                }
+                parsed
+            }
+        }
+        result.onSuccess { r ->
+            session.refreshCheats()
+            session.notify(
+                when {
+                    r.entries.isEmpty() -> "No cheats this app can use were found in that file"
+                    r.skipped > 0 -> "Imported ${r.entries.size} cheats (${r.skipped} skipped: codes for other systems or formats)"
+                    else -> "Imported ${r.entries.size} cheat${if (r.entries.size == 1) "" else "s"}"
+                },
+            )
+        }.onFailure { session.notify("Couldn't import: ${it.message}") }
+    }
+
     fun setCheatEnabled(cheat: CheatEntity, enabled: Boolean) = viewModelScope.launch {
         app.database.cheats().upsert(cheat.copy(enabled = enabled))
         session.refreshCheats()
@@ -168,6 +197,16 @@ class DenViewModel(private val app: DenApplication) : ViewModel() {
     fun setPerGameSettings(enabled: Boolean) = viewModelScope.launch { session.setPerGameSettings(enabled) }
 
     fun updatePrefs(change: (AppPreferences) -> AppPreferences) = viewModelScope.launch { session.updatePrefs(change) }
+    fun setPictureOrientation(landscape: Boolean) = session.setPictureOrientation(landscape)
+
+    // First-run "how it works" cards.
+    private val _welcomeOpen = MutableStateFlow(!app.globalSettings.welcomeSeen)
+    val welcomeOpen: StateFlow<Boolean> = _welcomeOpen.asStateFlow()
+    fun showWelcome() { _welcomeOpen.value = true }
+    fun closeWelcome() {
+        app.globalSettings.welcomeSeen = true
+        _welcomeOpen.value = false
+    }
 
     // ------------------------------------------------------------------ touch -------------
 

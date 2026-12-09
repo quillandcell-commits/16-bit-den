@@ -16,10 +16,12 @@
 #include <vector>
 #include <algorithm>
 
+#include "audio_gain.h"
 #include "audio_ring.h"
 #include "emu_loop.h"
 #include "frame_buffer.h"
 #include "libretro_host.h"
+#include "picture_rect.h"
 #include "rewind_buffer.h"
 
 using namespace den;
@@ -123,6 +125,50 @@ int main(int argc, char** argv) {
     std::remove((saveDir + "/den_test_pattern.srm").c_str());
 
     // ---------------- pure data-structure tests ---------------------------------------------
+    runTest("Picture placement: aspect, integer scale, stretch, size and position", [] {
+        // Landscape 2400x1080, 256x224 frame, 8:7, integer: scale floor(1080/224)=4 -> 1024x896, centred.
+        PictureRect r = computePictureRect(2400, 1080, 256, 224, AspectMode::PixelPerfect8x7, true, 100, 0.5f);
+        CHECK(r.w == 1024 && r.h == 896, "8:7 integer %dx%d", r.w, r.h);
+        CHECK(r.x == 688 && r.top == 92, "centred at %d,%d", r.x, r.top);
+        // Same, against the top and the bottom.
+        CHECK(computePictureRect(2400, 1080, 256, 224, AspectMode::PixelPerfect8x7, true, 100, 0.f).top == 0, "top");
+        CHECK(computePictureRect(2400, 1080, 256, 224, AspectMode::PixelPerfect8x7, true, 100, 1.f).top == 184, "bottom");
+        // 4:3 without integer scaling fills the height.
+        r = computePictureRect(2400, 1080, 256, 224, AspectMode::Crt4x3, false, 100, 0.5f);
+        CHECK(r.h == 1080 && r.w == 1440, "4:3 %dx%d", r.w, r.h);
+        // Stretch: whole screen in landscape, integer scaling ignored.
+        r = computePictureRect(2400, 1080, 256, 224, AspectMode::Stretch, true, 100, 0.5f);
+        CHECK(r.x == 0 && r.top == 0 && r.w == 2400 && r.h == 1080, "stretch landscape %d,%d %dx%d", r.x, r.top, r.w, r.h);
+        // Stretch in portrait: full width, 4:3 tall, at the top by default.
+        r = computePictureRect(1080, 2400, 256, 224, AspectMode::Stretch, false, 100, 0.f);
+        CHECK(r.w == 1080 && r.h == 810 && r.top == 0, "stretch portrait %dx%d top %d", r.w, r.h, r.top);
+        // Portrait 8:7 at the top: same picture the old fixed-size portrait box gave.
+        r = computePictureRect(1080, 2400, 256, 224, AspectMode::PixelPerfect8x7, false, 100, 0.f);
+        CHECK(r.w == 1080 && r.h == 945 && r.top == 0, "portrait 8:7 %dx%d", r.w, r.h);
+        // Size 50 % (and out-of-range values clamp).
+        r = computePictureRect(2400, 1080, 256, 224, AspectMode::Crt4x3, false, 50, 0.5f);
+        CHECK(r.h == 540, "50%% height %d", r.h);
+        CHECK(computePictureRect(2400, 1080, 256, 224, AspectMode::Crt4x3, false, 10, 0.5f).h == 540, "size clamps at 50");
+        CHECK(computePictureRect(2400, 1080, 256, 224, AspectMode::Crt4x3, false, 100, 7.f).top == 0, "full height: no free space");
+        // Hi-res 512x448 frames count as 256x224.
+        r = computePictureRect(2400, 1080, 512, 448, AspectMode::PixelPerfect8x7, true, 100, 0.5f);
+        CHECK(r.w == 1024 && r.h == 896, "hi-res %dx%d", r.w, r.h);
+        CHECK(computePictureRect(0, 0, 256, 224, AspectMode::Crt4x3, false, 100, 0.5f).w == 0, "no surface yet");
+    });
+
+    runTest("Game volume: squared curve, mute, full volume untouched", [] {
+        CHECK(volumeToGainQ15(100) == 32768 && volumeToGainQ15(0) == 0, "ends");
+        CHECK(volumeToGainQ15(50) == 8192, "50%% -> quarter gain, got %d", volumeToGainQ15(50));
+        CHECK(volumeToGainQ15(150) == 32768 && volumeToGainQ15(-3) == 0, "clamped");
+        int16_t s[4] = {1000, -1000, 32767, -32768};
+        applyGainQ15(s, 4, 32768);
+        CHECK(s[0] == 1000 && s[3] == -32768, "100%% must not change samples");
+        applyGainQ15(s, 4, 16384);
+        CHECK(s[0] == 500 && s[1] == -500 && s[2] == 16383 && s[3] == -16384, "half gain %d %d %d %d", s[0], s[1], s[2], s[3]);
+        applyGainQ15(s, 4, 0);
+        CHECK(s[0] == 0 && s[2] == 0, "mute");
+    });
+
     runTest("AudioRing keeps order, pads underruns with silence, drops overflow", [] {
         AudioRing ring(8);
         CHECK(ring.capacityFrames() == 8, "capacity %zu", ring.capacityFrames());
@@ -555,6 +601,26 @@ int main(int argc, char** argv) {
         host.setOption("bsnes_touchscreen_lightgun", "OFF");
         runFrames(host, 3);
         CHECK(host.framesRun() > 0, "core stopped");
+    });
+
+    runTest("AUTO-SAVE: an in-game save reaches the .srm within ~5 s, unchanged RAM isn't rewritten", [&] {
+        const std::string srm = saveDir + "/den_test_pattern.srm";
+        auto diskByte4 = [&]() -> int { std::vector<uint8_t> b; return readFile(srm, b) && b.size() > 4 ? b[4] : -1; };
+        auto memByte4 = [&]() -> int { auto v = host.sramSnapshot(); return v.size() > 4 ? v[4] : -1; };
+        const int period = static_cast<int>(LibretroHost::kAutoFlushFrames);
+        // (The previous test loaded a state, so the save guard keeps the newer save on disk
+        // until the game saves again: disk and memory may differ here, on purpose.)
+        const int before = diskByte4();
+        host.setButtons(0, kPadA); runFrames(host, 2); host.setButtons(0, 0);  // the game saves
+        const int saved = memByte4();
+        CHECK(saved != before, "test needs the save to differ from disk first (%d)", saved);
+        runFrames(host, period + 5);
+        CHECK(diskByte4() == saved, "in-game save not written automatically (disk %d, memory %d)", diskByte4(), saved);
+        std::remove(srm.c_str());
+        runFrames(host, period + 5);                   // nothing changed: no write
+        { std::vector<uint8_t> t; CHECK(!readFile(srm, t), "unchanged battery RAM was written again"); }
+        CHECK(host.flushSram() && diskByte4() == saved, "put the file back");
+        { std::vector<uint8_t> t; CHECK(!readFile(srm + ".tmp", t), "temporary .srm.tmp left behind"); }
     });
 
     runTest("CHEATS: a Pro Action Replay code freezes the frame counter", [&] {

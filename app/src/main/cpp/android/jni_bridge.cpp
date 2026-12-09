@@ -218,7 +218,20 @@ DEN_JNI(void, nativeSurfaceChanged)(JNIEnv*, jobject, jint w, jint h) { renderer
 DEN_JNI(void, nativeDrawFrame)(JNIEnv*, jobject) { renderer().draw(host().frames()); }
 
 DEN_JNI(void, nativeSetAspectMode)(JNIEnv*, jobject, jint mode) {
-    renderer().setAspectMode(mode == 1 ? AspectMode::Crt4x3 : AspectMode::PixelPerfect8x7);
+    renderer().setAspectMode(mode == 2 ? AspectMode::Stretch : mode == 1 ? AspectMode::Crt4x3 : AspectMode::PixelPerfect8x7);
+}
+
+DEN_JNI(void, nativeSetPicturePlacement)(JNIEnv*, jobject, jint sizePercent, jfloat position) {
+    renderer().setPicturePlacement(sizePercent, position);
+}
+
+// ------------------------------------------------------------------------------ audio ----
+DEN_JNI(void, nativeSetVolume)(JNIEnv*, jobject, jint percent) { audioOut().setVolume(percent); }
+
+// Bluetooth headphones: more sound buffered in Oboe and in the ring (pacing target).
+DEN_JNI(void, nativeSetLargeAudioBuffer)(JNIEnv*, jobject, jboolean large) {
+    audioOut().setLargeBuffer(large);
+    loop().setTargetAudioMs(large ? 128 : 64);
 }
 
 DEN_JNI(void, nativeSetIntegerScale)(JNIEnv*, jobject, jboolean on) { renderer().setIntegerScale(on); }

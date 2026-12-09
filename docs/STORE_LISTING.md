@@ -23,6 +23,9 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > touch the picture to aim and fire. Mouse games: slide and tap on the picture. Browse your library
 > with a controller too. Phones, tablets, foldables and handhelds are all supported.
 >
+> **Your files, as they are.** Plays .sfc, .smc, .fig and .swc game files, also inside .zip or .7z
+> archives. Cheat files from RetroArch and Snes9x (.cht) import in one tap.
+>
 > **Translations and ROM hacks.** Add a .ips, .bps or .ups patch to any game and it's applied as the game
 > starts. Your original file is never changed, and the patched game keeps its own saves.
 >
@@ -30,11 +33,13 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > keeps in sync, and battery saves move between your phone, PC and handheld automatically, still with no
 > internet permission in this app.
 >
-> **Your saves, safe.** Battery saves are written automatically and are never overwritten by rewinds
-> or save states. An auto-save keeps your exact spot whenever you leave the app.
+> **Your saves, safe.** In-game saves reach your phone's storage within seconds (written safely, so a
+> dead battery can't corrupt them) and are never overwritten by rewinds or save states. An auto-save
+> keeps your exact spot whenever you leave the app. Clock cartridges keep their time.
 >
 > **Everything included, one price.** No in-app purchases, no subscription. Rewind, 2×/4×
-> fast-forward, CRT and LCD shaders, 8:7 or 4:3 and integer scaling, unlimited save states with
+> fast-forward, CRT and LCD shaders, 8:7, 4:3 or stretch-to-fill and integer scaling, picture size and
+> position for clip-on controllers and foldables, game volume and a Bluetooth-headphones mode, unlimited save states with
 > thumbnails, cheat codes (Game Genie / Pro Action Replay), and .srm export/import and backup for
 > PC emulators.
 >

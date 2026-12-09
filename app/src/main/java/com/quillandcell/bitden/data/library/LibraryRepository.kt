@@ -132,7 +132,7 @@ class LibraryRepository(
         val entry = DocEntry(uri.toString(), name, isDirectory = false, size = size, lastModified = modified)
         val game = scanner.identifySingleFile(entry) {
             resolver.openInputStream(uri) ?: throw IOException("Couldn't open $name")
-        } ?: throw IOException("$name isn't a supported game (.sfc, .smc, or a .zip containing one)")
+        } ?: throw IOException("$name isn't a supported game (.sfc, .smc, .fig, .swc, or a .zip or .7z containing one)")
         val id = db.games().upsertBlocking(game)
         game.copy(id = id)
     }

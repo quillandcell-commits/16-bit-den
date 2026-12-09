@@ -64,6 +64,12 @@ public:
     // since, the write is skipped so the newer save on disk survives (see beginRewind()).
     bool flushSram();
 
+    // Called by runFrame() every few seconds: writes the .srm only if battery RAM changed since
+    // the last write, so an in-game save reaches the disk within seconds, not only on pause.
+    // (Competitor reviews: "my phone died and I lost hours of saves".) Skipped mid-rewind.
+    static constexpr uint64_t kAutoFlushFrames = 300;  // ~5 s at 60 fps
+    void autoFlushSram();
+
     // ---- Rewind save guard ("rewind never eats your save") ----
     // Rewinding restores the whole console, battery RAM included. These two calls bracket a
     // rewind so that the in-game save on disk is never overwritten with an older one.
@@ -144,6 +150,9 @@ private:
 
     // Save guard state (emulation thread only).
     bool guardActive_ = false;
+    bool rewindActive_ = false;
+    uint64_t framesSinceAutoFlush_ = 0;
+    std::vector<uint8_t> lastFlushedSram_;
     std::vector<uint8_t> sramBeforeRewind_;
     std::vector<uint8_t> sramAfterRewind_;
     bool sramUnchangedSinceRewind();

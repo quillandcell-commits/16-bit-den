@@ -124,6 +124,17 @@ Kotlin standard library and kotlinx.coroutines
   License: Apache License 2.0 (see "Apache License 2.0")
 
 ----------------------------------------------------------------------
+Apache Commons Compress, Commons IO, Commons Lang, Commons Codec (opening .7z archives)
+  Copyright The Apache Software Foundation
+  License: Apache License 2.0 (see "Apache License 2.0")
+  Source:  https://commons.apache.org (Compress 1.28.0, unmodified)
+
+XZ for Java (LZMA / LZMA2 decoding for .7z archives)
+  Written by Lasse Collin, Igor Pavlov and others
+  License: public domain / BSD Zero Clause (0BSD)
+  Source:  https://tukaani.org/xz/java.html (version 1.10, unmodified)
+
+----------------------------------------------------------------------
 "Super Nintendo", "SNES" and "Super Famicom" are trademarks of Nintendo. 16-Bit Den is not
 affiliated with or endorsed by Nintendo. No Nintendo software, BIOS, firmware or artwork is
 included in this app.

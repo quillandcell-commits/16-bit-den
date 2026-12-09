@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Quill and Cell LLC. Licensed under the GNU GPL v3 (see LICENSE).
 //
 // Draws the newest emulator frame on a GLSurfaceView, with:
-//   * aspect ratio: 8:7 (square pixels, what the SNES actually renders) or 4:3 (CRT TV shape)
+//   * aspect ratio: 8:7 (square pixels, what the SNES actually renders), 4:3 (CRT TV shape) or Stretch
+//   * picture size and position (see picture_rect.h)
 //   * integer scaling (every SNES pixel is the same size on screen: perfectly crisp)
 //   * shader pack: Pixel-perfect, Sharp Bilinear, Subtle CRT scanlines, LCD grid
 //
@@ -16,10 +17,9 @@
 #include <cstdint>
 
 #include "frame_buffer.h"
+#include "picture_rect.h"
 
 namespace den {
-
-enum class AspectMode : int { PixelPerfect8x7 = 0, Crt4x3 = 1 };
 
 // Values match the Kotlin ShaderMode enum.
 enum class ShaderMode : int { Pixel = 0, SharpBilinear = 1, CrtScanlines = 2, LcdGrid = 3 };
@@ -34,6 +34,11 @@ public:
     void setAspectMode(AspectMode mode) { aspect_.store(mode); }
     void setIntegerScale(bool on) { integerScale_.store(on); }
     void setShader(ShaderMode mode) { shader_.store(mode); }
+    // sizePercent 50-100; position 0 = top, 0.5 = centre, 1 = bottom.
+    void setPicturePlacement(int sizePercent, float position) {
+        sizePercent_.store(sizePercent);
+        position_.store(position);
+    }
 
     // Where the picture was last drawn, in surface pixels from the top-left: x, y, w, h.
     // Any thread (touch aiming for the Super Scope and mouse).
@@ -84,6 +89,8 @@ private:
     std::atomic<AspectMode> aspect_{AspectMode::PixelPerfect8x7};
     std::atomic<bool> integerScale_{true};
     std::atomic<ShaderMode> shader_{ShaderMode::Pixel};
+    std::atomic<int> sizePercent_{100};
+    std::atomic<float> position_{0.5f};
     // Written on the GL thread, read anywhere (see lastViewport).
     std::atomic<uint64_t> viewport_{0};
 };

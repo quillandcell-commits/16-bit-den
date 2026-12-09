@@ -54,7 +54,7 @@ data class ScanResult(
 )
 
 /**
- * Finds SNES games (.sfc, .smc, .zip) in a folder tree and keeps the library in step with it.
+ * Finds SNES games (.sfc, .smc, .fig, .swc, .zip, .7z) in a folder tree and keeps the library in step with it.
  *
  *  * Fast rescans: files whose size and date haven't changed are not opened again.
  *  * Renamed / moved files keep their library entry (favorite, play time, save) by CRC match.

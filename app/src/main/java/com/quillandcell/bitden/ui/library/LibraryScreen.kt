@@ -83,6 +83,8 @@ class LibraryActions(
     val onFilter: (LibraryFilter) -> Unit,
     val onBootTestPattern: () -> Unit,
     val onLicenses: () -> Unit,
+    /** Shows the first-run "how it works" cards again. */
+    val onHowItWorks: () -> Unit,
     // Saves (Phase 5)
     val onContinue: (GameEntity) -> Unit,
     val onStartFresh: (GameEntity) -> Unit,
@@ -178,6 +180,7 @@ fun LibraryScreen(
                         }
                         HorizontalDivider()
                         DropdownMenuItem(text = { Text("Boot the test pattern") }, onClick = { menuOpen = false; actions.onBootTestPattern() })
+                        DropdownMenuItem(text = { Text("How it works") }, onClick = { menuOpen = false; actions.onHowItWorks() })
                         DropdownMenuItem(text = { Text("Open source licenses") }, onClick = { menuOpen = false; actions.onLicenses() })
                     }
                 },
@@ -220,7 +223,7 @@ fun LibraryScreen(
                     !state.hasFolders && state.totalGames == 0 -> item(span = full, key = "empty") { EmptyLibrary(actions) }
                     state.totalGames == 0 && !state.scan.running -> item(span = full, key = "none") {
                         Text(
-                            "No 16-bit games (.sfc, .smc or .zip) found in your folders yet. Pull down to rescan.",
+                            "No 16-bit games (.sfc, .smc, .zip or .7z) found in your folders yet. Pull down to rescan.",
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth().padding(32.dp),
                         )
@@ -306,7 +309,7 @@ private fun EmptyLibrary(actions: LibraryActions) {
         Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(140.dp))
         Text("Welcome to your Den", style = MaterialTheme.typography.headlineSmall)
         Text(
-            "Point the app at the folder where you keep your own 16-bit game files (.sfc, .smc or .zip). " +
+            "Point the app at the folder where you keep your own 16-bit game files (.sfc, .smc, .zip or .7z). " +
                 "No games are included, and nothing is uploaded anywhere.",
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 420.dp),

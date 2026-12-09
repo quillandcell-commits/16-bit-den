@@ -108,7 +108,10 @@ bool LibretroHost::loadGame(const std::string& romPath, std::string& error) {
     framesRun_.store(0);
     romPath_ = romPath;
     guardActive_ = false;
+    rewindActive_ = false;
     gameLoaded_ = true;
+    framesSinceAutoFlush_ = 0;
+    lastFlushedSram_ = sramSnapshot();  // what's on disk (or blank RAM for a new game)
     DEN_LOGI("game loaded: %.3f fps, %.0f Hz audio", avInfo_.timing.fps, avInfo_.timing.sample_rate);
     return true;
 }
@@ -179,6 +182,10 @@ void LibretroHost::runFrame() {
     if (portDevicesPending_.load()) applyPortDevices();
     api_.run();
     framesRun_.fetch_add(1);
+    if (++framesSinceAutoFlush_ >= kAutoFlushFrames) {
+        framesSinceAutoFlush_ = 0;
+        autoFlushSram();
+    }
 }
 
 void LibretroHost::reset() {
@@ -193,6 +200,13 @@ bool LibretroHost::flushSram() {
     }
     api_.bsnes_flush_sram();
     return true;
+}
+
+void LibretroHost::autoFlushSram() {
+    if (!gameLoaded_ || rewindActive_ || !api_.bsnes_flush_sram) return;
+    std::vector<uint8_t> now = sramSnapshot();
+    if (now.empty() || now == lastFlushedSram_) return;
+    if (flushSram()) lastFlushedSram_ = std::move(now);
 }
 
 std::vector<uint8_t> LibretroHost::sramSnapshot() {
@@ -216,11 +230,14 @@ void LibretroHost::beginRewind() {
     if (!gameLoaded_) return;
     flushSram();  // newest progress goes to disk first (respects an earlier guard)
     sramBeforeRewind_ = sramSnapshot();
+    lastFlushedSram_ = sramBeforeRewind_;
+    rewindActive_ = true;
 }
 
 void LibretroHost::endRewind() {
     if (!gameLoaded_) return;
     sramAfterRewind_ = sramSnapshot();
+    rewindActive_ = false;
     // Only guard if this rewind actually changed battery RAM (keeps an earlier guard if so).
     if (sramAfterRewind_ != sramBeforeRewind_) guardActive_ = true;
 }

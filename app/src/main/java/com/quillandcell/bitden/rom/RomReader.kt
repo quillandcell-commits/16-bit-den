@@ -1,5 +1,7 @@
 package com.quillandcell.bitden.rom
 
+import org.apache.commons.compress.archivers.sevenz.SevenZFile
+import org.apache.commons.compress.utils.SeekableInMemoryByteChannel
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -11,7 +13,7 @@ class RomPayload(val romName: String, val bytes: ByteArray) {
 }
 
 /**
- * Reads a .sfc / .smc file, or the first .sfc / .smc inside a .zip, from any stream.
+ * Reads a .sfc / .smc / .fig / .swc file, or the first one inside a .zip or .7z, from any stream.
  * Pure JVM (no Android), shared by the library scanner and the game launcher.
  */
 object RomReader {
@@ -23,10 +25,36 @@ object RomReader {
      */
     fun read(input: InputStream, fileName: String): RomPayload? =
         when (RomFormats.extensionOf(fileName)) {
-            in RomFormats.ARCHIVE_EXTENSIONS -> firstRomInZip(input)
+            "zip" -> firstRomInZip(input)
+            "7z" -> firstRomIn7z(input)
             in RomFormats.ROM_EXTENSIONS -> RomPayload(fileName, readLimited(input))
             else -> null
         }
+
+    private fun firstRomIn7z(input: InputStream): RomPayload? {
+        val archive = readLimited(input, RomFormats.MAX_7Z_BYTES, "That .7z is too large (one game per archive, please)")
+        try {
+            SevenZFile.builder()
+                .setSeekableByteChannel(SeekableInMemoryByteChannel(archive))
+                .setMaxMemoryLimitKiB(RomFormats.MAX_7Z_DECODER_KB)
+                .get()
+                .use { sz ->
+                    for (entry in sz.entries) {
+                        val entryName = entry.name.substringAfterLast('/').substringAfterLast('\\')
+                        if (entry.isDirectory || entryName.startsWith(".") || !RomFormats.isRom(entryName)) continue
+                        if (entry.size > RomFormats.MAX_ROM_BYTES) throw IOException("File is too large to be a 16-bit game")
+                        return RomPayload(entryName, sz.getInputStream(entry).use { readLimited(it) })
+                    }
+                    return null
+                }
+        } catch (e: IOException) {
+            throw e
+        } catch (e: Exception) { // damaged archive, unsupported method, too much memory needed...
+            throw IOException("Couldn't open that .7z (${e.message ?: e.javaClass.simpleName})", e)
+        } catch (e: OutOfMemoryError) {
+            throw IOException("That .7z needs too much memory to open; re-pack it as .zip", e)
+        }
+    }
 
     private fun firstRomInZip(input: InputStream): RomPayload? {
         ZipInputStream(input).use { zip ->
@@ -40,8 +68,12 @@ object RomReader {
         }
     }
 
-    /** Reads at most MAX_ROM_BYTES so a malformed or hostile file can't exhaust memory. */
-    fun readLimited(input: InputStream): ByteArray {
+    /** Reads at most [limit] bytes so a malformed or hostile file can't exhaust memory. */
+    fun readLimited(
+        input: InputStream,
+        limit: Int = RomFormats.MAX_ROM_BYTES,
+        tooLarge: String = "File is too large to be a 16-bit game",
+    ): ByteArray {
         val buffer = ByteArrayOutputStream()
         val chunk = ByteArray(64 * 1024)
         var total = 0
@@ -49,7 +81,7 @@ object RomReader {
             val n = input.read(chunk)
             if (n < 0) break
             total += n
-            if (total > RomFormats.MAX_ROM_BYTES) throw IOException("File is too large to be a 16-bit game")
+            if (total > limit) throw IOException(tooLarge)
             buffer.write(chunk, 0, n)
         }
         return buffer.toByteArray()

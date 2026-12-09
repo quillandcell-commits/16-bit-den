@@ -9,6 +9,7 @@
 #include <memory>
 #include <mutex>
 
+#include "audio_gain.h"
 #include "audio_ring.h"
 
 namespace den {
@@ -24,12 +25,17 @@ public:
     void stop();
     void setPaused(bool paused);
     bool active() const { return active_.load(); }
+    // Game volume, 0-100 %.
+    void setVolume(int percent) { gainQ15_.store(volumeToGainQ15(percent)); }
+    // Extra buffering for Bluetooth headphones: a bit more delay, no crackle.
+    void setLargeBuffer(bool large);
 
     oboe::DataCallbackResult onAudioReady(oboe::AudioStream* stream, void* audioData, int32_t numFrames) override;
     void onErrorAfterClose(oboe::AudioStream* stream, oboe::Result error) override;
 
 private:
     bool openLocked();
+    void applyBufferSize(oboe::AudioStream& stream);
 
     AudioRing& ring_;
     std::mutex mutex_;
@@ -38,6 +44,8 @@ private:
     std::atomic<bool> active_{false};
     std::atomic<bool> wanted_{false};
     std::atomic<bool> paused_{false};
+    std::atomic<int32_t> gainQ15_{32768};
+    std::atomic<bool> largeBuffer_{false};
 };
 
 }  // namespace den

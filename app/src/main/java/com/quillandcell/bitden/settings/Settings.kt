@@ -42,7 +42,17 @@ data class AppPreferences(
     val turboButtons: Int = 0,
     /** Colour style of the touch controls (TouchTheme name). */
     val touchTheme: String = "LAVENDER",
-)
+    val pictureLandscape: PicturePlacement = PicturePlacement.LANDSCAPE_DEFAULT,
+    val picturePortrait: PicturePlacement = PicturePlacement.PORTRAIT_DEFAULT,
+    /** Game volume, 0-100 %. */
+    val volume: Int = 100,
+    /** Extra audio buffering for Bluetooth headphones (a little more delay, no crackle). */
+    val bluetoothAudio: Boolean = false,
+) {
+    fun picture(landscape: Boolean): PicturePlacement = if (landscape) pictureLandscape else picturePortrait
+    fun withPicture(landscape: Boolean, p: PicturePlacement): AppPreferences =
+        if (landscape) copy(pictureLandscape = p) else copy(picturePortrait = p)
+}
 
 /** Everything the emulator screen needs for one game, already resolved. */
 data class GameSettings(
@@ -84,6 +94,10 @@ class GlobalSettings(context: Context) {
             toggleShoulders = prefs.getBoolean("toggle_shoulders", false),
             turboButtons = prefs.getInt("turbo_buttons", 0),
             touchTheme = prefs.getString("touch_theme", null) ?: "LAVENDER",
+            pictureLandscape = PicturePlacement.decode(prefs.getString("picture_landscape", null), PicturePlacement.LANDSCAPE_DEFAULT),
+            picturePortrait = PicturePlacement.decode(prefs.getString("picture_portrait", null), PicturePlacement.PORTRAIT_DEFAULT),
+            volume = prefs.getInt("volume", 100).coerceIn(0, 100),
+            bluetoothAudio = prefs.getBoolean("bluetooth_audio", false),
         )
         set(v) = prefs.edit {
             putBoolean("rewind", v.rewindEnabled)
@@ -96,7 +110,16 @@ class GlobalSettings(context: Context) {
             putBoolean("toggle_shoulders", v.toggleShoulders)
             putInt("turbo_buttons", v.turboButtons)
             putString("touch_theme", v.touchTheme)
+            putString("picture_landscape", v.pictureLandscape.encode())
+            putString("picture_portrait", v.picturePortrait.encode())
+            putInt("volume", v.volume)
+            putBoolean("bluetooth_audio", v.bluetoothAudio)
         }
+
+    /** The first-run "how it works" cards have been seen (or skipped). */
+    var welcomeSeen: Boolean
+        get() = prefs.getBoolean("welcome_seen", false)
+        set(v) = prefs.edit { putBoolean("welcome_seen", v) }
 
     var layouts: LayoutPair
         get() = LayoutPair.decode(prefs.getString("touch_layout", null))

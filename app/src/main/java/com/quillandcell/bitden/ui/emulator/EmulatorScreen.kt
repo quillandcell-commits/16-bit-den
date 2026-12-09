@@ -8,10 +8,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -45,7 +43,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.quillandcell.bitden.emu.AspectMode
 import com.quillandcell.bitden.emu.EmulatorState
 import com.quillandcell.bitden.emu.EmulatorSurfaceView
 import com.quillandcell.bitden.input.ControlId
@@ -70,6 +67,7 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
     var controllerSetup by remember { mutableStateOf(false) }
     var saveStatesOpen by remember { mutableStateOf(false) }
     var cheatsOpen by remember { mutableStateOf(false) }
+    var isLandscape by remember { mutableStateOf(true) }
     val proOpen by vm.proSheetOpen.collectAsStateWithLifecycle()
     val aim = remember { TouchAim(vm) }
     val snackbar = remember { SnackbarHostState() }
@@ -111,19 +109,19 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
             // A Bluetooth/USB controller hides the touch controls (Quick Menu can keep them on).
             val touchVisible = !controllerConnected || running.prefs.touchWithController
 
-            // The picture. Portrait: across the top. Landscape: centred, full height.
+            // The picture fills the screen's view; the renderer sizes and places it inside (aspect,
+            // integer scaling, and the size/position the player picked for this orientation).
+            // Defaults: portrait across the top, controls below; landscape centred, full height.
             val cutout = WindowInsets.displayCutout
             val trackView = Modifier.onGloballyPositioned { aim.gameViewOrigin = it.positionInRoot() }
+            LaunchedEffect(landscape) { isLandscape = landscape; vm.setPictureOrientation(landscape) }
             if (landscape) {
                 GameView(Modifier.fillMaxSize().windowInsetsPadding(cutout).then(trackView))
             } else {
-                val aspect = pictureAspect(running)
                 GameView(
                     Modifier
                         .windowInsetsPadding(cutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                        .fillMaxWidth()
-                        .aspectRatio(aspect)
-                        .align(Alignment.TopCenter)
+                        .fillMaxSize()
                         .then(trackView),
                 )
             }
@@ -203,6 +201,7 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
                 onUseFrameAsCover = { vm.useCurrentFrameAsCover() },
                 onUpgrade = { menuOpen = false; vm.openPro() },
             ),
+            landscape = isLandscape,
         )
     }
     if (controllerSetup) {
@@ -214,15 +213,6 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
     val cheatGameId = running?.gameId
     if (cheatsOpen && cheatGameId != null) {
         CheatsSheet(cheatGameId, vm, onClose = { cheatsOpen = false })
-    }
-}
-
-/** Width / height of the picture as shown (8:7 square pixels or 4:3 TV; 224 or 239 lines). */
-private fun pictureAspect(state: EmulatorState.Running): Float {
-    val lines = if (state.display.cropOverscan) 224f else 239f
-    return when (state.display.aspect) {
-        AspectMode.PIXEL_PERFECT_8_7 -> 256f / lines
-        AspectMode.CRT_4_3 -> 4f / 3f
     }
 }
 

@@ -34,3 +34,10 @@ app/release/
 
 # Delivery archive
 *.tgz
+
+# Release-build leftovers from Android Studio's signing wizard
+app/*/release/
+*.dm
+
+# Files set aside to delete by hand
+_to_delete/

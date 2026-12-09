@@ -208,18 +208,12 @@ void GlRenderer::onSurfaceChanged(int width, int height) {
 }
 
 void GlRenderer::computeViewport(int frameW, int frameH, int& x, int& y, int& w, int& h) const {
-    // Logical SNES resolution: hi-res (512 wide) and interlaced (448+ tall) frames are 2x.
-    const double logicalW = frameW > 256 ? frameW / 2.0 : frameW;
-    const double logicalH = frameH > 240 ? frameH / 2.0 : frameH;
-    const double displayW = aspect_.load() == AspectMode::Crt4x3 ? logicalH * 4.0 / 3.0 : logicalW;
-    const double displayH = logicalH;
-
-    double scale = std::min(surfaceW_ / displayW, surfaceH_ / displayH);
-    if (integerScale_.load() && scale >= 1.0) scale = std::floor(scale);
-    w = static_cast<int>(std::lround(displayW * scale));
-    h = static_cast<int>(std::lround(displayH * scale));
-    x = (surfaceW_ - w) / 2;
-    y = (surfaceH_ - h) / 2;
+    const PictureRect r = computePictureRect(surfaceW_, surfaceH_, frameW, frameH, aspect_.load(), integerScale_.load(),
+                                             sizePercent_.load(), position_.load());
+    x = r.x;
+    w = r.w;
+    h = r.h;
+    y = surfaceH_ - (r.top + r.h);  // GL counts y from the bottom
 }
 
 void GlRenderer::upload(const Frame& f) {

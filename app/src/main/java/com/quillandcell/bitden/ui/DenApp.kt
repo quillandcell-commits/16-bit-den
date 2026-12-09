@@ -100,6 +100,7 @@ fun DenApp(app: DenApplication) {
                 onFilter = libraryVm::setFilter,
                 onBootTestPattern = denVm::bootTestPattern,
                 onLicenses = { screen = Screen.LICENSES },
+                onHowItWorks = denVm::showWelcome,
                 onContinue = { denVm.playGame(it, resume = true) },
                 onStartFresh = { denVm.playGame(it, resume = false) },
                 hasAutoSave = libraryVm::hasAutoSave,
@@ -123,6 +124,12 @@ fun DenApp(app: DenApplication) {
                 onStopSync = libraryVm::stopSync,
             ),
         )
+    }
+
+    // First launch: three short cards (games, menu, saves). Reopen from the library's ⋮ menu.
+    val welcomeOpen by denVm.welcomeOpen.collectAsStateWithLifecycle()
+    if (welcomeOpen && !inGame) {
+        WelcomeCards(onDone = denVm::closeWelcome)
     }
 
     // Drawn last so it sits above the library or the game (which stays paused while it's open).

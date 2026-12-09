@@ -8,7 +8,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.platform.LocalContext
+import com.quillandcell.bitden.ui.launchSafely
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +50,10 @@ fun CheatsSheet(gameId: Long, vm: DenViewModel, onClose: () -> Unit) {
     var code by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { vm.importCheats(gameId, it) }
+    }
 
     fun openEditor(cheat: CheatEntity?) {
         editing = cheat
@@ -78,7 +87,10 @@ fun CheatsSheet(gameId: Long, vm: DenViewModel, onClose: () -> Unit) {
                     TextButton(onClick = { adding = false }) { Text("Cancel") }
                 }
             } else {
-                Button(onClick = { openEditor(null) }) { Text("Add a cheat") }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { openEditor(null) }) { Text("Add a cheat") }
+                    OutlinedButton(onClick = { importPicker.launchSafely(arrayOf("*/*"), context) }) { Text("Import .cht file") }
+                }
             }
             HorizontalDivider()
             if (cheats.isEmpty()) {

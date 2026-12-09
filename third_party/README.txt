@@ -7,7 +7,9 @@ The bsnes emulator source (libretro port), GPLv3.
   Included:  bsnes/ (minus the standalone desktop UI, target-bsnes), libco/, nall/, licenses.
   Patched:   patches/0001-flush-sram.patch   (writes .srm on pause)
              patches/0002-sram-regions.patch (lists battery RAM for the rewind save guard)
-             Both are already applied to the copy here.
+             patches/0003-atomic-saves-and-rtc.patch (.srm written via .tmp + rename; keeps
+                                                     the S-RTC / SPC7110 clock in <game>.rtc)
+             All three are already applied to the copy here.
 
 It must stay in the project: the app is built from it, and GPLv3 requires it to be included
 when you publish the app's source code.

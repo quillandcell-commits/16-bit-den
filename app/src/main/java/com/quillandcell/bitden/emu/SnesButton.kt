@@ -14,6 +14,8 @@ enum class SnesButton(val bit: Int) {
 enum class AspectMode(val nativeValue: Int, val label: String) {
     PIXEL_PERFECT_8_7(0, "8:7 pixel-perfect"),
     CRT_4_3(1, "4:3 TV"),
+    /** Fills the whole screen in landscape (pixels get stretched); full width at 4:3 in portrait. */
+    STRETCH(2, "Stretch to fill"),
 }
 
 /** Picture filters understood by the native renderer (gl_renderer.cpp, same order). */

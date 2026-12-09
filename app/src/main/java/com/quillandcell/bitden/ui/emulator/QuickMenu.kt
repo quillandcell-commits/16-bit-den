@@ -19,8 +19,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,6 +34,8 @@ import com.quillandcell.bitden.emu.ShaderMode
 import com.quillandcell.bitden.input.Controller
 import com.quillandcell.bitden.input.PadBits
 import com.quillandcell.bitden.input.PortDevice
+import com.quillandcell.bitden.settings.PicturePlacement
+import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -60,6 +64,8 @@ fun QuickMenu(
     controllers: List<Controller>,
     vm: com.quillandcell.bitden.ui.DenViewModel,
     actions: QuickMenuActions,
+    /** Which way the phone is held: picture size/position are kept separately for each. */
+    landscape: Boolean,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val d = state.display
@@ -148,17 +154,74 @@ fun QuickMenu(
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AspectMode.entries.forEach { mode ->
                     FilterChip(selected = d.aspect == mode, onClick = { vm.updateDisplay { it.copy(aspect = mode) } }, label = { Text(mode.label) })
                 }
             }
-            SettingSwitch("Integer scaling", "Every console pixel the same size (may leave black borders)", d.integerScale) { on ->
+            if (d.aspect == AspectMode.STRETCH) {
+                Text(
+                    "Fills the whole screen in landscape. Pixels get stretched, so circles look a little wide.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            SettingSwitch(
+                "Integer scaling",
+                if (d.aspect == AspectMode.STRETCH) "Not used with Stretch to fill" else "Every console pixel the same size (may leave black borders)",
+                d.integerScale,
+            ) { on ->
                 vm.updateDisplay { it.copy(integerScale = on) }
+            }
+            val placement = p.picture(landscape)
+            val where = if (landscape) "landscape" else "portrait"
+            Text("Picture size ($where): ${placement.sizePercent}%", style = MaterialTheme.typography.bodyLarge)
+            Slider(
+                value = placement.sizePercent.toFloat(),
+                onValueChange = { v ->
+                    val size = (v / 5f).roundToInt() * 5
+                    vm.updatePrefs { it.withPicture(landscape, it.picture(landscape).copy(sizePercent = size.coerceIn(50, 100))) }
+                },
+                valueRange = 50f..100f,
+                steps = 9,
+            )
+            Text("Picture position ($where)", style = MaterialTheme.typography.bodyLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Top", style = MaterialTheme.typography.bodySmall)
+                Slider(
+                    value = placement.position,
+                    onValueChange = { v -> vm.updatePrefs { it.withPicture(landscape, it.picture(landscape).copy(position = v)) } },
+                    valueRange = 0f..1f,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                )
+                Text("Bottom", style = MaterialTheme.typography.bodySmall)
+            }
+            Text(
+                "Moves the picture up or down when it doesn't fill the screen. Handy with clip-on controllers and foldables.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val defaults = if (landscape) PicturePlacement.LANDSCAPE_DEFAULT else PicturePlacement.PORTRAIT_DEFAULT
+            if (placement != defaults) {
+                TextButton(onClick = { vm.updatePrefs { it.withPicture(landscape, defaults) } }) { Text("Reset size and position") }
             }
             SettingSwitch("Crop overscan", "Hide the empty strips above and below the picture", d.cropOverscan) { on ->
                 vm.updateDisplay { it.copy(cropOverscan = on) }
             }
+
+            // ------------------------------------------------------------ sound
+            Section("Sound")
+            Text("Game volume: ${p.volume}%", style = MaterialTheme.typography.bodyLarge)
+            Slider(
+                value = p.volume.toFloat(),
+                onValueChange = { v -> vm.updatePrefs { it.copy(volume = v.roundToInt().coerceIn(0, 100)) } },
+                valueRange = 0f..100f,
+            )
+            SettingSwitch(
+                "Bluetooth headphones",
+                "Buffers a little more sound so wireless audio doesn't crackle or skip. Adds a few hundredths of a second of delay.",
+                p.bluetoothAudio,
+            ) { on -> vm.updatePrefs { it.copy(bluetoothAudio = on) } }
 
             // ------------------------------------------------------------ controls
             Section("Controls")

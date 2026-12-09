@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Quill and Cell LLC. Licensed under the GNU GPL v3 (see LICENSE).
 #include "audio_output.h"
 
+#include <algorithm>
+
 #include "den_log.h"
 
 namespace den {
@@ -12,6 +14,24 @@ bool AudioOutput::start(int sampleRate) {
     wanted_.store(true);
     if (stream_) return active_.load();
     return openLocked();
+}
+
+// Two bursts of buffering: low latency, still safe against glitches on most devices. Bluetooth
+// headphones take audio in big uneven gulps, so "large" keeps eight bursts (capped by the stream).
+static void applyBufferSizeFor(oboe::AudioStream& stream, bool large) {
+    const int32_t burst = stream.getFramesPerBurst();
+    int32_t frames = burst * (large ? 8 : 2);
+    const int32_t capacity = stream.getBufferCapacityInFrames();
+    if (capacity > 0) frames = std::min(frames, capacity);
+    stream.setBufferSizeInFrames(frames);
+}
+
+void AudioOutput::applyBufferSize(oboe::AudioStream& stream) { applyBufferSizeFor(stream, largeBuffer_.load()); }
+
+void AudioOutput::setLargeBuffer(bool large) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    largeBuffer_.store(large);
+    if (stream_) applyBufferSize(*stream_);
 }
 
 bool AudioOutput::openLocked() {
@@ -35,8 +55,7 @@ bool AudioOutput::openLocked() {
         active_.store(false);
         return false;
     }
-    // Two bursts of buffering: low latency, still safe against glitches on most devices.
-    stream->setBufferSizeInFrames(stream->getFramesPerBurst() * 2);
+    applyBufferSize(*stream);
     result = paused_.load() ? oboe::Result::OK : stream->requestStart();
     if (result != oboe::Result::OK) {
         DEN_LOGE("audio: requestStart failed: %s", oboe::convertToText(result));
@@ -76,7 +95,9 @@ void AudioOutput::setPaused(bool paused) {
 }
 
 oboe::DataCallbackResult AudioOutput::onAudioReady(oboe::AudioStream*, void* audioData, int32_t numFrames) {
-    ring_.read(static_cast<int16_t*>(audioData), static_cast<size_t>(numFrames));
+    auto* out = static_cast<int16_t*>(audioData);
+    ring_.read(out, static_cast<size_t>(numFrames));
+    applyGainQ15(out, static_cast<size_t>(numFrames) * 2, gainQ15_.load(std::memory_order_relaxed));
     return oboe::DataCallbackResult::Continue;
 }
 
