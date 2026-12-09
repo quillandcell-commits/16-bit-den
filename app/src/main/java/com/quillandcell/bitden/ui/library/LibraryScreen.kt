@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MoreVert
@@ -73,6 +74,8 @@ import java.util.Date
 
 /** Everything the library screen can ask for. Keeps the composables free of ViewModels. */
 class LibraryActions(
+    /** Back to the home screen. */
+    val onBack: () -> Unit,
     val onAddFolder: () -> Unit,
     val onOpenSingleFile: () -> Unit,
     val onManageFolders: () -> Unit,
@@ -143,7 +146,10 @@ fun LibraryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("16-Bit Den") },
+                title = { Text("My library") },
+                navigationIcon = {
+                    IconButton(onClick = actions.onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Home") }
+                },
                 actions = {
                     IconButton(onClick = actions.onAddFolder) { Icon(Icons.Filled.Add, contentDescription = "Add a game folder") }
                     IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
@@ -418,7 +424,7 @@ private fun GameDetailsSheet(
 }
 
 @Composable
-private fun SyncDialog(folder: String?, onPick: () -> Unit, onSyncNow: () -> Unit, onStop: () -> Unit, onDismiss: () -> Unit) {
+internal fun SyncDialog(folder: String?, onPick: () -> Unit, onSyncNow: () -> Unit, onStop: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Save sync folder") },

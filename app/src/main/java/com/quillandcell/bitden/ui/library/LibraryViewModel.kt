@@ -15,13 +15,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class LibraryFilter { ALL, FAVORITES }
 
 data class LibraryUiState(
     val loading: Boolean = true,
     val games: List<GameEntity> = emptyList(),
+    /** Every game, ignoring the library's search and Favorites filter (home screen pickers). */
+    val allGames: List<GameEntity> = emptyList(),
     val recent: List<GameEntity> = emptyList(),
     val totalGames: Int = 0,
     val folders: List<FolderWithCount> = emptyList(),
@@ -57,7 +61,7 @@ class LibraryViewModel(private val app: DenApplication) : ViewModel() {
                     (it.headerTitle?.contains(needle, ignoreCase = true) ?: false)
             }
         LibraryUiState(
-            loading = false, games = shown, recent = recent, totalGames = games.size,
+            loading = false, games = shown, allGames = games, recent = recent, totalGames = games.size,
             folders = folders, query = q, filter = f, scan = scan,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryUiState())
@@ -81,6 +85,10 @@ class LibraryViewModel(private val app: DenApplication) : ViewModel() {
     fun hasBatterySave(game: GameEntity) = app.saveFiles.hasSrm(app.saveNameFor(game))
 
     suspend fun hasAutoSave(game: GameEntity) = app.saveStates.hasAutoSave(app.saveNameFor(game))
+
+    /** The auto-save's thumbnail: the picture of where the player left off (home screen). */
+    suspend fun resumePicture(game: GameEntity): java.io.File? =
+        withContext(Dispatchers.IO) { app.saveStates.autoThumbnail(app.saveNameFor(game)) }
 
     // ---- patches (fan translations / ROM hacks) ----
 

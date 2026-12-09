@@ -43,6 +43,10 @@ class SaveStateStore(private val context: Context) {
             .sortedBy { it.slot }
     }
 
+    /** The auto-save's thumbnail, if both it and its state exist. Call off the main thread. */
+    fun autoThumbnail(saveName: String): File? =
+        thumbFile(saveName, SaveSlot.AUTO_SLOT).takeIf { it.exists() && stateFile(saveName, SaveSlot.AUTO_SLOT).exists() }
+
     suspend fun hasAutoSave(saveName: String): Boolean = withContext(Dispatchers.IO) { stateFile(saveName, SaveSlot.AUTO_SLOT).exists() }
 
     /** The slot "Save to a new slot" should use. */

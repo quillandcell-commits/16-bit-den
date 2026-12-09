@@ -18,6 +18,8 @@ import com.quillandcell.bitden.BuildConfig
 import com.quillandcell.bitden.DenApplication
 import com.quillandcell.bitden.emu.EmulatorState
 import com.quillandcell.bitden.ui.emulator.EmulatorScreen
+import com.quillandcell.bitden.ui.home.HomeActions
+import com.quillandcell.bitden.ui.home.HomeScreen
 import com.quillandcell.bitden.ui.library.FoldersScreen
 import com.quillandcell.bitden.ui.library.LibraryActions
 import com.quillandcell.bitden.ui.library.LibraryScreen
@@ -25,10 +27,11 @@ import com.quillandcell.bitden.ui.library.LibraryViewModel
 import com.quillandcell.bitden.ui.licenses.LicensesScreen
 import com.quillandcell.bitden.ui.pro.ProUpgradeSheet
 
-private enum class Screen { LIBRARY, FOLDERS, LICENSES }
+private enum class Screen { HOME, LIBRARY, FOLDERS, LICENSES }
 
 /**
- * App shell: library ⇄ folders ⇄ licenses, with the emulator shown whenever a game is loaded.
+ * App shell: home → library / folders / licenses, with the emulator shown whenever a game is
+ * loaded. Folders and licenses go back to whichever screen opened them.
  * Back gestures go through BackHandler, so they take part in Android's predictive back.
  */
 @Composable
@@ -44,7 +47,9 @@ fun DenApp(app: DenApplication) {
     val proSheetOpen by denVm.proSheetOpen.collectAsStateWithLifecycle()
     val patchVersion by libraryVm.patchVersion.collectAsStateWithLifecycle()
     val syncFolder by libraryVm.syncFolder.collectAsStateWithLifecycle()
-    var screen by rememberSaveable { mutableStateOf(Screen.LIBRARY) }
+    var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+    var cameFrom by rememberSaveable { mutableStateOf(Screen.HOME) }
+    fun open(next: Screen) { cameFrom = screen; screen = next }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
 
@@ -72,58 +77,87 @@ fun DenApp(app: DenApplication) {
     when {
         inGame -> EmulatorScreen(state = emuState, vm = denVm) // Back opens its Quick Menu
         screen == Screen.FOLDERS -> {
-            BackHandler { screen = Screen.LIBRARY }
+            BackHandler { screen = cameFrom }
             FoldersScreen(
                 folders = library.folders,
                 scanning = library.scan.running,
-                onBack = { screen = Screen.LIBRARY },
+                onBack = { screen = cameFrom },
                 onAddFolder = { folderPicker.launchSafely(null, context, "the folder picker") },
                 onRescan = libraryVm::rescan,
                 onRemove = { libraryVm.removeFolder(it) },
             )
         }
         screen == Screen.LICENSES -> {
-            BackHandler { screen = Screen.LIBRARY }
-            LicensesScreen(onBack = { screen = Screen.LIBRARY })
+            BackHandler { screen = cameFrom }
+            LicensesScreen(onBack = { screen = cameFrom })
         }
-        else -> LibraryScreen(
+        screen == Screen.HOME -> HomeScreen(
             state = library,
             snackbar = snackbar,
-            actions = LibraryActions(
-                onAddFolder = { folderPicker.launchSafely(null, context, "the folder picker") },
+            actions = HomeActions(
+                onOpenLibrary = { open(Screen.LIBRARY) },
+                onAddGames = { folderPicker.launchSafely(null, context, "the folder picker") },
                 onOpenSingleFile = { filePicker.launchSafely(arrayOf("*/*"), context) },
-                onManageFolders = { screen = Screen.FOLDERS },
+                onManageFolders = { open(Screen.FOLDERS) },
                 onRescan = libraryVm::rescan,
+                onResume = { denVm.playGame(it, resume = true) },
                 onPlay = { denVm.playGame(it) }, // follows the Auto-resume setting
-                onToggleFavorite = { libraryVm.toggleFavorite(it) },
-                onQuery = libraryVm::setQuery,
-                onFilter = libraryVm::setFilter,
-                onBootTestPattern = denVm::bootTestPattern,
-                onLicenses = { screen = Screen.LICENSES },
-                onHowItWorks = denVm::showWelcome,
-                onContinue = { denVm.playGame(it, resume = true) },
-                onStartFresh = { denVm.playGame(it, resume = false) },
                 hasAutoSave = libraryVm::hasAutoSave,
-                hasBatterySave = libraryVm::hasBatterySave,
-                canExportSaves = isPro, // read from the flow so the screen updates the moment Pro unlocks
-                onExportSrm = { game, uri -> libraryVm.exportSrm(game, uri) },
-                onImportSrm = { game, uri -> libraryVm.importSrm(game, uri) },
-                onBackupAllSaves = { libraryVm.backupAllSaves(it) },
-                onClearCover = { libraryVm.clearCover(it) },
-                isPro = isPro,
-                sellsPro = denVm.sellsPro,
-                onGoPro = denVm::openPro,
-                onDebugTogglePro = if (BuildConfig.DEBUG) denVm::debugCyclePro else null,
-                patchName = libraryVm::patchName,
-                patchVersion = patchVersion,
+                resumePicture = libraryVm::resumePicture,
+                patchName = { libraryVm.patchName(it) },
                 onSetPatch = { game, uri -> libraryVm.setPatch(game, uri) },
-                onRemovePatch = { libraryVm.removePatch(it) },
                 syncFolderName = syncFolder,
                 onPickSyncFolder = { libraryVm.setSyncFolder(it) },
                 onSyncNow = libraryVm::syncNow,
                 onStopSync = libraryVm::stopSync,
+                canExportSaves = isPro,
+                onBackupAllSaves = { libraryVm.backupAllSaves(it) },
+                onHowItWorks = denVm::showWelcome,
+                onLicenses = { open(Screen.LICENSES) },
             ),
         )
+        else -> {
+            BackHandler { screen = Screen.HOME }
+            LibraryScreen(
+                state = library,
+                snackbar = snackbar,
+                actions = LibraryActions(
+                    onBack = { screen = Screen.HOME },
+                    onAddFolder = { folderPicker.launchSafely(null, context, "the folder picker") },
+                    onOpenSingleFile = { filePicker.launchSafely(arrayOf("*/*"), context) },
+                    onManageFolders = { open(Screen.FOLDERS) },
+                    onRescan = libraryVm::rescan,
+                    onPlay = { denVm.playGame(it) }, // follows the Auto-resume setting
+                    onToggleFavorite = { libraryVm.toggleFavorite(it) },
+                    onQuery = libraryVm::setQuery,
+                    onFilter = libraryVm::setFilter,
+                    onBootTestPattern = denVm::bootTestPattern,
+                    onLicenses = { open(Screen.LICENSES) },
+                    onHowItWorks = denVm::showWelcome,
+                    onContinue = { denVm.playGame(it, resume = true) },
+                    onStartFresh = { denVm.playGame(it, resume = false) },
+                    hasAutoSave = libraryVm::hasAutoSave,
+                    hasBatterySave = libraryVm::hasBatterySave,
+                    canExportSaves = isPro, // read from the flow so the screen updates the moment Pro unlocks
+                    onExportSrm = { game, uri -> libraryVm.exportSrm(game, uri) },
+                    onImportSrm = { game, uri -> libraryVm.importSrm(game, uri) },
+                    onBackupAllSaves = { libraryVm.backupAllSaves(it) },
+                    onClearCover = { libraryVm.clearCover(it) },
+                    isPro = isPro,
+                    sellsPro = denVm.sellsPro,
+                    onGoPro = denVm::openPro,
+                    onDebugTogglePro = if (BuildConfig.DEBUG) denVm::debugCyclePro else null,
+                    patchName = libraryVm::patchName,
+                    patchVersion = patchVersion,
+                    onSetPatch = { game, uri -> libraryVm.setPatch(game, uri) },
+                    onRemovePatch = { libraryVm.removePatch(it) },
+                    syncFolderName = syncFolder,
+                    onPickSyncFolder = { libraryVm.setSyncFolder(it) },
+                    onSyncNow = libraryVm::syncNow,
+                    onStopSync = libraryVm::stopSync,
+                ),
+            )
+        }
     }
 
     // First launch: three short cards (games, menu, saves). Reopen from the library's ⋮ menu.

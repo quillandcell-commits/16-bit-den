@@ -26,6 +26,12 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = Plum,
     onBackground = Cream,
     onSurface = Cream,
+    // Cards, tiles, menus, sheets and dialogs: plum steps instead of Material's default greys.
+    surfaceContainerLowest = Color(0xFF150C27),
+    surfaceContainerLow = Color(0xFF1F1435),
+    surfaceContainer = Color(0xFF261A40),
+    surfaceContainerHigh = Color(0xFF2D2049),
+    surfaceContainerHighest = Color(0xFF352753),
 )
 
 private val LightColors = lightColorScheme(

@@ -21,7 +21,8 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > buttons, tap-to-hold L / R and four colour styles. Bluetooth and USB controllers are detected and can be
 > remapped, with quick-save / quick-load buttons, 2 players, or up to 5 with the multitap. Light-gun games:
 > touch the picture to aim and fire. Mouse games: slide and tap on the picture. Browse your library
-> with a controller too. Phones, tablets, foldables and handhelds are all supported.
+> with a controller too, and the home screen puts the game you played last one tap away, right where you
+> left off. Phones, tablets, foldables and handhelds are all supported.
 >
 > **Your files, as they are.** Plays .sfc, .smc, .fig and .swc game files, also inside .zip or .7z
 > archives. Cheat files from RetroArch and Snes9x (.cht) import in one tap.

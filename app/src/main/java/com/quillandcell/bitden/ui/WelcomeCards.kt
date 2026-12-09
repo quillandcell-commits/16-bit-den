@@ -31,9 +31,9 @@ internal data class WelcomePage(val title: String, val body: String)
 internal val WELCOME_PAGES = listOf(
     WelcomePage(
         "Bring your own games",
-        "16-Bit Den doesn't come with games. Tap \"Choose my games folder\" and pick the folder where you keep " +
+        "16-Bit Den doesn't come with games. Tap \"Choose my games folder\" (or Add games) and pick the folder where you keep " +
             "your own game files (.sfc, .smc, .zip or .7z). Pick the folder itself, not a file inside it.\n\n" +
-            "Added more games later? Open the ⋮ menu and tap Rescan folders.",
+            "Added more games later? Tap ⚙ on the home screen, then Rescan folders.",
     ),
     WelcomePage(
         "Playing",
@@ -46,8 +46,8 @@ internal val WELCOME_PAGES = listOf(
         "Your saves are safe",
         "When a game saves, 16-Bit Den writes it to your phone within seconds, and Auto-save keeps your exact spot " +
             "whenever you leave or swipe the app away.\n\n" +
-            "Press and hold a game for its details: export its save (.srm) to use on a PC or another phone. " +
-            "The ⋮ menu can also keep every save copied to a folder you choose.",
+            "In My library, press and hold a game for its details: export its save (.srm) to use on a PC or another phone. " +
+            "Save sync on the home screen can also keep every save copied to a folder you choose.",
     ),
 )
 

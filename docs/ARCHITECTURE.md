@@ -183,7 +183,17 @@ nothing has shipped yet, so the schema was edited in place.
   (`LibretroHost::autoFlushSram`, every 300 frames, only when changed, skipped mid-rewind, save
   guard respected). Core patch 0003 writes saves via `.tmp` + rename, and keeps S-RTC / SPC7110
   clocks in `<game>.rtc` (upstream dropped them).
-* **First run**: `ui/WelcomeCards.kt` (games folder, Quick Menu, saves); reopen from ⋮ → How it works.
+* **First run**: `ui/WelcomeCards.kt` (games folder, Quick Menu, saves); reopen from ⚙ → How it works.
+
+## Home screen (rc6)
+
+* `ui/home/HomeScreen.kt` is the start screen (`Screen.HOME`): header with greeting and a ⚙ menu
+  (folders, rescan, single file, backup, how it works, licenses); a Continue playing card for the
+  game played last, showing the auto-save thumbnail (`SaveStateStore.autoThumbnail`), else the
+  player's cover, else the gradient, with Resume (from the auto-save) or Play; four tiles (My
+  library, Add games, ROM hacks = choose game then patch file, Save sync); Recently played row.
+* The library is one level down (back arrow / Back → home). Folders and licenses return to
+  whichever screen opened them. Dark theme now sets the `surfaceContainer*` roles to plum.
 
 ## Billing & flavors (Phase 6)
 
