@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.quillandcell.bitden.den.DenAppIcon
@@ -87,8 +88,11 @@ fun DenFamilyFindCard(app: DenApp, count: Int, installed: Boolean, thisAppName: 
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { openDenApp(context, app) }) { Text(if (installed) "Open ${app.name}" else "Get ${app.name}") }
+                // Stacked so long app names never squeeze the buttons on narrow phones.
+                Column {
+                    Button(onClick = { openDenApp(context, app) }) {
+                        Text(if (installed) "Open ${app.name}" else "Get ${app.name}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                     TextButton(onClick = onDismiss) { Text("Not now") }
                 }
             }

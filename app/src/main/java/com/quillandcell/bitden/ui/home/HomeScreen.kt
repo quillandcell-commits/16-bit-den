@@ -419,9 +419,13 @@ private fun StartCard(title: String, body: String, button: String, onClick: () -
         Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onClick) { Text(button) }
-                secondary?.let { (label, action) -> OutlinedButton(onClick = action) { Text(label) } }
+            // Stacked, full width: side by side, the second button got squeezed to one letter per line
+            // on phones (long labels, large font sizes).
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(button, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                secondary?.let { (label, action) ->
+                    OutlinedButton(onClick = action, modifier = Modifier.fillMaxWidth()) { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                }
             }
         }
     }
