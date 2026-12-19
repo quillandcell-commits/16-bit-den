@@ -4,15 +4,15 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 
 ## Listing text
 
-**App name (30):** `16-Bit Den: Retro Emulator`
+**App name (30):** `16-Bit Den Retro Game Emulator` (exactly 30; no console names in the title)
 
 **Short description (80):**
-`Accurate 16-bit console emulator. Bring your own games. No ads, no tracking.`
+`Accurate 16-bit retro emulator: rewind, save states, cheats & ROM hacks. No ads.`
 
 **Full description:**
 
-> 16-Bit Den plays your own 16-bit console game files with near-perfect accuracy, powered by the
-> open-source bsnes engine.
+> 16-Bit Den is a retro game emulator that plays the SNES game files you own with near-perfect accuracy,
+> powered by the open-source bsnes engine.
 >
 > **Accurate.** Built on bsnes, one of the most accurate engines available, including enhancement chips such as
 > Super FX, SA-1, DSP and Cx4.

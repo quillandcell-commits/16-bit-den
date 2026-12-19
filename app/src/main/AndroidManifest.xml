@@ -15,6 +15,8 @@
         <package android:name="com.quillandcell.dsden" />
         <package android:name="com.quillandcell.discden" />
         <package android:name="com.quillandcell.den64" />
+        <package android:name="com.quillandcell.megaden" />
+        <package android:name="com.quillandcell.eightbitden" />
     </queries>
 
     <application

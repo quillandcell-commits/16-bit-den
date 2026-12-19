@@ -35,6 +35,8 @@ class DenFamilyTest {
         assertEquals("com.quillandcell.cartridgeden", DenFamily.siblingFor("Quest (USA).GBA", self)?.packageName)
         assertEquals("com.quillandcell.discden", DenFamily.siblingFor("Disc 1.cue", self)?.packageName)
         assertEquals("com.quillandcell.den64", DenFamily.siblingFor("kart.z64", self)?.packageName)
+        assertEquals("com.quillandcell.megaden", DenFamily.siblingFor("Sonic.md", self)?.packageName)
+        assertEquals("com.quillandcell.eightbitden", DenFamily.siblingFor("Zelda.nes", self)?.packageName)
         assertNull(DenFamily.siblingFor("Chrono.sfc", self)) // our own files
         assertNull(DenFamily.siblingFor("game.zip", self))
         assertNull(DenFamily.siblingFor("README", self))

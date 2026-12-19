@@ -44,7 +44,7 @@ object DenFamily {
             tagline = "Plays your .nds dual-screen games",
             color = 0xFF3D5A9E,
             extensions = setOf("nds", "dsi"),
-            listed = false,
+            listed = true,
         ),
         DenApp(
             packageName = "com.quillandcell.bitden",
@@ -53,7 +53,7 @@ object DenFamily {
             tagline = "Plays your 16-bit .sfc and .smc games",
             color = 0xFF6A4FB8,
             extensions = setOf("sfc", "smc", "fig", "swc"),
-            listed = false,
+            listed = true,
         ),
         DenApp(
             packageName = "com.quillandcell.discden",
@@ -62,7 +62,7 @@ object DenFamily {
             tagline = "Plays your 32-bit disc games (.cue, .chd, .pbp)",
             color = 0xFF8E4A5E,
             extensions = setOf("cue", "chd", "pbp", "ccd", "m3u"),
-            listed = false,
+            listed = true,
         ),
         DenApp(
             packageName = "com.quillandcell.den64",
@@ -71,7 +71,25 @@ object DenFamily {
             tagline = "Plays your 64-bit .z64, .n64 and .v64 games",
             color = 0xFFB0702A,
             extensions = setOf("z64", "n64", "v64"),
-            listed = false,
+            listed = true,
+        ),
+        DenApp(
+            packageName = "com.quillandcell.megaden",
+            name = "Mega Den",
+            badge = "16-bit",
+            tagline = "Plays your .md, .gen and .smd games",
+            color = 0xFF2F6FB0,
+            extensions = setOf("md", "gen", "smd"),
+            listed = true,
+        ),
+        DenApp(
+            packageName = "com.quillandcell.eightbitden",
+            name = "8-Bit Den",
+            badge = "8-bit",
+            tagline = "Plays your .nes, .fds and .unf games",
+            color = 0xFFB23A3A,
+            extensions = setOf("nes", "fds", "unf", "unif"),
+            listed = true,
         ),
     )
 
