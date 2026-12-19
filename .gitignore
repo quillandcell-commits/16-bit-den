@@ -41,3 +41,7 @@ app/*/release/
 
 # Files set aside to delete by hand
 _to_delete/
+
+# Store screenshot shoot: raw captures, logs and the runner queue (finals live in store-assets/screenshots/store)
+store-assets/screenshots/raw/
+store-assets/shoot/queue/

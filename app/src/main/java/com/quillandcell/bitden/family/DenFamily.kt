@@ -35,7 +35,7 @@ object DenFamily {
             tagline = "Plays your .gba, .gbc and .gb games",
             color = 0xFF2E7D6B,
             extensions = setOf("gba", "gbc", "gb", "sgb"),
-            listed = false,
+            listed = true,
         ),
         DenApp(
             packageName = "com.quillandcell.dsden",

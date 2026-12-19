@@ -1,0 +1,21 @@
+cheats = 5
+
+cheat0_desc = "Infinite lives"
+cheat0_code = "7E00D209"
+cheat0_enable = true
+
+cheat1_desc = "Max coins"
+cheat1_code = "7E00D463"
+cheat1_enable = true
+
+cheat2_desc = "Moon jump"
+cheat2_code = "7E00E101+7E00E200"
+cheat2_enable = false
+
+cheat3_desc = "Start in the Dusk Woods"
+cheat3_code = "7E00C002"
+cheat3_enable = false
+
+cheat4_desc = "Never lose a heart"
+cheat4_code = "7E00D303"
+cheat4_enable = true

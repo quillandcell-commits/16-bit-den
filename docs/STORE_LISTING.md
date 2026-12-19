@@ -41,7 +41,7 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > **Everything included, one price.** No in-app purchases, no subscription. Rewind, 2×/4×
 > fast-forward, CRT and LCD shaders, 8:7, 4:3 or stretch-to-fill and integer scaling, picture size and
 > position for clip-on controllers and foldables, game volume and a Bluetooth-headphones mode, unlimited save states with
-> thumbnails, cheat codes (Game Genie / Pro Action Replay), and .srm export/import and backup for
+> thumbnails, cheat codes (type them in or import .cht files), and .srm export/import and backup for
 > PC emulators.
 >
 > **No ads. No tracking. No account.** Nothing leaves your phone.
@@ -73,7 +73,7 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 * **Ads:** "No, my app does not contain ads."
 * **Target audience:** 13+ (do not select under-13; avoids Families policy).
 * **App access:** no login. Every feature is reachable without special access.
-* **Privacy policy URL:** https://quillandcell.com/privacy/16-bit-den/ (page: `docs/privacy-16-bit-den.html`).
+* **Privacy policy URL:** https://quillandcell.com/16-bit-den/privacy/ (page: `docs/privacy-16-bit-den.html`).
 
 ## In-app product (freemium flavor only — NOT used: v1.0 ships the paid edition)
 1. Upload a signed `bundleFreemiumRelease` AAB to the **Internal testing** track first (products can't be created until
@@ -97,3 +97,10 @@ bsnes is GPLv3. The **freemium** flavor links Google's proprietary Play Billing 
 Many GPL apps on Play do this, but whether it fits GPLv3's "system library"/aggregation rules is debated,
 and the bsnes authors have not granted a linking exception. The **paid** flavor contains no proprietary SDK at all
 and has no such question. **Decision (Dec 8, 2026): v1.0 ships the paid edition (`bundlePaidRelease`).**
+
+## Release notes (paste into Play Console → "What's new in this version")
+
+### 1.0.1 (versionCode 16)
+Added a link to Cartridge Den, our emulator for your .gba, .gbc and .gb games.
+Save-state pictures now fill their cards, and the Home screen tiles no longer cut off their names.
+
