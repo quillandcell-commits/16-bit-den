@@ -7,7 +7,14 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 **App name (30):** `16-Bit Den Retro Game Emulator` (exactly 30; no console names in the title)
 
 **Short description (80):**
-`Accurate 16-bit retro emulator: rewind, save states, cheats & ROM hacks. No ads.`
+`Accurate 16-bit retro emulator with rewind, save states, cheats and ROM hacks.`
+
+> Rule: no "no ads", "free", "sale", price or "limited time" wording in the title or short description
+> (Play flags it as promotional). "No ads" is fine in the full description.
+>
+> Translations: the listing also exists in 13 languages (es-419, es-US, es-ES, pt-BR, fr, de, it, ja, ko, id, tr, pl),
+> filled via Play Console > Store listing > Import a file. Any change to the English listing must be
+> re-translated and re-imported for all 13.
 
 **Full description:**
 
