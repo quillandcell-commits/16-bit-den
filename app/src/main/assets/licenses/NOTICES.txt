@@ -12,6 +12,22 @@
   dedicated to the public domain (CC0).
 
 ----------------------------------------------------------------------
+Game name list for cover art (assets/covers/snes_nointro.gzdata)
+  CRC32 -> game name table derived from libretro-database
+  (metadat/no-intro, "Nintendo - Super Nintendo Entertainment System.dat",
+  version 2026.11.14), itself based on No-Intro data.
+  License: Creative Commons Attribution-ShareAlike 4.0 International
+           https://creativecommons.org/licenses/by-sa/4.0/
+  Source:  https://github.com/libretro/libretro-database
+  Changes: reduced to CRC32 and game name; the table is shared under the same license.
+
+Cover art downloads (optional, off until the player says yes)
+  Box art pictures are not part of this app. When "Download cover art" is on, they are
+  fetched one by one from the libretro-thumbnails collection
+  (https://github.com/libretro-thumbnails) and kept on the device. Those pictures belong
+  to their respective owners.
+
+----------------------------------------------------------------------
 bsnes (libretro port) - Super Nintendo emulator core
   Copyright (C) 2004-2019 byuu, and the bsnes/libretro contributors
   License: GNU General Public License v3

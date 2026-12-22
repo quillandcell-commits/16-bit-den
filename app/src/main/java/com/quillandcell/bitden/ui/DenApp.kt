@@ -22,6 +22,8 @@ import com.quillandcell.bitden.family.ThisDen
 import com.quillandcell.bitden.ui.emulator.EmulatorScreen
 import com.quillandcell.bitden.ui.home.HomeActions
 import com.quillandcell.bitden.ui.home.HomeScreen
+import com.quillandcell.bitden.ui.library.CoverArtPrompt
+import com.quillandcell.bitden.ui.library.CoverArtSettingsDialog
 import com.quillandcell.bitden.ui.library.FoldersScreen
 import com.quillandcell.bitden.ui.library.LibraryActions
 import com.quillandcell.bitden.ui.library.LibraryScreen
@@ -121,6 +123,7 @@ fun DenApp(app: DenApplication) {
                 familyApps = familyApps,
                 familyFinds = familyFinds,
                 onDismissFamilyFind = libraryVm::dismissFamilyFind,
+                onCoverSettings = libraryVm::openCoverSettings,
             ),
         )
         else -> {
@@ -138,6 +141,10 @@ fun DenApp(app: DenApplication) {
                     onToggleFavorite = { libraryVm.toggleFavorite(it) },
                     onQuery = libraryVm::setQuery,
                     onFilter = libraryVm::setFilter,
+                    onSort = libraryVm::setSort,
+                    onView = libraryVm::setView,
+                    onSetCover = { game, uri -> libraryVm.setCover(game, uri) },
+                    onCoverSettings = libraryVm::openCoverSettings,
                     onBootTestPattern = denVm::bootTestPattern,
                     onLicenses = { open(Screen.LICENSES) },
                     onHowItWorks = denVm::showWelcome,
@@ -171,6 +178,25 @@ fun DenApp(app: DenApplication) {
     val welcomeOpen by denVm.welcomeOpen.collectAsStateWithLifecycle()
     if (welcomeOpen && !inGame) {
         WelcomeCards(onDone = denVm::closeWelcome)
+    }
+
+    // Cover art: asked once (after the welcome cards), and the Cover art settings dialog.
+    val coverPrompt by libraryVm.coverPromptOpen.collectAsStateWithLifecycle()
+    val coverSettings by libraryVm.coverSettingsOpen.collectAsStateWithLifecycle()
+    val coverDownloadOn by libraryVm.coverDownloadOn.collectAsStateWithLifecycle()
+    val coverProgress by libraryVm.coverProgress.collectAsStateWithLifecycle()
+    if (coverPrompt && !welcomeOpen && !inGame) {
+        CoverArtPrompt(onAnswer = libraryVm::answerCoverPrompt)
+    } else if (coverSettings && !inGame) {
+        CoverArtSettingsDialog(
+            downloadOn = coverDownloadOn,
+            progress = coverProgress,
+            cacheBytes = libraryVm::coverCacheBytes,
+            onDownloadChange = libraryVm::setCoverDownload,
+            onRefresh = libraryVm::refreshCovers,
+            onClearCache = { libraryVm.clearCoverCache() },
+            onDismiss = libraryVm::closeCoverSettings,
+        )
     }
 
     // Drawn last so it sits above the library or the game (which stays paused while it's open).

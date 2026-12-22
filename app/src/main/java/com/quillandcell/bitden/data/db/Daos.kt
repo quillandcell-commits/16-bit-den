@@ -61,6 +61,9 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE id = :id")
     suspend fun get(id: Long): GameEntity?
 
+    @Query("SELECT * FROM games")
+    suspend fun all(): List<GameEntity>
+
     @Query("SELECT * FROM games WHERE document_uri = :uri")
     suspend fun findByUri(uri: String): GameEntity?
 

@@ -17,8 +17,8 @@ android {
         applicationId = "com.quillandcell.bitden"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 for new apps
-        versionCode = 17
-        versionName = "1.0.1"
+        versionCode = 18
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -161,7 +161,8 @@ dependencies {
     // Google Play Billing: ONLY in the freemium edition. The paid edition has no billing code.
     "freemiumImplementation"("com.android.billingclient:billing:9.1.0")
 
-    // No ads, analytics, crash reporters or account SDKs - by design.
+    // No ads, analytics, crash reporters, account SDKs or HTTP libraries - by design. The only
+    // network use is the optional cover art download (covers/CoverDownloader.kt, plain HTTPS).
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")

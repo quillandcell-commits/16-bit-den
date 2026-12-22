@@ -45,3 +45,4 @@ _to_delete/
 # Store screenshot shoot: raw captures, logs and the runner queue (finals live in store-assets/screenshots/store)
 store-assets/screenshots/raw/
 store-assets/shoot/queue/
+store-assets/shoot2/queue/

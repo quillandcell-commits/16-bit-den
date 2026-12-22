@@ -13,7 +13,7 @@ import java.util.zip.ZipOutputStream
 
 /**
  * Battery saves (.srm) in and out of the app, through the system file picker (SAF), plus
- * game covers made from the player's own screenshots (never downloaded box art).
+ * game covers made from the player's own in-game pictures (CoverRepository handles the rest).
  *
  * .srm files are the standard raw battery-RAM dump, so they work with RetroArch, bsnes on PC,
  * flash carts and other emulators.

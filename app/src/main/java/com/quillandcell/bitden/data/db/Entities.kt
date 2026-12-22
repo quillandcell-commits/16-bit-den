@@ -67,7 +67,10 @@ data class GameEntity(
     @ColumnInfo(name = "last_played_at") val lastPlayedAt: Long? = null,
     @ColumnInfo(name = "play_time_seconds") val playTimeSeconds: Long = 0,
     @ColumnInfo(name = "is_favorite") val isFavorite: Boolean = false,
-    /** Optional screenshot the user took in-game. Never downloaded box art. */
+    /**
+     * The player's own cover: an in-game picture or a photo/file chosen with "Set cover…".
+     * Downloaded box art and same-named local images live in files/cover-cache (CoverRepository).
+     */
     @ColumnInfo(name = "cover_path") val coverPath: String? = null,
 )
 

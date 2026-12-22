@@ -16,53 +16,35 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 > filled via Play Console > Store listing > Import a file. Any change to the English listing must be
 > re-translated and re-imported for all 13.
 
-**Full description:**
+**Full description:** (v1.1.0; plain text also in `store/listing_en-US.txt`, translations in `store/bitden_translations.txt`)
 
-> 16-Bit Den is a retro game emulator that plays the SNES game files you own with near-perfect accuracy,
-> powered by the open-source bsnes engine.
+> 16-Bit Den is a retro game emulator that plays the SNES game files you own with near-perfect accuracy, powered by the open-source bsnes engine.
 >
-> **Accurate.** Built on bsnes, one of the most accurate engines available, including enhancement chips such as
-> Super FX, SA-1, DSP and Cx4.
+> Accurate. Built on bsnes, one of the most accurate engines available, including enhancement chips such as Super FX, SA-1, DSP and Cx4.
 >
-> **Comfortable.** A full-size touch pad that you can rearrange, with diagonal assist, haptics, turbo
-> buttons, tap-to-hold L / R and four colour styles. Bluetooth and USB controllers are detected and can be
-> remapped, with quick-save / quick-load buttons, 2 players, or up to 5 with the multitap. Light-gun games:
-> touch the picture to aim and fire. Mouse games: slide and tap on the picture. Browse your library
-> with a controller too, and the home screen puts the game you played last one tap away, right where you
-> left off. Phones, tablets, foldables and handhelds are all supported.
+> A library that looks the part. Browse your games as a grid of covers or a compact list, search by name, and sort A–Z, by recently played, most played or recently added. Covers come from a picture you choose, a same-named image next to the game file, or the optional cover art download. Games without one get a tidy title tile.
 >
-> **Your files, as they are.** Plays .sfc, .smc, .fig and .swc game files, also inside .zip or .7z
-> archives. Cheat files from RetroArch and Snes9x (.cht) import in one tap.
+> Comfortable. A full-size touch pad that you can rearrange, with diagonal assist, haptics, turbo buttons, tap-to-hold L / R and four colour styles. Bluetooth and USB controllers are detected and can be remapped, with quick-save / quick-load buttons, 2 players, or up to 5 with the multitap. Light-gun games: touch the picture to aim and fire. Mouse games: slide and tap on the picture. Browse your library with a controller too, and the home screen puts the game you played last one tap away, right where you left off. Phones, tablets, foldables and handhelds are all supported.
 >
-> **Translations and ROM hacks.** Add a .ips, .bps or .ups patch to any game and it's applied as the game
-> starts. Your original file is never changed, and the patched game keeps its own saves.
+> Your files, as they are. Plays .sfc, .smc, .fig and .swc game files, also inside .zip or .7z archives. Cheat files from RetroArch and Snes9x (.cht) import in one tap.
 >
-> **Saves that follow you.** Point 16-Bit Den at a folder that Syncthing, FolderSync or your cloud-drive app
-> keeps in sync, and battery saves move between your phone, PC and handheld automatically, still with no
-> internet permission in this app.
+> Translations and ROM hacks. Add a .ips, .bps or .ups patch to any game and it's applied as the game starts. Your original file is never changed, and the patched game keeps its own saves.
 >
-> **Your saves, safe.** In-game saves reach your phone's storage within seconds (written safely, so a
-> dead battery can't corrupt them) and are never overwritten by rewinds or save states. An auto-save
-> keeps your exact spot whenever you leave the app. Clock cartridges keep their time.
+> Saves that follow you. Point 16-Bit Den at a folder that Syncthing, FolderSync or your cloud-drive app keeps in sync, and battery saves move between your phone, PC and handheld automatically. 16-Bit Den itself never uploads your saves.
 >
-> **Everything included, one price.** No in-app purchases, no subscription. Rewind, 2×/4×
-> fast-forward, CRT and LCD shaders, 8:7, 4:3 or stretch-to-fill and integer scaling, picture size and
-> position for clip-on controllers and foldables, game volume and a Bluetooth-headphones mode, unlimited save states with
-> thumbnails, cheat codes (type them in or import .cht files), and .srm export/import and backup for
-> PC emulators.
+> Your saves, safe. In-game saves reach your phone's storage within seconds (written safely, so a dead battery can't corrupt them) and are never overwritten by rewinds or save states. An auto-save keeps your exact spot whenever you leave the app. Clock cartridges keep their time.
 >
-> **No ads. No tracking. No account.** Nothing leaves your phone.
+> Everything included, one price. No in-app purchases, no subscription. Rewind, 2×/4× fast-forward, CRT and LCD shaders, 8:7, 4:3 or stretch-to-fill and integer scaling, picture size and position for clip-on controllers and foldables, game volume and a Bluetooth-headphones mode, unlimited save states with thumbnails, cheat codes, and .srm export/import and backup for PC emulators.
 >
-> 16-Bit Den comes with **no games**. Play only game files you own and made yourself
-> from your own cartridges. You choose a folder with Android's file picker, so no storage permission is needed.
+> Optional cover art download; no ads, no tracking, no accounts. Only a game's name is sent, to fetch its cover picture, and you can turn it off at any time. Your games and saves never leave your phone.
 >
-> Free software: the app is GPLv3. Full source code is available at
-> github.com/quillandcell-commits/16-bit-den.
+> 16-Bit Den comes with no games. Play only game files you own and made yourself from your own cartridges. You choose a folder with Android's file picker, so no storage permission is needed.
 >
-> **Part of the Den family** of emulators from Quill and Cell: no ads, no tracking, bring your own games.
+> Free software: the app is GPLv3. Full source code is available at github.com/quillandcell-commits/16-bit-den.
 >
-> 16-Bit Den is not affiliated with, endorsed by, or sponsored by Nintendo. Trademarks belong to
-> their owners.
+> Part of the Den family of emulators from Quill and Cell: no ads, no tracking, bring your own games.
+>
+> 16-Bit Den is not affiliated with, endorsed by, or sponsored by Nintendo. Trademarks belong to their owners.
 
 ### Trademark rules (avoid takedowns)
 * Don't use "Nintendo", "Super Nintendo", "SNES" or "Super Famicom" in the **title, icon, or screenshots**.
@@ -73,8 +55,17 @@ Draft for review. Publisher: Quill and Cell LLC. Package: `com.quillandcell.bitd
 * No controller artwork that copies a console's real controller (the icon is our own house and pad).
 
 ## Policy forms
-* **Data safety:** "No data collected", "No data shared". The paid edition requests **no permissions at all**
-  (not even INTERNET). Purchases are handled by Google Play before download.
+* **Data safety (from v1.1.0):** the app now has INTERNET + ACCESS_NETWORK_STATE, used ONLY for the optional
+  cover art download (covers/CoverDownloader.kt; NetworkUseTest fails the build if anything else uses the network).
+  A download sends only a game's No-Intro name, inside the picture URL, to raw.githubusercontent.com over HTTPS.
+  Declared conservatively in Play Console as:
+  * Does your app collect or share any of the required user data types? **Yes**
+  * Is all of the user data collected by your app encrypted in transit? **Yes**
+  * Do you provide a way for users to request that their data is deleted? **No** (nothing is stored by us)
+  * Data type: **App activity → Other user-generated content** (names of games in the library, sent to fetch cover pictures)
+    * Collected: **Yes** · Shared: **No** · Processed ephemerally: **Yes** · Required or optional: **Optional (users can turn it off)**
+    * Purpose: **App functionality**
+  Purchases are handled by Google Play before download.
 * **Content rating (IARC):** utility/emulator with no built-in content. Answer "No" to the violence, sexual content and
   gambling questions, and say the app has no user interaction or chat. Expect Everyone / PEGI 3.
 * **Ads:** "No, my app does not contain ads."
@@ -106,6 +97,11 @@ and the bsnes authors have not granted a linking exception. The **paid** flavor 
 and has no such question. **Decision (Dec 8, 2026): v1.0 ships the paid edition (`bundlePaidRelease`).**
 
 ## Release notes (paste into Play Console → "What's new in this version")
+
+### 1.1.0 (versionCode 18): every language is in `store/whatsnew_1.1.0.txt` (Play's <lang> tag format)
+New: grid and list library views, search, sorting and automatic cover art. Covers come from your own pictures,
+same-named images next to your games, or an optional download (only game names are sent; you can turn it off).
+Long-press a game to set or reset its cover.
 
 ### 1.0.1 (versionCode 16)
 Added a link to Cartridge Den, our emulator for your .gba, .gbc and .gb games.

@@ -121,6 +121,26 @@ class GlobalSettings(context: Context) {
         get() = prefs.getBoolean("welcome_seen", false)
         set(v) = prefs.edit { putBoolean("welcome_seen", v) }
 
+    /** "Download cover art" (libretro-thumbnails box art). Default on, asked once at first launch. */
+    var coverDownload: Boolean
+        get() = prefs.getBoolean("cover_download", true)
+        set(v) = prefs.edit { putBoolean("cover_download", v) }
+
+    /** The one-time "Download cover art for your games?" question has been answered. */
+    var coverPromptAnswered: Boolean
+        get() = prefs.getBoolean("cover_prompt_answered", false)
+        set(v) = prefs.edit { putBoolean("cover_prompt_answered", v) }
+
+    /** Library view: "GRID" or "LIST" (remembered). */
+    var libraryView: String
+        get() = prefs.getString("library_view", null) ?: "GRID"
+        set(v) = prefs.edit { putString("library_view", v) }
+
+    /** Library sort order (LibrarySort name, remembered). */
+    var librarySort: String
+        get() = prefs.getString("library_sort", null) ?: "TITLE"
+        set(v) = prefs.edit { putString("library_sort", v) }
+
     /** Den family: files for sister apps found by the last full scan ("pkg=n;..."). */
     var familyFound: String
         get() = prefs.getString("family_found", "") ?: ""

@@ -55,7 +55,54 @@ data class ScanResult(
     val unreadable: List<String> = emptyList(),
     /** Files for the other Den apps (package -> count), e.g. .gba files: Cartridge Den. */
     val otherConsoles: Map<String, Int> = emptyMap(),
+    /** Game file URI -> same-named image beside it or in a "covers" folder (local cover art). */
+    val localCovers: Map<String, DocEntry> = emptyMap(),
 )
+
+/**
+ * Matches game files to same-named images: "Bramble Run.sfc" gets "Bramble Run.png" from the
+ * same folder, else from a "covers" folder inside that folder, else from any "covers" folder in
+ * the tree. .png, .jpg, .jpeg and .webp; names compare without case.
+ */
+object LocalCoverMatcher {
+    private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "webp")
+    const val COVERS_FOLDER = "covers"
+
+    fun isImage(name: String) = name.substringAfterLast('.', "").lowercase() in IMAGE_EXTENSIONS
+
+    fun stem(name: String) = (if ('.' in name) name.substringBeforeLast('.') else name).lowercase()
+
+    /**
+     * @param roms game files with the URI of the folder each is in
+     * @param images image files with the URI of the folder each is in
+     * @param coversFolders URI of each folder named "covers" -> URI of the folder it is in
+     */
+    fun match(
+        roms: List<Pair<DocEntry, String>>,
+        images: List<Pair<DocEntry, String>>,
+        coversFolders: Map<String, String>,
+    ): Map<String, DocEntry> {
+        if (images.isEmpty()) return emptyMap()
+        val byDirAndStem = HashMap<Pair<String, String>, DocEntry>()
+        val inAnyCovers = HashMap<String, DocEntry>()
+        for ((img, dir) in images) {
+            val key = stem(img.name)
+            byDirAndStem.putIfAbsent(dir to key, img)
+            if (dir in coversFolders) inAnyCovers.putIfAbsent(key, img)
+        }
+        val coversIn = HashMap<String, MutableList<String>>() // parent folder -> its "covers" folders
+        coversFolders.forEach { (covers, parent) -> coversIn.getOrPut(parent) { mutableListOf() } += covers }
+        val out = HashMap<String, DocEntry>()
+        for ((rom, dir) in roms) {
+            val key = stem(rom.name)
+            val img = byDirAndStem[dir to key]
+                ?: coversIn[dir]?.firstNotNullOfOrNull { byDirAndStem[it to key] }
+                ?: inAnyCovers[key]
+            if (img != null) out[rom.uri] = img
+        }
+        return out
+    }
+}
 
 /**
  * Finds SNES games (.sfc, .smc, .fig, .swc, .zip, .7z) in a folder tree and keeps the library in step with it.
@@ -84,7 +131,9 @@ class LibraryScanner(
     /** @throws IOException if the folder itself can't be listed (nothing is changed then). */
     fun scanFolder(folderId: Long, tree: DocumentTree, onProgress: (Int) -> Unit = {}): ScanResult {
         val otherConsoles = mutableMapOf<String, Int>()
-        val (files, complete) = walk(tree, otherConsoles)
+        val walked = walk(tree, otherConsoles)
+        val files = walked.files
+        val complete = walked.complete
         val existing = store.gamesInFolder(folderId)
         val byUri = existing.associateBy { it.documentUri }
         val walkedUris = files.mapTo(HashSet()) { it.uri }
@@ -149,7 +198,7 @@ class LibraryScanner(
         return ScanResult(
             found = files.size, added = added, updated = updated, moved = moved, adopted = adopted,
             removed = toRemove.size, notGames = notGames, complete = complete, unreadable = unreadable,
-            otherConsoles = otherConsoles,
+            otherConsoles = otherConsoles, localCovers = walked.localCovers,
         )
     }
 
@@ -165,16 +214,39 @@ class LibraryScanner(
         DenFamily.siblingFor(name, ThisDen.PACKAGE)?.let { into.merge(it.packageName, 1, Int::plus) }
     }
 
-    private fun walk(tree: DocumentTree, otherConsoles: MutableMap<String, Int>): Pair<List<DocEntry>, Boolean> {
+    /** What one walk of a folder tree found. */
+    private class Walk(
+        val files: List<DocEntry>,
+        val complete: Boolean,
+        val localCovers: Map<String, DocEntry>,
+    )
+
+    private fun walk(tree: DocumentTree, otherConsoles: MutableMap<String, Int>): Walk {
         val files = mutableListOf<DocEntry>()
+        val romDirs = mutableListOf<Pair<DocEntry, String>>()
+        val images = mutableListOf<Pair<DocEntry, String>>()
+        val coversFolders = HashMap<String, String>()
         var complete = true
         val stack = ArrayDeque<Pair<String, Int>>()
-        tree.listChildren(tree.rootUri).let { root -> // root failure propagates: abort the scan
-            stack.addAll(root.filter { it.isDirectory && !it.name.startsWith(".") }.map { it.uri to 1 })
-            files += root.filter { !it.isDirectory && !it.name.startsWith(".") && RomFormats.isSupported(it.name) }
-            root.filter { !it.isDirectory && !it.name.startsWith(".") && !RomFormats.isSupported(it.name) }
-                .forEach { countSibling(it.name, otherConsoles) }
+
+        fun take(child: DocEntry, dir: String, depth: Int) {
+            if (child.name.startsWith(".")) return
+            when {
+                child.isDirectory -> {
+                    if (child.name.equals(LocalCoverMatcher.COVERS_FOLDER, ignoreCase = true)) coversFolders[child.uri] = dir
+                    if (depth < MAX_DEPTH) stack.addLast(child.uri to depth + 1)
+                }
+                RomFormats.isSupported(child.name) -> {
+                    files += child
+                    romDirs += child to dir
+                }
+                LocalCoverMatcher.isImage(child.name) -> images += child to dir
+                else -> countSibling(child.name, otherConsoles)
+            }
         }
+
+        // Root failure propagates: abort the scan.
+        tree.listChildren(tree.rootUri).forEach { take(it, tree.rootUri, 0) }
         while (stack.isNotEmpty() && files.size < MAX_FILES) {
             val (dir, depth) = stack.removeLast()
             val children = try {
@@ -183,19 +255,11 @@ class LibraryScanner(
                 complete = false
                 continue
             }
-            for (child in children) {
-                if (child.name.startsWith(".")) continue
-                if (child.isDirectory) {
-                    if (depth < MAX_DEPTH) stack.addLast(child.uri to depth + 1)
-                } else if (RomFormats.isSupported(child.name)) {
-                    files += child
-                } else {
-                    countSibling(child.name, otherConsoles)
-                }
-            }
+            for (child in children) take(child, dir, depth)
         }
         if (files.size >= MAX_FILES) complete = false
-        return files.take(MAX_FILES) to complete
+        val kept = files.take(MAX_FILES)
+        return Walk(kept, complete, LocalCoverMatcher.match(romDirs.take(MAX_FILES), images, coversFolders))
     }
 
     private fun newGame(folderId: Long?, file: DocEntry, payload: RomPayload): GameEntity {

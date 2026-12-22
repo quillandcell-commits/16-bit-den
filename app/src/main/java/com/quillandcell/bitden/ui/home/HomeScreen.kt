@@ -50,6 +50,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -117,6 +118,8 @@ class HomeActions(
     /** Sister apps with games found in the player's folders. */
     val familyFinds: List<Pair<DenApp, Int>>,
     val onDismissFamilyFind: (DenApp) -> Unit,
+    /** ⋮ → Cover art (download switch, Refresh covers, Clear cover cache). */
+    val onCoverSettings: () -> Unit = {},
 )
 
 /**
@@ -168,6 +171,7 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                                 DropdownMenuItem(text = { Text("Game folders") }, onClick = { settingsOpen = false; actions.onManageFolders() })
                                 DropdownMenuItem(text = { Text("Rescan folders") }, onClick = { settingsOpen = false; actions.onRescan() })
                                 DropdownMenuItem(text = { Text("Open a single game file") }, onClick = { settingsOpen = false; actions.onOpenSingleFile() })
+                                DropdownMenuItem(text = { Text("Cover art…") }, onClick = { settingsOpen = false; actions.onCoverSettings() })
                                 if (actions.canExportSaves) {
                                     DropdownMenuItem(
                                         text = { Text("Back up all battery saves") },
@@ -218,7 +222,7 @@ fun HomeScreen(state: LibraryUiState, actions: HomeActions, snackbar: SnackbarHo
                         else -> StartCard(
                             title = "Welcome to your Den",
                             body = "Point the app at the folder where you keep your own 16-bit game files (.sfc, .smc, .zip or .7z). " +
-                                "No games are included, and nothing is uploaded anywhere.",
+                                "No games are included, and your games never leave your phone.",
                             button = "Choose my games folder",
                             onClick = actions.onAddGames,
                             secondary = "Open a single game file" to actions.onOpenSingleFile,
@@ -324,9 +328,12 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ContinueCard(game: GameEntity, actions: HomeActions) {
     val canResume by produceState(false, game.id) { value = actions.hasAutoSave(game) }
-    val picture by produceState<ImageBitmap?>(null, game.id, game.lastPlayedAt, game.coverPath) {
+    val covers = (LocalContext.current.applicationContext as com.quillandcell.bitden.DenApplication).covers
+    val coverVersion by covers.version.collectAsState()
+    val picture by produceState<ImageBitmap?>(null, game.id, game.lastPlayedAt, game.coverPath, coverVersion) {
         value = withContext(Dispatchers.IO) {
-            val file = actions.resumePicture(game) ?: game.coverPath?.let(::File)
+            // Where the player left off; else the game's cover (own picture, local image or box art).
+            val file = actions.resumePicture(game) ?: covers.coverFor(game)?.file
             file?.takeIf { it.exists() }?.let { BitmapFactory.decodeFile(it.path)?.asImageBitmap() }
         }
     }

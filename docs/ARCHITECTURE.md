@@ -107,7 +107,7 @@ swapped without touching app code, and the GPL core stays cleanly in its own mod
   (setting, on by default). **Auto-resume** (off by default) starts from it; the library's details
   sheet offers Continue / Start fresh, and an in-game notice offers "Start fresh" after a resume.
 * **Covers**: "Use this picture as the game's cover" saves the last frame to files/covers and sets
-  `games.cover_path` (new file name each time, old one deleted). Never downloaded box art.
+  `games.cover_path` (new file name each time, old one deleted). See "Library views and cover art (1.1.0)" for the rest.
 * **Cheats** (`cheats/CheatCodes.kt` + JVM tests): Game Genie, Pro Action Replay (with or without
   colon) and raw codes, several per cheat. Normalised to lowercase single codes for bsnes, applied
   at launch and immediately on every change.
@@ -237,7 +237,7 @@ nothing has shipped yet, so the schema was edited in place.
   "Not now" hides it for good), a "More from the Den family" row, and ⚙ → More Dens.
 * Buttons open the sister app if installed, else its Play page (`market://`, web fallback), with
   `referrer=utm_source=<app>&utm_medium=den_family` so Play Console shows where installs came from.
-  `<queries>` lists just the four sister packages (Open vs Get). No INTERNET permission needed.
+  `<queries>` lists just the four sister packages (Open vs Get). Opening Play uses the Play Store app (no network code of our own).
 * When an app goes live: set its `listed = true` in DenFamily.kt and ship that file to the others.
 
 ## Shared "More from the Den" section (rc8)
@@ -251,3 +251,21 @@ nothing has shipped yet, so the schema was edited in place.
   onSurfaceVariant, primary, onPrimary). Rebuilt on every resume so Open / Get it stay current.
 * Still 16-Bit Den's own: `family/` (extension → sister app for the scanner and the "Found N games"
   card, which now shows the sister app's real icon).
+
+
+## Library views and cover art (1.1.0)
+* **Views**: grid (cover tiles) or list (small cover, title, "16-bit · SFC · USA", last played); toolbar toggle,
+  remembered in GlobalSettings.libraryView. Sort chip: A–Z, recently played, most played (play time), recently
+  added (LibrarySort, remembered). Search box filters title, file name and header title.
+* **Covers** (`covers/CoverRepository`), in order: (a) embedded art: SNES cartridge files have none;
+  (d) USER: "Set cover…" (system photo picker) / in-game picture → files/covers, `games.cover_path`, wins over
+  everything; (b) LOCAL: same-named .png/.jpg/.jpeg/.webp beside the game, in its "covers" subfolder, or any
+  "covers" folder in the tree (`LocalCoverMatcher`, found during the scan), copied shrunk to
+  files/cover-cache/local/<gameId>.jpg; (c) ONLINE: libretro-thumbnails Named_Boxarts, name from the bundled
+  CRC32 → No-Intro list (assets/covers/snes_nointro.gzdata, CC BY-SA 4.0) or a cleaned file-name match against
+  it, cached as files/cover-cache/online/<CRC>.jpg (misses as <CRC>.none until "Refresh covers"); (e) placeholder
+  tile in the Den plum/lavender/cream colors. No schema change (DB stays v2).
+* **Network**: `covers/CoverDownloader` is the only network code (NetworkUseTest enforces it). HTTPS GET to
+  raw.githubusercontent.com only, no redirects, no cookies/IDs. Automatic passes only on unmetered networks;
+  "Refresh covers" on any. Asked once at first launch (default Yes); Library/Home ⋮ → Cover art has the switch,
+  Refresh covers and Clear cover cache. cover-cache/ is excluded from cloud backup.

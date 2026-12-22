@@ -3,6 +3,7 @@ package com.quillandcell.bitden
 import android.app.Application
 import com.quillandcell.bitden.billing.ProStore
 import com.quillandcell.bitden.billing.ProStoreFactory
+import com.quillandcell.bitden.covers.CoverRepository
 import com.quillandcell.bitden.data.db.DenDatabase
 import com.quillandcell.bitden.data.library.LibraryRepository
 import com.quillandcell.bitden.emu.EmulatorSession
@@ -29,7 +30,9 @@ class DenApplication : Application() {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val database: DenDatabase by lazy { DenDatabase.create(this) }
-    val library: LibraryRepository by lazy { LibraryRepository(this, database, appScope) }
+    /** Cover art: the player's own, same-named local images, optional libretro-thumbnails box art. */
+    val covers: CoverRepository by lazy { CoverRepository(this, globalSettings, database.games(), appScope) }
+    val library: LibraryRepository by lazy { LibraryRepository(this, database, appScope, covers) }
     val romImporter: RomImporter by lazy { RomImporter(this) }
     val patches: PatchStore by lazy { PatchStore(this) }
 

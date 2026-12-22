@@ -7,6 +7,7 @@
 <full-backup-content>
     <exclude domain="file" path="states/" />
     <exclude domain="file" path="covers/" />
+    <exclude domain="file" path="cover-cache/" />
     <exclude domain="file" path="patches/" />
     <exclude domain="database" path="den.db" />
     <exclude domain="database" path="den.db-shm" />

@@ -1,0 +1,418 @@
+16-Bit Den store listing translations (v1.1.0, versionCode 18)
+Import each block in Play Console > Store listing (or use the existing import file flow). Titles <=30, short descriptions <=80, full descriptions <=4000, release notes <=500 characters.
+
+=== English (United States) – en-US ===
+App name: 16-Bit Den Retro Game Emulator
+Short description: Accurate 16-bit retro emulator with rewind, save states, cheats and ROM hacks.
+Full description:
+16-Bit Den is a retro game emulator that plays the SNES game files you own with near-perfect accuracy, powered by the open-source bsnes engine.
+
+Accurate. Built on bsnes, one of the most accurate engines available, including enhancement chips such as Super FX, SA-1, DSP and Cx4.
+
+A library that looks the part. Browse your games as a grid of covers or a compact list, search by name, and sort A–Z, by recently played, most played or recently added. Covers come from a picture you choose, a same-named image next to the game file, or the optional cover art download. Games without one get a tidy title tile.
+
+Comfortable. A full-size touch pad that you can rearrange, with diagonal assist, haptics, turbo buttons, tap-to-hold L / R and four colour styles. Bluetooth and USB controllers are detected and can be remapped, with quick-save / quick-load buttons, 2 players, or up to 5 with the multitap. Light-gun games: touch the picture to aim and fire. Mouse games: slide and tap on the picture. Browse your library with a controller too, and the home screen puts the game you played last one tap away, right where you left off. Phones, tablets, foldables and handhelds are all supported.
+
+Your files, as they are. Plays .sfc, .smc, .fig and .swc game files, also inside .zip or .7z archives. Cheat files from RetroArch and Snes9x (.cht) import in one tap.
+
+Translations and ROM hacks. Add a .ips, .bps or .ups patch to any game and it's applied as the game starts. Your original file is never changed, and the patched game keeps its own saves.
+
+Saves that follow you. Point 16-Bit Den at a folder that Syncthing, FolderSync or your cloud-drive app keeps in sync, and battery saves move between your phone, PC and handheld automatically. 16-Bit Den itself never uploads your saves.
+
+Your saves, safe. In-game saves reach your phone's storage within seconds (written safely, so a dead battery can't corrupt them) and are never overwritten by rewinds or save states. An auto-save keeps your exact spot whenever you leave the app. Clock cartridges keep their time.
+
+Everything included, one price. No in-app purchases, no subscription. Rewind, 2×/4× fast-forward, CRT and LCD shaders, 8:7, 4:3 or stretch-to-fill and integer scaling, picture size and position for clip-on controllers and foldables, game volume and a Bluetooth-headphones mode, unlimited save states with thumbnails, cheat codes, and .srm export/import and backup for PC emulators.
+
+Optional cover art download; no ads, no tracking, no accounts. Only a game's name is sent, to fetch its cover picture, and you can turn it off at any time. Your games and saves never leave your phone.
+
+16-Bit Den comes with no games. Play only game files you own and made yourself from your own cartridges. You choose a folder with Android's file picker, so no storage permission is needed.
+
+Free software: the app is GPLv3. Full source code is available at github.com/quillandcell-commits/16-bit-den.
+
+Part of the Den family of emulators from Quill and Cell: no ads, no tracking, bring your own games.
+
+16-Bit Den is not affiliated with, endorsed by, or sponsored by Nintendo. Trademarks belong to their owners.
+
+=== Spanish (Latin America) – es-419 ===
+App name: 16-Bit Den: Emulador Retro
+Short description: Emulador retro de 16 bits preciso: rebobinado, guardados, trucos y ROM hacks.
+Full description:
+16-Bit Den es un emulador de juegos retro que ejecuta los archivos de juegos de SNES que tienes con una precisión casi perfecta, gracias al motor de código abierto bsnes.
+
+Preciso. Basado en bsnes, uno de los motores más precisos que existen, con chips de mejora como Super FX, SA-1, DSP y Cx4.
+
+Una biblioteca que luce bien. Ve tus juegos en una cuadrícula de portadas o en una lista compacta, búscalos por nombre y ordénalos de la A a la Z, por jugados recientemente, más jugados o agregados recientemente. Las portadas pueden venir de una imagen que elijas, de una imagen con el mismo nombre junto al archivo del juego o de la descarga opcional de portadas. Los juegos sin portada muestran una tarjeta limpia con su título.
+
+Cómodo. Un control táctil de tamaño completo que puedes reorganizar, con ayuda para diagonales, vibración, botones turbo, L / R de mantener con un toque y cuatro estilos de color. Los mandos Bluetooth y USB se detectan y se pueden reasignar, con botones de guardado y carga rápidos, 2 jugadores o hasta 5 con el multitap. Juegos de pistola de luz: toca la imagen para apuntar y disparar. Juegos con ratón: desliza y toca la imagen. También puedes recorrer la biblioteca con un mando, y la pantalla de inicio deja el último juego a un toque, justo donde lo dejaste. Compatible con teléfonos, tabletas, plegables y consolas portátiles Android.
+
+Tus archivos, tal como son. Ejecuta archivos .sfc, .smc, .fig y .swc, también dentro de archivos .zip o .7z. Los archivos de trucos de RetroArch y Snes9x (.cht) se importan con un toque.
+
+Traducciones y ROM hacks. Agrega un parche .ips, .bps o .ups a cualquier juego y se aplica al iniciarlo. Tu archivo original nunca se modifica y el juego parcheado conserva sus propias partidas.
+
+Partidas que te siguen. Indica a 16-Bit Den una carpeta que Syncthing, FolderSync o tu app de nube mantenga sincronizada, y las partidas guardadas pasan solas entre tu teléfono, tu PC y tu consola portátil. 16-Bit Den nunca sube tus partidas a ningún lado.
+
+Tus partidas, seguras. Los guardados del juego llegan al almacenamiento del teléfono en segundos (escritos de forma segura, así que una batería agotada no los daña) y nunca se sobrescriben con el rebobinado ni con los estados guardados. Un autoguardado conserva el punto exacto cada vez que sales de la app. Los cartuchos con reloj mantienen la hora.
+
+Todo incluido, un solo precio. Sin compras dentro de la app ni suscripción. Rebobinado, avance rápido 2×/4×, filtros CRT y LCD, 8:7, 4:3 o pantalla completa y escalado entero, tamaño y posición de la imagen para mandos acoplables y plegables, volumen del juego y modo para audífonos Bluetooth, estados guardados ilimitados con miniaturas, trucos, y exportación, importación y respaldo de .srm para emuladores de PC.
+
+Descarga opcional de portadas; sin anuncios, sin rastreo, sin cuentas. Solo se envía el nombre del juego para obtener su portada, y puedes desactivarlo cuando quieras. Tus juegos y partidas nunca salen de tu teléfono.
+
+16-Bit Den no incluye juegos. Usa solo archivos de juegos que poseas y que hayas creado tú mismo a partir de tus propios cartuchos. Eliges una carpeta con el selector de archivos de Android, así que no se necesita permiso de almacenamiento.
+
+Software libre: la app es GPLv3. El código fuente completo está en github.com/quillandcell-commits/16-bit-den.
+
+Parte de la familia Den de emuladores de Quill and Cell: sin anuncios, sin rastreo, con tus propios juegos.
+
+16-Bit Den no está afiliado, respaldado ni patrocinado por Nintendo. Las marcas pertenecen a sus propietarios.
+
+=== Spanish (United States) – es-US ===
+App name: 16-Bit Den: Emulador Retro
+Short description: Emulador retro de 16 bits preciso: rebobinado, guardados, trucos y ROM hacks.
+Full description:
+16-Bit Den es un emulador de juegos retro que ejecuta los archivos de juegos de SNES que tienes con una precisión casi perfecta, gracias al motor de código abierto bsnes.
+
+Preciso. Basado en bsnes, uno de los motores más precisos que existen, con chips de mejora como Super FX, SA-1, DSP y Cx4.
+
+Una biblioteca que luce bien. Ve tus juegos en una cuadrícula de portadas o en una lista compacta, búscalos por nombre y ordénalos de la A a la Z, por jugados recientemente, más jugados o agregados recientemente. Las portadas pueden venir de una imagen que elijas, de una imagen con el mismo nombre junto al archivo del juego o de la descarga opcional de portadas. Los juegos sin portada muestran una tarjeta limpia con su título.
+
+Cómodo. Un control táctil de tamaño completo que puedes reorganizar, con ayuda para diagonales, vibración, botones turbo, L / R de mantener con un toque y cuatro estilos de color. Los mandos Bluetooth y USB se detectan y se pueden reasignar, con botones de guardado y carga rápidos, 2 jugadores o hasta 5 con el multitap. Juegos de pistola de luz: toca la imagen para apuntar y disparar. Juegos con ratón: desliza y toca la imagen. También puedes recorrer la biblioteca con un mando, y la pantalla de inicio deja el último juego a un toque, justo donde lo dejaste. Compatible con teléfonos, tabletas, plegables y consolas portátiles Android.
+
+Tus archivos, tal como son. Ejecuta archivos .sfc, .smc, .fig y .swc, también dentro de archivos .zip o .7z. Los archivos de trucos de RetroArch y Snes9x (.cht) se importan con un toque.
+
+Traducciones y ROM hacks. Agrega un parche .ips, .bps o .ups a cualquier juego y se aplica al iniciarlo. Tu archivo original nunca se modifica y el juego parcheado conserva sus propias partidas.
+
+Partidas que te siguen. Indica a 16-Bit Den una carpeta que Syncthing, FolderSync o tu app de nube mantenga sincronizada, y las partidas guardadas pasan solas entre tu teléfono, tu PC y tu consola portátil. 16-Bit Den nunca sube tus partidas a ningún lado.
+
+Tus partidas, seguras. Los guardados del juego llegan al almacenamiento del teléfono en segundos (escritos de forma segura, así que una batería agotada no los daña) y nunca se sobrescriben con el rebobinado ni con los estados guardados. Un autoguardado conserva el punto exacto cada vez que sales de la app. Los cartuchos con reloj mantienen la hora.
+
+Todo incluido, un solo precio. Sin compras dentro de la app ni suscripción. Rebobinado, avance rápido 2×/4×, filtros CRT y LCD, 8:7, 4:3 o pantalla completa y escalado entero, tamaño y posición de la imagen para mandos acoplables y plegables, volumen del juego y modo para audífonos Bluetooth, estados guardados ilimitados con miniaturas, trucos, y exportación, importación y respaldo de .srm para emuladores de PC.
+
+Descarga opcional de portadas; sin anuncios, sin rastreo, sin cuentas. Solo se envía el nombre del juego para obtener su portada, y puedes desactivarlo cuando quieras. Tus juegos y partidas nunca salen de tu teléfono.
+
+16-Bit Den no incluye juegos. Usa solo archivos de juegos que poseas y que hayas creado tú mismo a partir de tus propios cartuchos. Eliges una carpeta con el selector de archivos de Android, así que no se necesita permiso de almacenamiento.
+
+Software libre: la app es GPLv3. El código fuente completo está en github.com/quillandcell-commits/16-bit-den.
+
+Parte de la familia Den de emuladores de Quill and Cell: sin anuncios, sin rastreo, con tus propios juegos.
+
+16-Bit Den no está afiliado, respaldado ni patrocinado por Nintendo. Las marcas pertenecen a sus propietarios.
+
+=== Spanish (Spain) – es-ES ===
+App name: 16-Bit Den: Emulador Retro
+Short description: Emulador retro de 16 bits preciso: rebobinado, guardados, trucos y ROM hacks.
+Full description:
+16-Bit Den es un emulador de juegos retro que ejecuta los archivos de juegos de SNES que tienes con una precisión casi perfecta, gracias al motor de código abierto bsnes.
+
+Preciso. Basado en bsnes, uno de los motores más precisos que existen, con chips de mejora como Super FX, SA-1, DSP y Cx4.
+
+Una biblioteca que se ve genial. Ve tus juegos en una cuadrícula de portadas o en una lista compacta, búscalos por nombre y ordénalos de la A a la Z, por jugados recientemente, más jugados o añadidos recientemente. Las portadas pueden venir de una imagen que elijas, de una imagen con el mismo nombre junto al archivo del juego o de la descarga opcional de portadas. Los juegos sin portada muestran una tarjeta limpia con su título.
+
+Cómodo. Un control táctil de tamaño completo que puedes reorganizar, con ayuda para diagonales, vibración, botones turbo, L / R de mantener con un toque y cuatro estilos de color. Los mandos Bluetooth y USB se detectan y se pueden reasignar, con botones de guardado y carga rápidos, 2 jugadores o hasta 5 con el multitap. Juegos de pistola de luz: toca la imagen para apuntar y disparar. Juegos con ratón: desliza y toca la imagen. También puedes recorrer la biblioteca con un mando, y la pantalla de inicio deja el último juego a un toque, justo donde lo dejaste. Compatible con teléfonos, tabletas, plegables y consolas portátiles Android.
+
+Tus archivos, tal como son. Ejecuta archivos .sfc, .smc, .fig y .swc, también dentro de archivos .zip o .7z. Los archivos de trucos de RetroArch y Snes9x (.cht) se importan con un toque.
+
+Traducciones y ROM hacks. Añade un parche .ips, .bps o .ups a cualquier juego y se aplica al iniciarlo. Tu archivo original nunca se modifica y el juego parcheado conserva sus propias partidas.
+
+Partidas que te siguen. Indica a 16-Bit Den una carpeta que Syncthing, FolderSync o tu app de la nube mantenga sincronizada, y las partidas guardadas pasan solas entre tu teléfono, tu PC y tu consola portátil. 16-Bit Den nunca sube tus partidas a ninguna parte.
+
+Tus partidas, seguras. Los guardados del juego llegan al almacenamiento del teléfono en segundos (escritos de forma segura, así que una batería agotada no los daña) y nunca se sobrescriben con el rebobinado ni con los estados guardados. Un autoguardado conserva el punto exacto cada vez que sales de la app. Los cartuchos con reloj mantienen la hora.
+
+Todo incluido, un solo precio. Sin compras dentro de la app ni suscripción. Rebobinado, avance rápido 2×/4×, filtros CRT y LCD, 8:7, 4:3 o pantalla completa y escalado entero, tamaño y posición de la imagen para mandos acoplables y plegables, volumen del juego y modo para auriculares Bluetooth, estados guardados ilimitados con miniaturas, trucos, y exportación, importación y copia de seguridad de .srm para emuladores de PC.
+
+Descarga opcional de portadas; sin anuncios, sin rastreo, sin cuentas. Solo se envía el nombre del juego para obtener su portada, y puedes desactivarlo cuando quieras. Tus juegos y partidas nunca salen de tu teléfono.
+
+16-Bit Den no incluye juegos. Usa solo archivos de juegos que poseas y que hayas creado tú mismo a partir de tus propios cartuchos. Eliges una carpeta con el selector de archivos de Android, así que no se necesita permiso de almacenamiento.
+
+Software libre: la app es GPLv3. El código fuente completo está en github.com/quillandcell-commits/16-bit-den.
+
+Parte de la familia Den de emuladores de Quill and Cell: sin anuncios, sin rastreo, con tus propios juegos.
+
+16-Bit Den no está afiliado, respaldado ni patrocinado por Nintendo. Las marcas pertenecen a sus propietarios.
+
+=== Portuguese (Brazil) – pt-BR ===
+App name: 16-Bit Den: Emulador Retrô
+Short description: Emulador retrô de 16 bits preciso: rebobinar, save states, cheats e ROM hacks.
+Full description:
+16-Bit Den é um emulador de jogos retrô que roda os arquivos de jogos de SNES que você possui com precisão quase perfeita, graças ao motor de código aberto bsnes.
+
+Preciso. Baseado no bsnes, um dos motores mais precisos que existem, incluindo chips de aprimoramento como Super FX, SA-1, DSP e Cx4.
+
+Uma biblioteca caprichada. Veja seus jogos em uma grade de capas ou em uma lista compacta, pesquise pelo nome e ordene de A a Z, por jogados recentemente, mais jogados ou adicionados recentemente. As capas podem vir de uma imagem que você escolher, de uma imagem com o mesmo nome ao lado do arquivo do jogo ou do download opcional de capas. Jogos sem capa ganham um bloco caprichado com o título.
+
+Confortável. Um controle de toque em tamanho real que você pode reorganizar, com ajuda nas diagonais, vibração, botões turbo, L / R de segurar com um toque e quatro estilos de cor. Controles Bluetooth e USB são detectados e podem ser remapeados, com botões de salvar e carregar rápido, 2 jogadores ou até 5 com o multitap. Jogos de pistola de luz: toque na imagem para mirar e atirar. Jogos com mouse: deslize e toque na imagem. Navegue pela biblioteca com um controle também, e a tela inicial deixa o último jogo a um toque, exatamente onde você parou. Funciona em celulares, tablets, dobráveis e portáteis Android.
+
+Seus arquivos, do jeito que estão. Roda arquivos .sfc, .smc, .fig e .swc, também dentro de arquivos .zip ou .7z. Arquivos de cheats do RetroArch e do Snes9x (.cht) são importados com um toque.
+
+Traduções e ROM hacks. Adicione um patch .ips, .bps ou .ups a qualquer jogo e ele é aplicado quando o jogo começa. Seu arquivo original nunca é alterado, e o jogo modificado mantém seus próprios saves.
+
+Saves que acompanham você. Aponte o 16-Bit Den para uma pasta que o Syncthing, o FolderSync ou o seu app de nuvem mantém sincronizada, e os saves passam sozinhos entre o celular, o PC e o portátil. O 16-Bit Den nunca envia seus saves para lugar nenhum.
+
+Seus saves, seguros. Os saves do jogo chegam ao armazenamento do celular em segundos (gravados com segurança, então uma bateria descarregada não os corrompe) e nunca são sobrescritos ao rebobinar ou por save states. Um salvamento automático guarda o ponto exato sempre que você sai do app. Cartuchos com relógio mantêm a hora.
+
+Tudo incluído, um só preço. Sem compras no app, sem assinatura. Rebobinar, avanço rápido 2×/4×, filtros CRT e LCD, 8:7, 4:3 ou tela cheia e escala inteira, tamanho e posição da imagem para controles acopláveis e dobráveis, volume do jogo e modo para fones Bluetooth, save states ilimitados com miniaturas, cheats, e exportação, importação e backup de .srm para emuladores de PC.
+
+Download opcional de capas; sem anúncios, sem rastreamento, sem contas. Só o nome do jogo é enviado, para buscar a capa, e você pode desativar isso quando quiser. Seus jogos e saves nunca saem do seu celular.
+
+O 16-Bit Den não inclui jogos. Use somente arquivos de jogos que você possui e que você mesmo extraiu dos seus próprios cartuchos. Você escolhe uma pasta com o seletor de arquivos do Android, então nenhuma permissão de armazenamento é necessária.
+
+Software livre: o app é GPLv3. O código-fonte completo está em github.com/quillandcell-commits/16-bit-den.
+
+Parte da família Den de emuladores da Quill and Cell: sem anúncios, sem rastreamento, traga seus próprios jogos.
+
+O 16-Bit Den não é afiliado, endossado nem patrocinado pela Nintendo. As marcas pertencem aos seus donos.
+
+=== French (France) – fr-FR ===
+App name: 16-Bit Den : Émulateur rétro
+Short description: Émulateur rétro 16 bits précis : retour arrière, sauvegardes, codes, ROM hacks.
+Full description:
+16-Bit Den est un émulateur de jeux rétro qui lance les fichiers de jeux SNES que vous possédez avec une précision quasi parfaite, grâce au moteur open source bsnes.
+
+Précis. Basé sur bsnes, l'un des moteurs les plus précis qui existent, puces d'amélioration comprises : Super FX, SA-1, DSP et Cx4.
+
+Une bibliothèque soignée. Affichez vos jeux en grille de jaquettes ou en liste compacte, cherchez-les par nom et triez-les de A à Z, par joués récemment, les plus joués ou ajoutés récemment. Les jaquettes viennent d'une image que vous choisissez, d'une image du même nom placée à côté du fichier du jeu, ou du téléchargement facultatif de jaquettes. Les jeux sans jaquette ont une vignette soignée avec leur titre.
+
+Confortable. Une manette tactile pleine taille que vous pouvez réorganiser, avec aide aux diagonales, vibrations, boutons turbo, L / R maintenus d'un appui et quatre styles de couleur. Les manettes Bluetooth et USB sont détectées et reconfigurables, avec boutons de sauvegarde et chargement rapides, 2 joueurs, ou jusqu'à 5 avec le multitap. Jeux au pistolet : touchez l'image pour viser et tirer. Jeux à la souris : glissez et touchez l'image. Parcourez aussi la bibliothèque à la manette, et l'écran d'accueil garde votre dernier jeu à un appui, là où vous l'avez laissé. Téléphones, tablettes, pliables et consoles portables Android sont pris en charge.
+
+Vos fichiers, tels quels. Lit les fichiers .sfc, .smc, .fig et .swc, y compris dans des archives .zip ou .7z. Les fichiers de codes de RetroArch et Snes9x (.cht) s'importent en un appui.
+
+Traductions et ROM hacks. Ajoutez un patch .ips, .bps ou .ups à n'importe quel jeu : il est appliqué au lancement. Votre fichier d'origine n'est jamais modifié, et le jeu patché garde ses propres sauvegardes.
+
+Des sauvegardes qui vous suivent. Indiquez à 16-Bit Den un dossier synchronisé par Syncthing, FolderSync ou votre app de cloud, et les sauvegardes passent seules entre votre téléphone, votre PC et votre console portable. 16-Bit Den n'envoie jamais vos sauvegardes nulle part.
+
+Des sauvegardes à l'abri. Les sauvegardes en jeu arrivent dans le stockage du téléphone en quelques secondes (écrites de façon sûre : une batterie vide ne peut pas les corrompre) et ne sont jamais écrasées par le retour arrière ni par les sauvegardes d'état. Une sauvegarde automatique garde votre position exacte dès que vous quittez l'app. Les cartouches avec horloge gardent l'heure.
+
+Tout compris, un seul prix. Pas d'achats intégrés, pas d'abonnement. Retour arrière, avance rapide 2×/4×, filtres CRT et LCD, 8:7, 4:3 ou plein écran et mise à l'échelle entière, taille et position de l'image pour manettes à clipser et pliables, volume du jeu et mode casque Bluetooth, sauvegardes d'état illimitées avec miniatures, codes de triche, et export, import et sauvegarde des .srm pour les émulateurs PC.
+
+Téléchargement facultatif des jaquettes ; pas de publicité, pas de pistage, pas de compte. Seul le nom du jeu est envoyé, pour récupérer sa jaquette, et vous pouvez désactiver cette option à tout moment. Vos jeux et vos sauvegardes ne quittent jamais votre téléphone.
+
+16-Bit Den ne contient aucun jeu. Utilisez uniquement des fichiers de jeux que vous possédez et que vous avez créés vous-même à partir de vos propres cartouches. Vous choisissez un dossier avec le sélecteur de fichiers d'Android : aucune autorisation de stockage n'est nécessaire.
+
+Logiciel libre : l'app est sous GPLv3. Le code source complet est disponible sur github.com/quillandcell-commits/16-bit-den.
+
+Fait partie de la famille Den d'émulateurs de Quill and Cell : pas de publicité, pas de pistage, apportez vos propres jeux.
+
+16-Bit Den n'est ni affilié à Nintendo, ni approuvé, ni sponsorisé par Nintendo. Les marques appartiennent à leurs propriétaires.
+
+=== German (Germany) – de-DE ===
+App name: 16-Bit Den Retro-Emulator
+Short description: Präziser 16-Bit-Retro-Emulator: Zurückspulen, Savestates, Cheats, ROM-Hacks.
+Full description:
+16-Bit Den ist ein Retro-Spiele-Emulator, der deine eigenen SNES-Spieledateien nahezu perfekt genau abspielt, angetrieben von der Open-Source-Engine bsnes.
+
+Genau. Basiert auf bsnes, einer der genauesten Engines überhaupt, einschließlich Zusatzchips wie Super FX, SA-1, DSP und Cx4.
+
+Eine Bibliothek, die sich sehen lassen kann. Zeig deine Spiele als Raster mit Covern oder als kompakte Liste, such nach Namen und sortiere von A bis Z, nach zuletzt gespielt, meistgespielt oder zuletzt hinzugefügt. Cover kommen aus einem Bild deiner Wahl, einem gleichnamigen Bild neben der Spieldatei oder dem optionalen Cover-Download. Spiele ohne Cover bekommen eine saubere Kachel mit ihrem Titel.
+
+Bequem. Ein Touch-Gamepad in voller Größe, das du umordnen kannst, mit Diagonalhilfe, Vibration, Turbotasten, L / R zum Festhalten per Tippen und vier Farbstilen. Bluetooth- und USB-Controller werden erkannt und lassen sich neu belegen, mit Tasten für Schnellspeichern und Schnellladen, 2 Spielern oder bis zu 5 mit dem Multitap. Lightgun-Spiele: Tippe aufs Bild, um zu zielen und zu schießen. Maus-Spiele: Wische und tippe aufs Bild. Die Bibliothek lässt sich auch mit dem Controller bedienen, und der Startbildschirm legt dein zuletzt gespieltes Spiel einen Tipp entfernt bereit, genau dort, wo du aufgehört hast. Für Smartphones, Tablets, Foldables und Handhelds.
+
+Deine Dateien, wie sie sind. Spielt .sfc-, .smc-, .fig- und .swc-Dateien, auch in .zip- oder .7z-Archiven. Cheat-Dateien von RetroArch und Snes9x (.cht) lassen sich mit einem Tipp importieren.
+
+Übersetzungen und ROM-Hacks. Füge einem Spiel einen .ips-, .bps- oder .ups-Patch hinzu, und er wird beim Start angewendet. Deine Originaldatei bleibt unverändert, und das gepatchte Spiel behält eigene Spielstände.
+
+Spielstände, die mitkommen. Wähle in 16-Bit Den einen Ordner, den Syncthing, FolderSync oder deine Cloud-App synchron hält, und Batteriespeicher wandern automatisch zwischen Smartphone, PC und Handheld. 16-Bit Den selbst lädt deine Spielstände nie hoch.
+
+Sichere Spielstände. Speicherstände im Spiel landen in Sekunden im Speicher deines Smartphones (sicher geschrieben, damit ein leerer Akku sie nicht beschädigt) und werden nie durch Zurückspulen oder Savestates überschrieben. Ein automatischer Speicherstand hält genau deine Stelle fest, wann immer du die App verlässt. Module mit Uhr behalten die Zeit.
+
+Alles inklusive, ein Preis. Keine In-App-Käufe, kein Abo. Zurückspulen, 2×/4×-Vorspulen, CRT- und LCD-Shader, 8:7, 4:3 oder bildfüllend und ganzzahlige Skalierung, Bildgröße und -position für Ansteck-Controller und Foldables, Spiellautstärke und ein Bluetooth-Kopfhörer-Modus, unbegrenzte Savestates mit Vorschaubildern, Cheats sowie .srm-Export, -Import und -Backup für PC-Emulatoren.
+
+Optionaler Cover-Download; keine Werbung, kein Tracking, keine Konten. Gesendet wird nur der Name eines Spiels, um sein Cover zu holen, und du kannst das jederzeit ausschalten. Deine Spiele und Spielstände verlassen nie dein Smartphone.
+
+16-Bit Den enthält keine Spiele. Spiele nur Dateien, die dir gehören und die du selbst aus deinen eigenen Modulen erstellt hast. Du wählst einen Ordner mit der Dateiauswahl von Android, daher ist keine Speicherberechtigung nötig.
+
+Freie Software: Die App steht unter der GPLv3. Der vollständige Quellcode ist unter github.com/quillandcell-commits/16-bit-den verfügbar.
+
+Teil der Den-Familie von Emulatoren von Quill and Cell: keine Werbung, kein Tracking, eigene Spiele mitbringen.
+
+16-Bit Den steht in keiner Verbindung zu Nintendo und wird von Nintendo weder unterstützt noch gesponsert. Marken gehören ihren Inhabern.
+
+=== Italian (Italy) – it-IT ===
+App name: 16-Bit Den: Emulatore retrò
+Short description: Emulatore retrò a 16 bit preciso: riavvolgimento, salvataggi, trucchi, ROM hack.
+Full description:
+16-Bit Den è un emulatore di giochi retrò che avvia i file di giochi SNES che possiedi con una precisione quasi perfetta, grazie al motore open source bsnes.
+
+Preciso. Basato su bsnes, uno dei motori più precisi disponibili, compresi i chip aggiuntivi come Super FX, SA-1, DSP e Cx4.
+
+Una libreria che fa la sua figura. Guarda i tuoi giochi come griglia di copertine o come elenco compatto, cercali per nome e ordinali dalla A alla Z, per giocati di recente, più giocati o aggiunti di recente. Le copertine arrivano da un'immagine che scegli tu, da un'immagine con lo stesso nome accanto al file del gioco o dal download facoltativo delle copertine. I giochi senza copertina hanno un riquadro ordinato con il titolo.
+
+Comodo. Un pad touch a grandezza piena che puoi riorganizzare, con aiuto per le diagonali, vibrazione, tasti turbo, L / R da tenere premuti con un tocco e quattro stili di colore. I controller Bluetooth e USB vengono rilevati e si possono rimappare, con tasti di salvataggio e caricamento rapidi, 2 giocatori o fino a 5 con il multitap. Giochi con pistola ottica: tocca l'immagine per mirare e sparare. Giochi con mouse: scorri e tocca l'immagine. Sfoglia la libreria anche con il controller, e la schermata Home tiene l'ultimo gioco a un tocco, proprio dove l'avevi lasciato. Supporta telefoni, tablet, pieghevoli e console portatili Android.
+
+I tuoi file, così come sono. Avvia file .sfc, .smc, .fig e .swc, anche dentro archivi .zip o .7z. I file di trucchi di RetroArch e Snes9x (.cht) si importano con un tocco.
+
+Traduzioni e ROM hack. Aggiungi una patch .ips, .bps o .ups a qualsiasi gioco e viene applicata all'avvio. Il file originale non viene mai modificato e il gioco con la patch mantiene i propri salvataggi.
+
+Salvataggi che ti seguono. Indica a 16-Bit Den una cartella che Syncthing, FolderSync o la tua app cloud tiene sincronizzata, e i salvataggi passano da soli tra telefono, PC e console portatile. 16-Bit Den non carica mai i tuoi salvataggi da nessuna parte.
+
+Salvataggi al sicuro. I salvataggi di gioco arrivano nella memoria del telefono in pochi secondi (scritti in modo sicuro, così una batteria scarica non li danneggia) e non vengono mai sovrascritti dal riavvolgimento o dagli stati salvati. Un salvataggio automatico conserva il punto esatto ogni volta che esci dall'app. Le cartucce con orologio mantengono l'ora.
+
+Tutto incluso, un solo prezzo. Niente acquisti in-app, niente abbonamento. Riavvolgimento, avanti veloce 2×/4×, shader CRT e LCD, 8:7, 4:3 o a schermo pieno e scala intera, dimensione e posizione dell'immagine per controller a clip e pieghevoli, volume del gioco e modalità cuffie Bluetooth, stati salvati illimitati con anteprime, trucchi, ed esportazione, importazione e backup dei file .srm per gli emulatori PC.
+
+Download facoltativo delle copertine; niente pubblicità, niente tracciamento, niente account. Viene inviato solo il nome del gioco, per recuperarne la copertina, e puoi disattivarlo in qualsiasi momento. I tuoi giochi e i tuoi salvataggi non lasciano mai il telefono.
+
+16-Bit Den non include giochi. Usa solo file di giochi che possiedi e che hai creato tu stesso dalle tue cartucce. Scegli una cartella con il selettore file di Android, quindi non serve alcun permesso di archiviazione.
+
+Software libero: l'app è GPLv3. Il codice sorgente completo è disponibile su github.com/quillandcell-commits/16-bit-den.
+
+Fa parte della famiglia Den di emulatori di Quill and Cell: niente pubblicità, niente tracciamento, porta i tuoi giochi.
+
+16-Bit Den non è affiliato, approvato o sponsorizzato da Nintendo. I marchi appartengono ai rispettivi proprietari.
+
+=== Japanese – ja-JP ===
+App name: 16-Bit Den レトロゲームエミュレーター
+Short description: 巻き戻し、ステートセーブ、チート、ROMハック対応の高精度16ビットレトロエミュレーター。
+Full description:
+16-Bit Denは、お持ちのSNESゲームファイルをほぼ完璧な精度で遊べるレトロゲームエミュレーターです。オープンソースのbsnesエンジンを搭載しています。
+
+高精度。最も正確なエンジンのひとつであるbsnesをベースに、Super FX、SA-1、DSP、Cx4などの拡張チップにも対応。
+
+見栄えのするライブラリ。ゲームをカバー画像のグリッドまたはコンパクトなリストで表示し、名前で検索、A〜Z順・最近遊んだ順・プレイ時間順・追加した順に並べ替えできます。カバー画像は、自分で選んだ画像、ゲームファイルの隣にある同じ名前の画像、またはオプションのカバーアートダウンロードから設定されます。カバーがないゲームには、タイトル入りのすっきりしたタイルが表示されます。
+
+快適。配置を自由に変えられるフルサイズのタッチパッド。斜め入力アシスト、振動、連射ボタン、タップで押しっぱなしにできるL / R、4種類のカラースタイル。BluetoothとUSBのコントローラーを自動認識し、ボタンの割り当ても変更可能。クイックセーブ/クイックロードボタン、2人プレイ、マルチタップで最大5人まで。光線銃ゲームは画面をタッチして照準と発射、マウス対応ゲームは画面をスライド&タップで操作。ライブラリはコントローラーでも操作でき、ホーム画面からは前回のゲームを中断した場所からワンタップで再開できます。スマホ、タブレット、折りたたみ端末、携帯ゲーム機に対応。
+
+ファイルはそのままで。.sfc、.smc、.fig、.swcファイルに対応し、.zipや.7zアーカイブ内のファイルもそのまま遊べます。RetroArchやSnes9xのチートファイル(.cht)もワンタップで読み込めます。
+
+翻訳パッチとROMハック。.ips、.bps、.upsパッチをゲームに追加すると、起動時に自動で適用されます。元のファイルは変更されず、パッチを当てたゲームは別のセーブデータを持ちます。
+
+どこでも続きから。Syncthing、FolderSync、クラウドドライブのアプリが同期しているフォルダーを16-Bit Denに指定すれば、バッテリーセーブがスマホ、PC、携帯ゲーム機の間で自動的に移動します。16-Bit Den自体がセーブデータをアップロードすることはありません。
+
+セーブデータは安全。ゲーム内セーブは数秒でスマホのストレージに保存され(バッテリー切れでも壊れないよう安全に書き込み)、巻き戻しやステートセーブで上書きされることはありません。アプリを離れるたびに自動セーブで正確な位置を記録。時計内蔵カートリッジの時刻も保たれます。
+
+すべて込みのワンプライス。アプリ内課金もサブスクリプションもありません。巻き戻し、2倍/4倍速の早送り、CRT・LCDシェーダー、8:7・4:3・画面いっぱいの表示と整数倍スケーリング、クリップ式コントローラーや折りたたみ端末向けの画面サイズと位置の調整、ゲーム音量とBluetoothヘッドホンモード、サムネイル付きの無制限ステートセーブ、チートコード、PCエミュレーター向けの.srmエクスポート/インポートとバックアップ。
+
+カバーアートのダウンロードは任意。広告なし、トラッキングなし、アカウント不要。カバー画像を取得するためにゲーム名だけが送信され、いつでもオフにできます。ゲームとセーブデータがスマホの外に出ることはありません。
+
+16-Bit Denにゲームは含まれていません。ご自身が所有し、ご自身のカートリッジから作成したゲームファイルのみをご利用ください。フォルダーはAndroidのファイル選択画面で選ぶため、ストレージの権限は不要です。
+
+フリーソフトウェア:このアプリはGPLv3です。完全なソースコードはgithub.com/quillandcell-commits/16-bit-denで公開しています。
+
+Quill and CellのDenファミリーエミュレーターのひとつです:広告なし、トラッキングなし、ゲームはご自身でご用意ください。
+
+16-Bit DenはNintendoとは提携しておらず、Nintendoによる承認や後援も受けていません。各商標はそれぞれの所有者に帰属します。
+
+=== Korean – ko-KR ===
+App name: 16-Bit Den 레트로 게임 에뮬레이터
+Short description: 되감기, 세이브 스테이트, 치트, 롬 핵을 지원하는 정확한 16비트 레트로 에뮬레이터.
+Full description:
+16-Bit Den은 보유한 SNES 게임 파일을 거의 완벽한 정확도로 실행하는 레트로 게임 에뮬레이터입니다. 오픈 소스 bsnes 엔진으로 구동됩니다.
+
+정확함. 가장 정확한 엔진 중 하나인 bsnes를 기반으로 Super FX, SA-1, DSP, Cx4 같은 확장 칩도 지원합니다.
+
+보기 좋은 라이브러리. 게임을 커버 그리드나 간결한 목록으로 보고, 이름으로 검색하고, 가나다순, 최근 플레이순, 많이 플레이한 순, 최근 추가순으로 정렬할 수 있습니다. 커버는 직접 고른 이미지, 게임 파일 옆에 있는 같은 이름의 이미지, 또는 선택 사항인 커버 아트 다운로드에서 가져옵니다. 커버가 없는 게임에는 제목이 들어간 깔끔한 타일이 표시됩니다.
+
+편안함. 위치를 바꿀 수 있는 풀사이즈 터치 패드에 대각선 보조, 진동, 연사 버튼, 탭으로 누르고 있는 L / R, 네 가지 색상 스타일을 제공합니다. 블루투스와 USB 컨트롤러를 자동으로 인식하고 버튼을 다시 지정할 수 있으며, 빠른 저장/불러오기 버튼, 2인 플레이, 멀티탭으로 최대 5인까지 지원합니다. 광선총 게임은 화면을 터치해 조준하고 발사하고, 마우스 게임은 화면을 밀고 탭하면 됩니다. 컨트롤러로도 라이브러리를 탐색할 수 있고, 홈 화면에서 마지막으로 플레이한 게임을 멈춘 곳부터 한 번에 이어서 할 수 있습니다. 휴대폰, 태블릿, 폴더블, 휴대용 게임기를 모두 지원합니다.
+
+파일은 그대로. .sfc, .smc, .fig, .swc 게임 파일은 물론 .zip이나 .7z 압축 파일 안의 파일도 실행합니다. RetroArch와 Snes9x의 치트 파일(.cht)도 한 번에 가져올 수 있습니다.
+
+번역 패치와 롬 핵. 게임에 .ips, .bps, .ups 패치를 추가하면 게임을 시작할 때 적용됩니다. 원본 파일은 절대 바뀌지 않으며, 패치한 게임은 별도의 저장 데이터를 가집니다.
+
+어디서든 이어서. Syncthing, FolderSync 또는 클라우드 드라이브 앱이 동기화하는 폴더를 16-Bit Den에 지정하면 배터리 세이브가 휴대폰, PC, 휴대용 게임기 사이를 자동으로 오갑니다. 16-Bit Den은 저장 데이터를 절대 업로드하지 않습니다.
+
+안전한 저장 데이터. 게임 내 저장은 몇 초 안에 휴대폰 저장소에 기록되며(배터리가 꺼져도 손상되지 않도록 안전하게 기록), 되감기나 세이브 스테이트로 덮어쓰이지 않습니다. 앱을 나갈 때마다 자동 저장이 정확한 위치를 기록합니다. 시계 내장 카트리지는 시간을 유지합니다.
+
+모두 포함, 한 번의 가격. 인앱 구매도 구독도 없습니다. 되감기, 2배/4배 빨리 감기, CRT 및 LCD 셰이더, 8:7·4:3·화면 꽉 채우기와 정수 배율, 클립형 컨트롤러와 폴더블용 화면 크기 및 위치 조정, 게임 볼륨과 블루투스 헤드폰 모드, 썸네일이 있는 무제한 세이브 스테이트, 치트 코드, PC 에뮬레이터용 .srm 내보내기/가져오기와 백업.
+
+커버 아트 다운로드는 선택 사항이며 광고, 추적, 계정이 없습니다. 커버 이미지를 가져오기 위해 게임 이름만 전송되며 언제든지 끌 수 있습니다. 게임과 저장 데이터는 휴대폰 밖으로 나가지 않습니다.
+
+16-Bit Den에는 게임이 포함되어 있지 않습니다. 직접 소유하고 본인의 카트리지에서 직접 만든 게임 파일만 사용하세요. Android 파일 선택기로 폴더를 고르므로 저장소 권한이 필요하지 않습니다.
+
+자유 소프트웨어: 이 앱은 GPLv3입니다. 전체 소스 코드는 github.com/quillandcell-commits/16-bit-den에서 볼 수 있습니다.
+
+Quill and Cell의 Den 에뮬레이터 패밀리입니다. 광고 없음, 추적 없음, 게임은 직접 준비하세요.
+
+16-Bit Den은 Nintendo와 제휴하거나 Nintendo의 승인 또는 후원을 받지 않았습니다. 상표는 각 소유자에게 있습니다.
+
+=== Indonesian – id ===
+App name: 16-Bit Den Emulator Game Retro
+Short description: Emulator retro 16-bit akurat dengan rewind, save state, cheat, dan ROM hack.
+Full description:
+16-Bit Den adalah emulator game retro yang memainkan file game SNES milik Anda dengan akurasi nyaris sempurna, didukung mesin open source bsnes.
+
+Akurat. Dibangun di atas bsnes, salah satu mesin paling akurat yang ada, termasuk chip tambahan seperti Super FX, SA-1, DSP, dan Cx4.
+
+Perpustakaan yang enak dilihat. Tampilkan game Anda sebagai kisi sampul atau daftar ringkas, cari berdasarkan nama, dan urutkan A–Z, terakhir dimainkan, paling sering dimainkan, atau terakhir ditambahkan. Sampul diambil dari gambar pilihan Anda, gambar bernama sama di samping file game, atau unduhan sampul opsional. Game tanpa sampul mendapat ubin rapi berisi judulnya.
+
+Nyaman. Gamepad sentuh berukuran penuh yang bisa Anda atur ulang, dengan bantuan diagonal, getaran, tombol turbo, L / R tahan dengan sekali ketuk, dan empat gaya warna. Kontroler Bluetooth dan USB terdeteksi otomatis dan tombolnya bisa diatur ulang, dengan tombol simpan cepat / muat cepat, 2 pemain, atau hingga 5 dengan multitap. Game light gun: sentuh gambar untuk membidik dan menembak. Game mouse: geser dan ketuk gambar. Jelajahi perpustakaan dengan kontroler juga, dan layar beranda menaruh game terakhir Anda sekali ketuk saja, tepat di tempat Anda berhenti. Mendukung ponsel, tablet, ponsel lipat, dan konsol genggam.
+
+File Anda, apa adanya. Memainkan file .sfc, .smc, .fig, dan .swc, juga di dalam arsip .zip atau .7z. File cheat dari RetroArch dan Snes9x (.cht) bisa diimpor sekali ketuk.
+
+Terjemahan dan ROM hack. Tambahkan patch .ips, .bps, atau .ups ke game mana pun dan patch diterapkan saat game dimulai. File asli Anda tidak pernah diubah, dan game yang di-patch punya simpanan sendiri.
+
+Simpanan yang ikut ke mana saja. Arahkan 16-Bit Den ke folder yang disinkronkan oleh Syncthing, FolderSync, atau aplikasi cloud Anda, dan simpanan baterai berpindah otomatis antara ponsel, PC, dan konsol genggam Anda. 16-Bit Den sendiri tidak pernah mengunggah simpanan Anda.
+
+Simpanan yang aman. Simpanan dalam game masuk ke penyimpanan ponsel dalam hitungan detik (ditulis dengan aman, jadi baterai habis tidak merusaknya) dan tidak pernah tertimpa oleh rewind atau save state. Simpanan otomatis mencatat posisi Anda setiap kali Anda keluar dari aplikasi. Kartrid dengan jam tetap menyimpan waktunya.
+
+Semua sudah termasuk, satu harga. Tanpa pembelian dalam aplikasi, tanpa langganan. Rewind, percepat 2×/4×, shader CRT dan LCD, 8:7, 4:3 atau layar penuh dan skala bilangan bulat, ukuran dan posisi gambar untuk kontroler jepit dan ponsel lipat, volume game dan mode headphone Bluetooth, save state tanpa batas dengan thumbnail, kode cheat, serta ekspor, impor, dan cadangan .srm untuk emulator PC.
+
+Unduhan sampul opsional; tanpa iklan, tanpa pelacakan, tanpa akun. Hanya nama game yang dikirim untuk mengambil sampulnya, dan Anda bisa mematikannya kapan saja. Game dan simpanan Anda tidak pernah keluar dari ponsel Anda.
+
+16-Bit Den tidak menyertakan game apa pun. Mainkan hanya file game yang Anda miliki dan Anda buat sendiri dari kartrid Anda sendiri. Anda memilih folder dengan pemilih file Android, jadi tidak perlu izin penyimpanan.
+
+Perangkat lunak bebas: aplikasi ini berlisensi GPLv3. Kode sumber lengkap tersedia di github.com/quillandcell-commits/16-bit-den.
+
+Bagian dari keluarga emulator Den dari Quill and Cell: tanpa iklan, tanpa pelacakan, bawa game Anda sendiri.
+
+16-Bit Den tidak berafiliasi dengan, didukung, atau disponsori oleh Nintendo. Merek dagang adalah milik pemiliknya masing-masing.
+
+=== Turkish – tr-TR ===
+App name: 16-Bit Den: Retro Emülatör
+Short description: Geri sarma, kayıt durumu, hile ve ROM hack destekli hassas 16-bit emülatör.
+Full description:
+16-Bit Den, sahip olduğunuz SNES oyun dosyalarını neredeyse kusursuz doğrulukla oynatan bir retro oyun emülatörüdür ve açık kaynaklı bsnes motorunu kullanır.
+
+Doğru. En doğru motorlardan biri olan bsnes üzerine kuruludur; Super FX, SA-1, DSP ve Cx4 gibi ek çipleri de destekler.
+
+Göze hoş gelen bir kütüphane. Oyunlarınızı kapak ızgarası ya da sade bir liste olarak görün, adına göre arayın ve A–Z, son oynanan, en çok oynanan veya son eklenen sırasına göre dizin. Kapaklar seçtiğiniz bir resimden, oyun dosyasının yanındaki aynı adlı bir resimden ya da isteğe bağlı kapak indirmeden gelir. Kapağı olmayan oyunlar, başlığıyla düzenli bir kutucuk alır.
+
+Rahat. Yerini değiştirebileceğiniz tam boyutlu dokunmatik kumanda; çapraz yardımı, titreşim, turbo tuşları, dokunarak basılı tutulan L / R ve dört renk stili. Bluetooth ve USB kumandalar algılanır ve tuşları yeniden atanabilir; hızlı kaydet / hızlı yükle tuşları, 2 oyuncu veya multitap ile 5 oyuncuya kadar. Işık tabancası oyunları: nişan alıp ateş etmek için görüntüye dokunun. Fare oyunları: görüntüde kaydırın ve dokunun. Kütüphaneyi kumandayla da gezebilirsiniz; ana ekran, en son oynadığınız oyunu kaldığınız yerden tek dokunuşla açar. Telefon, tablet, katlanabilir cihaz ve el konsollarını destekler.
+
+Dosyalarınız olduğu gibi. .sfc, .smc, .fig ve .swc dosyalarını, .zip veya .7z arşivlerinin içindekiler dahil oynatır. RetroArch ve Snes9x hile dosyaları (.cht) tek dokunuşla içe aktarılır.
+
+Çeviriler ve ROM hack'leri. Herhangi bir oyuna .ips, .bps veya .ups yaması ekleyin, oyun başlarken uygulanır. Orijinal dosyanız asla değişmez ve yamalı oyunun kendi kayıtları olur.
+
+Sizinle gelen kayıtlar. 16-Bit Den'e Syncthing, FolderSync veya bulut uygulamanızın eşitlediği bir klasörü gösterin; pil kayıtları telefonunuz, bilgisayarınız ve el konsolunuz arasında kendiliğinden taşınır. 16-Bit Den kayıtlarınızı hiçbir yere yüklemez.
+
+Güvendeki kayıtlar. Oyun içi kayıtlar saniyeler içinde telefonun depolama alanına yazılır (güvenli şekilde yazıldığı için biten pil onları bozamaz) ve geri sarma ya da kayıt durumlarıyla asla üzerine yazılmaz. Uygulamadan her çıktığınızda otomatik kayıt tam yerinizi saklar. Saatli kartuşlar saati korur.
+
+Her şey dahil, tek fiyat. Uygulama içi satın alma yok, abonelik yok. Geri sarma, 2×/4× hızlı ileri, CRT ve LCD gölgelendiricileri, 8:7, 4:3 veya ekranı doldurma ve tam sayı ölçekleme, takılabilir kumandalar ve katlanabilirler için görüntü boyutu ve konumu, oyun sesi ve Bluetooth kulaklık modu, küçük resimli sınırsız kayıt durumu, hile kodları ve bilgisayar emülatörleri için .srm dışa/içe aktarma ve yedekleme.
+
+İsteğe bağlı kapak indirme; reklam yok, takip yok, hesap yok. Kapak resmini almak için yalnızca oyunun adı gönderilir ve bunu istediğiniz zaman kapatabilirsiniz. Oyunlarınız ve kayıtlarınız telefonunuzdan hiç çıkmaz.
+
+16-Bit Den oyun içermez. Yalnızca sahip olduğunuz ve kendi kartuşlarınızdan kendiniz oluşturduğunuz oyun dosyalarını oynayın. Klasörü Android dosya seçiciyle seçersiniz, bu yüzden depolama izni gerekmez.
+
+Özgür yazılım: uygulama GPLv3 lisanslıdır. Tam kaynak kodu github.com/quillandcell-commits/16-bit-den adresindedir.
+
+Quill and Cell'in Den emülatör ailesinin bir parçası: reklam yok, takip yok, oyunlarınızı kendiniz getirin.
+
+16-Bit Den, Nintendo ile bağlantılı değildir; Nintendo tarafından onaylanmamış veya desteklenmemiştir. Ticari markalar sahiplerine aittir.
+
+=== Polish – pl-PL ===
+App name: 16-Bit Den Emulator Gier Retro
+Short description: Dokładny emulator retro 16-bit: przewijanie, zapisy stanu, kody i ROM hacki.
+Full description:
+16-Bit Den to emulator gier retro, który uruchamia posiadane przez Ciebie pliki gier SNES z niemal idealną dokładnością, dzięki otwartemu silnikowi bsnes.
+
+Dokładny. Oparty na bsnes, jednym z najdokładniejszych silników, z obsługą układów rozszerzeń, takich jak Super FX, SA-1, DSP i Cx4.
+
+Biblioteka, która dobrze wygląda. Przeglądaj gry jako siatkę okładek lub zwartą listę, szukaj po nazwie i sortuj od A do Z, według ostatnio granych, najczęściej granych lub ostatnio dodanych. Okładki pochodzą z wybranego przez Ciebie obrazu, z obrazu o tej samej nazwie obok pliku gry albo z opcjonalnego pobierania okładek. Gry bez okładki dostają schludny kafelek z tytułem.
+
+Wygodny. Pełnowymiarowy pad dotykowy, który możesz przestawiać, z pomocą przy skosach, wibracjami, przyciskami turbo, L / R przytrzymywanymi jednym dotknięciem i czterema stylami kolorów. Kontrolery Bluetooth i USB są wykrywane i można zmieniać ich przypisania, z przyciskami szybkiego zapisu i wczytania, 2 graczami lub do 5 z multitapem. Gry z pistoletem świetlnym: dotknij obrazu, aby celować i strzelać. Gry z myszą: przesuwaj i dotykaj obrazu. Bibliotekę przeglądasz też kontrolerem, a ekran główny trzyma ostatnią grę jedno dotknięcie dalej, dokładnie tam, gdzie skończyłeś. Obsługuje telefony, tablety, składane urządzenia i konsole przenośne.
+
+Twoje pliki, takie jakie są. Uruchamia pliki .sfc, .smc, .fig i .swc, także w archiwach .zip lub .7z. Pliki kodów z RetroArch i Snes9x (.cht) importujesz jednym dotknięciem.
+
+Tłumaczenia i ROM hacki. Dodaj łatkę .ips, .bps lub .ups do dowolnej gry, a zostanie nałożona przy jej uruchomieniu. Oryginalny plik nigdy się nie zmienia, a gra z łatką ma własne zapisy.
+
+Zapisy, które idą za Tobą. Wskaż 16-Bit Den folder synchronizowany przez Syncthing, FolderSync lub aplikację chmurową, a zapisy baterii same przechodzą między telefonem, komputerem i konsolą przenośną. 16-Bit Den nigdy nie wysyła Twoich zapisów.
+
+Bezpieczne zapisy. Zapisy z gry trafiają do pamięci telefonu w kilka sekund (zapisywane bezpiecznie, więc rozładowana bateria ich nie uszkodzi) i nigdy nie są nadpisywane przez przewijanie ani zapisy stanu. Automatyczny zapis zachowuje dokładne miejsce za każdym razem, gdy wychodzisz z aplikacji. Kartridże z zegarem pamiętają czas.
+
+Wszystko w zestawie, jedna cena. Bez zakupów w aplikacji, bez subskrypcji. Przewijanie, przyspieszenie 2×/4×, shadery CRT i LCD, 8:7, 4:3 lub pełny ekran i skalowanie całkowite, rozmiar i położenie obrazu dla nakładanych kontrolerów i składanych urządzeń, głośność gry i tryb słuchawek Bluetooth, nieograniczone zapisy stanu z miniaturami, kody oraz eksport, import i kopia zapasowa .srm dla emulatorów na PC.
+
+Opcjonalne pobieranie okładek; bez reklam, bez śledzenia, bez kont. Wysyłana jest tylko nazwa gry, aby pobrać jej okładkę, a funkcję możesz wyłączyć w dowolnej chwili. Twoje gry i zapisy nigdy nie opuszczają telefonu.
+
+16-Bit Den nie zawiera żadnych gier. Używaj tylko plików gier, które posiadasz i które sam utworzyłeś z własnych kartridży. Folder wybierasz w selektorze plików Androida, więc uprawnienie do pamięci nie jest potrzebne.
+
+Wolne oprogramowanie: aplikacja jest na licencji GPLv3. Pełny kod źródłowy jest dostępny na github.com/quillandcell-commits/16-bit-den.
+
+Część rodziny emulatorów Den od Quill and Cell: bez reklam, bez śledzenia, z Twoimi własnymi grami.
+
+16-Bit Den nie jest powiązany z firmą Nintendo ani przez nią wspierany czy sponsorowany. Znaki towarowe należą do ich właścicieli.

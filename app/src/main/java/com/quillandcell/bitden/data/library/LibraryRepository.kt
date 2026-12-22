@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.documentfile.provider.DocumentFile
+import com.quillandcell.bitden.covers.CoverRepository
 import com.quillandcell.bitden.data.db.DenDatabase
 import com.quillandcell.bitden.data.db.FolderWithCount
 import com.quillandcell.bitden.data.db.GameEntity
@@ -45,6 +46,7 @@ class LibraryRepository(
     private val context: Context,
     private val db: DenDatabase,
     private val scope: CoroutineScope,
+    private val covers: CoverRepository,
 ) {
     private val resolver = context.contentResolver
     private val scanner = LibraryScanner(RoomLibraryStore(db))
@@ -96,6 +98,16 @@ class LibraryRepository(
                                 if (n % 25 == 0) _scanStatus.update { it.copy(filesChecked = n) }
                             }
                         }
+                        // Same-named images beside the games (or in a "covers" folder): local cover art.
+                        runCatching { // a bad picture must never break the scan
+                            val inFolder = db.games().inFolder(folder.id)
+                            val byUri = inFolder.associateBy { it.documentUri }
+                            covers.syncLocalCovers(
+                                found = result.localCovers.mapNotNull { (uri, img) -> byUri[uri]?.let { it.id to img } }.toMap(),
+                                folderGameIds = inFolder.map { it.id },
+                                complete = result.complete,
+                            )
+                        }
                         added += result.added
                         removed += result.removed
                         result.otherConsoles.forEach { (pkg, n) -> otherConsoles.merge(pkg, n, Int::plus) }
@@ -114,6 +126,8 @@ class LibraryRepository(
                     running = false, unreachableFolders = unreachable, lastSummary = summary,
                     otherConsoles = if (unreachable.isEmpty()) otherConsoles else null,
                 )
+                // Box art for new games (only if the player said yes; Wi-Fi / unmetered only).
+                covers.downloadMissing(manual = false)
             }
         }
     }
@@ -144,6 +158,7 @@ class LibraryRepository(
             resolver.openInputStream(uri) ?: throw IOException("Couldn't open $name")
         } ?: throw IOException("$name isn't a supported game (.sfc, .smc, .fig, .swc, or a .zip or .7z containing one)")
         val id = db.games().upsertBlocking(game)
+        covers.downloadMissing(manual = false)
         game.copy(id = id)
     }
 

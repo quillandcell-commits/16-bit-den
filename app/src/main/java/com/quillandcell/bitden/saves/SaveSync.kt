@@ -12,7 +12,7 @@ import java.io.File
 /**
  * Save-sync folder: battery saves (.srm) are mirrored to a folder the user picks, e.g. one that
  * Syncthing, FolderSync or a cloud-drive app keeps in step with a PC, Steam Deck or another
- * phone. The app itself never goes online: the other app does the syncing.
+ * phone. The app itself never uploads saves: the other app does the syncing.
  *
  *  * Starting a game: if the folder has a newer copy of its save, that copy is used.
  *  * Leaving a game (or switching apps): the save is copied to the folder.
