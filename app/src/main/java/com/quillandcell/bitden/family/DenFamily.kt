@@ -91,6 +91,15 @@ object DenFamily {
             extensions = setOf("nes", "fds", "unf", "unif"),
             listed = true,
         ),
+        DenApp(
+            packageName = "com.quillandcell.portableden",
+            name = "Portable Den",
+            badge = "Handheld",
+            tagline = "Plays your .iso, .cso and .chd handheld games",
+            color = 0xFF2F7FA8,
+            extensions = setOf("cso"), // .iso / .chd / .pbp are shared with disc systems: not counted
+            listed = true,
+        ),
     )
 
     /** The other Den apps to show in [self]. Debug builds also show unlisted ones, for testing. */
