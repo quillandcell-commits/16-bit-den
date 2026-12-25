@@ -1,5 +1,6 @@
 package com.quillandcell.bitden.ui
 
+import com.quillandcell.bitden.ui.emulator.GameSettingsSheet
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,6 +53,8 @@ fun DenApp(app: DenApplication) {
     val patchVersion by libraryVm.patchVersion.collectAsStateWithLifecycle()
     val syncFolder by libraryVm.syncFolder.collectAsStateWithLifecycle()
     val familyFinds by libraryVm.familyFinds.collectAsStateWithLifecycle()
+    val gameSettingsView by denVm.gameSettings.collectAsStateWithLifecycle()
+    val ownSettingsCounts by denVm.gameSettingsCounts.collectAsStateWithLifecycle()
     val familyApps = remember { DenFamily.siblingsOf(ThisDen.PACKAGE, showUnlisted = BuildConfig.DEBUG) }
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     var cameFrom by rememberSaveable { mutableStateOf(Screen.HOME) }
@@ -144,6 +147,8 @@ fun DenApp(app: DenApplication) {
                     onSort = libraryVm::setSort,
                     onView = libraryVm::setView,
                     onSetCover = { game, uri -> libraryVm.setCover(game, uri) },
+                    onGameSettings = { denVm.openGameSettings(it.id, it.displayTitle) },
+                    ownSettings = ownSettingsCounts,
                     onCoverSettings = libraryVm::openCoverSettings,
                     onBootTestPattern = denVm::bootTestPattern,
                     onLicenses = { open(Screen.LICENSES) },
@@ -197,6 +202,18 @@ fun DenApp(app: DenApplication) {
             onClearCache = { libraryVm.clearCoverCache() },
             onDismiss = libraryVm::closeCoverSettings,
         )
+    }
+
+    // "Game settings" for one game, from the library or the in-game Quick Menu (the game stays paused).
+    gameSettingsView?.let { view ->
+        GameSettingsSheet(view, onSet = denVm::setGameSetting, onClearAll = denVm::clearGameSettings, onClose = denVm::closeGameSettings)
+    }
+
+    // One-time "Rate 16-Bit Den?" card: home or library only, never during play or over a prompt.
+    if (!inGame && (screen == Screen.HOME || screen == Screen.LIBRARY) && !welcomeOpen && !coverPrompt &&
+        gameSettingsView == null && !proSheetOpen
+    ) {
+        com.quillandcell.bitden.review.ReviewPromptDialog()
     }
 
     // Drawn last so it sits above the library or the game (which stays paused while it's open).

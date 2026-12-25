@@ -139,4 +139,8 @@ interface GameSettingsDao {
 
     @Query("DELETE FROM game_settings WHERE game_id = :gameId")
     suspend fun delete(gameId: Long)
+
+    /** Every game's own settings (for the "N settings just for this game" notes). */
+    @Query("SELECT * FROM game_settings")
+    fun observeAll(): Flow<List<GameSettingsEntity>>
 }

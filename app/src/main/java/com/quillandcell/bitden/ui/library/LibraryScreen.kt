@@ -1,5 +1,6 @@
 package com.quillandcell.bitden.ui.library
 
+import com.quillandcell.bitden.ui.emulator.ownSettingsNote
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -97,6 +98,9 @@ class LibraryActions(
     val onView: (LibraryView) -> Unit,
     /** "Set cover…": the player's own photo or image file. */
     val onSetCover: (GameEntity, Uri) -> Unit,
+    /** "Game settings…" for one game, and how many settings of its own each game has. */
+    val onGameSettings: (GameEntity) -> Unit = {},
+    val ownSettings: Map<Long, Int> = emptyMap(),
     /** Library ⋮ → Cover art (download switch, Refresh covers, Clear cover cache). */
     val onCoverSettings: () -> Unit,
     val onBootTestPattern: () -> Unit,
@@ -163,6 +167,8 @@ fun LibraryScreen(
             coverPicker.launchSafely(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly), context, "the photo picker")
         },
         onResetCover = actions.onClearCover,
+        onGameSettings = actions.onGameSettings,
+        ownSettings = actions.ownSettings,
     )
     var syncDialog by remember { mutableStateOf(false) }
     if (syncDialog) {
@@ -320,6 +326,8 @@ fun LibraryScreen(
             onStartFresh = { detailsId = null; actions.onStartFresh(details) },
             onToggleFavorite = { actions.onToggleFavorite(details) },
             onSetCover = { menu.onSetCover(details) },
+            onGameSettings = { detailsId = null; actions.onGameSettings(details) },
+            ownSettingsCount = actions.ownSettings[details.id] ?: 0,
         )
     } else if (detailsId != null) {
         LaunchedEffect(detailsId) { detailsId = null } // game disappeared (rescan)
@@ -415,6 +423,8 @@ private fun GameDetailsSheet(
     onStartFresh: () -> Unit,
     onToggleFavorite: () -> Unit,
     onSetCover: () -> Unit,
+    onGameSettings: () -> Unit,
+    ownSettingsCount: Int,
 ) {
     val context = LocalContext.current
     val hasAutoSave by produceState(false, game.id) { value = actions.hasAutoSave(game) }
@@ -452,6 +462,12 @@ private fun GameDetailsSheet(
                 OutlinedButton(onClick = onSetCover) { Text("Set cover…") }
                 if (game.coverPath != null) {
                     TextButton(onClick = { actions.onClearCover(game) }) { Text("Reset cover") }
+                }
+            }
+            Column {
+                OutlinedButton(onClick = onGameSettings) { Text("Game settings…") }
+                ownSettingsNote(ownSettingsCount)?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
             if (game.sramSizeBytes > 0 && actions.canExportSaves) {

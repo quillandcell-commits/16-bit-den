@@ -12,9 +12,11 @@ import com.quillandcell.bitden.saves.SaveSync
 import com.quillandcell.bitden.saves.SaveStateStore
 import com.quillandcell.bitden.rom.ImportedRom
 import com.quillandcell.bitden.rom.SnesHeader
+import com.quillandcell.bitden.review.ReviewPrompt
 import com.quillandcell.bitden.settings.AppPreferences
 import com.quillandcell.bitden.settings.DisplaySettings
 import com.quillandcell.bitden.settings.Entitlements
+import com.quillandcell.bitden.settings.GameKey
 import com.quillandcell.bitden.settings.GameSettings
 import com.quillandcell.bitden.settings.ProFeature
 import com.quillandcell.bitden.settings.SettingsRepository
@@ -52,8 +54,8 @@ sealed interface EmulatorState {
         val gameId: Long?,
         /** Battery save / save-state name; null for the built-in test pattern (no saves). */
         val saveName: String?,
+        /** This game's settings: its own value where it has one, the global one otherwise. */
         val settings: GameSettings,
-        val prefs: AppPreferences,
         val pauseReasons: Set<PauseReason> = emptySet(),
         /** 1 = normal, 2 or 4 = fast-forward. */
         val speed: Int = 1,
@@ -71,6 +73,7 @@ sealed interface EmulatorState {
     ) : EmulatorState {
         val paused get() = pauseReasons.isNotEmpty()
         val display get() = settings.display
+        val prefs: AppPreferences get() = settings.prefs
     }
     data class Failed(val message: String) : EmulatorState
 }
@@ -121,6 +124,8 @@ class EmulatorSession(
     private var currentSaveName: String? = null
     private var runningSinceNanos = 0L   // 0 = not counting (paused / no game)
     private var playedNanos = 0L
+    /** Seconds played in the current game session (for the one-time review prompt). */
+    private var sessionSeconds = 0L
 
     private val touchMask = AtomicInteger(0)
     /** Controller buttons per player: [0] = player 1 ... [4] = player 5 (multitap). */
@@ -180,7 +185,7 @@ class EmulatorSession(
             coreReady = true
         }
         val settings = settingsRepo.forGame(gameId)
-        val prefs = settingsRepo.global.app
+        val prefs = settings.prefs
         // A newer copy of the battery save in the sync folder (from a PC, say) wins.
         if (saveName != null && saveSync?.pull(saveName) == true) _messages.tryEmit("Using the newer save from your sync folder")
         val ports = saveName?.let { settingsRepo.global.portDevices(it) } ?: PortDevices.DEFAULT
@@ -194,6 +199,7 @@ class EmulatorSession(
         gameLoaded = true
         currentGameId = gameId
         playedNanos = 0
+        sessionSeconds = 0
         clearInput()
         applyDisplay(settings.display)
         NativeBridge.nativeSetRewindConfig(REWIND_BUDGET_MB, REWIND_SNAPSHOT_INTERVAL)
@@ -222,7 +228,7 @@ class EmulatorSession(
             if (!appVisible) add(PauseReason.BACKGROUND) // Home pressed while the game was loading
         }
         _state.value = EmulatorState.Running(
-            title = title, header = rom.header, gameId = gameId, saveName = saveName, settings = settings, prefs = prefs,
+            title = title, header = rom.header, gameId = gameId, saveName = saveName, settings = settings,
             resumedFromAutoSave = resumed,
             canUseUnlimitedStates = entitlements.has(ProFeature.UNLIMITED_SAVE_STATES),
             canUseCheats = entitlements.has(ProFeature.CHEATS),
@@ -254,6 +260,9 @@ class EmulatorSession(
         gameLoaded = false
         stopCounting()
         reportPlayTime()
+        // A real game (not the test pattern) played for 5+ minutes counts toward the review prompt.
+        if (currentGameId != null) ReviewPrompt.recordSession(appContext, sessionSeconds)
+        sessionSeconds = 0
         currentGameId = null
         currentSaveName = null
         clearInput()
@@ -410,52 +419,63 @@ class EmulatorSession(
 
     // ------------------------------------------------------------------ settings ----------
 
-    /** Changes picture/emulation settings, for this game if it has its own, else globally. */
+    /** Changes picture/emulation settings: this game's own value where it has one, else the global one. */
     suspend fun updateDisplay(change: (DisplaySettings) -> DisplaySettings) = withContext(nativeLane) {
         val r = running ?: return@withContext
         var display = change(r.display)
         if (!entitlements.has(ProFeature.SHADER_PACK) && display.shader in PRO_SHADERS) {
             display = display.copy(shader = ShaderMode.SHARP_BILINEAR)
         }
-        val settings = r.settings.copy(display = display)
-        if (display.cropOverscan != r.display.cropOverscan || display.runAhead != r.display.runAhead) {
-            applyCoreOptions(display)
-        }
-        applyDisplay(display)
-        settingsRepo.save(r.gameId, settings)
-        _state.update { if (it is EmulatorState.Running) it.copy(settings = settings) else it }
+        applySettingsLocked(r, settingsRepo.save(r.gameId, r.settings.copy(display = display)))
     }
 
-    suspend fun updateLayouts(layouts: LayoutPair) = withContext(nativeLane) {
+    /**
+     * New touch layouts from the layout editor. [thisGameOnly] true gives the game its own layout;
+     * otherwise the game's own layout is updated if it has one, else the global one.
+     */
+    suspend fun updateLayouts(layouts: LayoutPair, thisGameOnly: Boolean = false) = withContext(nativeLane) {
         val r = running ?: return@withContext
-        val settings = r.settings.copy(layouts = layouts)
-        settingsRepo.save(r.gameId, settings)
-        _state.update { if (it is EmulatorState.Running) it.copy(settings = settings) else it }
+        val gameId = r.gameId
+        val settings = if (thisGameOnly && gameId != null) settingsRepo.setOwn(gameId, GameKey.TOUCH_LAYOUT, layouts)
+        else settingsRepo.save(gameId, r.settings.copy(layouts = layouts))
+        applySettingsLocked(r, settings)
     }
 
-    /** "Custom settings for this game": on = copy current values to the game; off = follow global. */
-    suspend fun setPerGameSettings(enabled: Boolean) = withContext(nativeLane) {
+    /** "Game settings" changed something for [gameId]: if it's the one running, apply it straight away. */
+    suspend fun reloadGameSettings(gameId: Long) = withContext(nativeLane) {
         val r = running ?: return@withContext
-        val gameId = r.gameId ?: return@withContext
-        val settings = settingsRepo.setPerGame(gameId, enabled, r.settings)
-        if (settings.display.cropOverscan != r.display.cropOverscan || settings.display.runAhead != r.display.runAhead) {
-            applyCoreOptions(settings.display)
-        }
-        applyDisplay(settings.display)
-        _state.update { if (it is EmulatorState.Running) it.copy(settings = settings) else it }
+        if (r.gameId != gameId) return@withContext
+        applySettingsLocked(r, settingsRepo.forGame(r.gameId))
     }
 
-    /** Global app preferences (rewind on/off, fast-forward speed, haptics ...). */
+    /** App preferences (rewind, fast-forward speed, haptics ...): this game's own value where it has one. */
     suspend fun updatePrefs(change: (AppPreferences) -> AppPreferences) = withContext(nativeLane) {
-        val prefs = change(settingsRepo.global.app)
-        settingsRepo.global.app = prefs
+        val r = running
+        if (r == null) {
+            settingsRepo.global.app = change(settingsRepo.global.app)
+            return@withContext
+        }
+        applySettingsLocked(r, settingsRepo.save(r.gameId, r.settings.copy(prefs = change(r.prefs))))
+    }
+
+    /** Puts [settings] into effect for the running game [r] (only what changed). */
+    private fun applySettingsLocked(r: EmulatorState.Running, settings: GameSettings) {
+        val old = r.settings
+        val d = settings.display
+        if (d.cropOverscan != old.display.cropOverscan || d.runAhead != old.display.runAhead) applyCoreOptions(d)
+        applyDisplay(d)
+        val prefs = settings.prefs
         if (gameLoaded) {
             NativeBridge.nativeSetRewindEnabled(prefs.rewindEnabled && entitlements.has(ProFeature.REWIND))
             NativeBridge.nativeSetTurbo(prefs.turboButtons)
+            if (r.speed > 1 && prefs.fastForwardSpeed != old.prefs.fastForwardSpeed) NativeBridge.nativeSetSpeed(prefs.fastForwardSpeed)
         }
         applyPicture(prefs)
         applyAudio(prefs)
-        _state.update { if (it is EmulatorState.Running) it.copy(prefs = prefs) else it }
+        _state.update {
+            if (it !is EmulatorState.Running) it
+            else it.copy(settings = settings, speed = if (it.speed > 1) prefs.fastForwardSpeed else it.speed)
+        }
     }
 
     // The screen tells us which way the phone is held; each orientation has its own placement.
@@ -463,7 +483,7 @@ class EmulatorSession(
 
     fun setPictureOrientation(landscape: Boolean) {
         this.landscape = landscape
-        applyPicture(settingsRepo.global.app)
+        applyPicture(running?.prefs ?: settingsRepo.global.app)
     }
 
     private fun applyPicture(prefs: AppPreferences) {
@@ -639,6 +659,7 @@ class EmulatorSession(
         val seconds = playedNanos / 1_000_000_000L
         if (seconds > 0) {
             playedNanos -= seconds * 1_000_000_000L
+            sessionSeconds += seconds
             runCatching { onPlayTime(id, seconds) }
         }
     }

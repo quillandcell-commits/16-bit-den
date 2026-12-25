@@ -8,10 +8,12 @@ import com.quillandcell.bitden.emu.AspectMode
 import com.quillandcell.bitden.emu.ShaderMode
 import com.quillandcell.bitden.input.LayoutPair
 import com.quillandcell.bitden.input.PortDevices
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /**
- * Picture / emulation settings that can be set globally or per game.
- * Per-game values live in the game_settings table; global ones in SharedPreferences.
+ * Picture / emulation settings. Global values live in SharedPreferences; a game's own values
+ * (see [GameKey]) in the game_settings table.
  */
 data class DisplaySettings(
     val aspect: AspectMode = AspectMode.PIXEL_PERFECT_8_7,
@@ -23,7 +25,7 @@ data class DisplaySettings(
     val runAhead: Boolean = false,
 )
 
-/** Global-only preferences (not per game). */
+/** App preferences. A few of them a game can have its own value for (see [GameKey]). */
 data class AppPreferences(
     val rewindEnabled: Boolean = true,
     /** Speed used by the fast-forward button / R2: 2 or 4. */
@@ -54,13 +56,20 @@ data class AppPreferences(
         if (landscape) copy(pictureLandscape = p) else copy(picturePortrait = p)
 }
 
-/** Everything the emulator screen needs for one game, already resolved. */
+/**
+ * Everything the emulator screen needs for one game, already resolved: the game's own value for
+ * each setting in [own] (see [GameKey]), the global value for everything else.
+ */
 data class GameSettings(
     val display: DisplaySettings,
     val layouts: LayoutPair,
-    /** True if this game has its own settings (otherwise it follows the global defaults). */
-    val perGame: Boolean,
-)
+    val prefs: AppPreferences,
+    /** The settings this game has its own value for. */
+    val own: Set<GameKey> = emptySet(),
+) {
+    /** True if this game has any setting of its own. */
+    val perGame: Boolean get() = own.isNotEmpty()
+}
 
 /** SharedPreferences-backed global settings. */
 class GlobalSettings(context: Context) {
@@ -174,54 +183,43 @@ class GlobalSettings(context: Context) {
         name?.let { n -> enumValues<T>().firstOrNull { it.name == n } } ?: default
 }
 
-/** Resolves and stores settings: per-game override when present, otherwise global. */
+/** Resolves and stores settings: a game's own value when it has one, otherwise the global one. */
 class SettingsRepository(val global: GlobalSettings, private val gameSettings: GameSettingsDao) {
 
-    suspend fun forGame(gameId: Long?): GameSettings {
-        val global = global.display
+    /** The global settings (what "Same as all games" means). */
+    fun globals(): GameSettings = GameSettings(global.display, global.layouts, global.app)
+
+    suspend fun forGame(gameId: Long?): GameSettings =
+        PerGame.resolve(globals(), gameId?.let { gameSettings.get(it) })
+
+    /**
+     * Saves a change made while playing: each setting the game has its own value for updates that
+     * value; everything else changes the global settings. Returns the game's resolved settings.
+     */
+    suspend fun save(gameId: Long?, changed: GameSettings): GameSettings {
         val row = gameId?.let { gameSettings.get(it) }
-        if (row == null) return GameSettings(global, this.global.layouts, perGame = false)
-        return GameSettings(
-            display = DisplaySettings(
-                aspect = row.aspectMode?.let { n -> AspectMode.entries.firstOrNull { it.name == n } } ?: global.aspect,
-                integerScale = row.integerScale ?: global.integerScale,
-                shader = row.shader?.let { n -> ShaderMode.entries.firstOrNull { it.name == n } } ?: global.shader,
-                cropOverscan = row.cropOverscan ?: global.cropOverscan,
-                runAhead = row.runAhead ?: global.runAhead,
-            ),
-            layouts = row.controllerLayout?.let { LayoutPair.decode(it) } ?: this.global.layouts,
-            perGame = true,
-        )
+        val (newGlobal, newRow) = PerGame.split(globals(), row, changed)
+        global.display = newGlobal.display
+        global.layouts = newGlobal.layouts
+        global.app = newGlobal.prefs
+        if (newRow != null) gameSettings.upsert(newRow)
+        return PerGame.resolve(globals(), newRow)
     }
 
-    /** Saves to the game's own settings if it has them, otherwise to the global defaults. */
-    suspend fun save(gameId: Long?, settings: GameSettings) {
-        if (gameId != null && settings.perGame) {
-            gameSettings.upsert(settings.toEntity(gameId))
-        } else {
-            global.display = settings.display
-            global.layouts = settings.layouts
-        }
+    /** Gives [gameId] its own [value] for [key], or (null) "Same as all games". */
+    suspend fun setOwn(gameId: Long, key: GameKey, value: Any?): GameSettings {
+        val row = PerGame.withOwn(gameSettings.get(gameId) ?: GameSettingsEntity(gameId = gameId), key, value)
+        if (PerGame.ownKeys(row).isEmpty()) gameSettings.delete(gameId) else gameSettings.upsert(row)
+        return PerGame.resolve(globals(), row)
     }
 
-    /** Turns "custom settings for this game" on (copying the current values) or off. */
-    suspend fun setPerGame(gameId: Long, enabled: Boolean, current: GameSettings): GameSettings =
-        if (enabled) {
-            val s = current.copy(perGame = true)
-            gameSettings.upsert(s.toEntity(gameId))
-            s
-        } else {
-            gameSettings.delete(gameId)
-            GameSettings(global.display, global.layouts, perGame = false)
-        }
+    /** "Use all-games settings": forgets every setting of this game's own. */
+    suspend fun clearOwn(gameId: Long): GameSettings {
+        gameSettings.delete(gameId)
+        return globals()
+    }
 
-    private fun GameSettings.toEntity(gameId: Long) = GameSettingsEntity(
-        gameId = gameId,
-        aspectMode = display.aspect.name,
-        integerScale = display.integerScale,
-        shader = display.shader.name,
-        controllerLayout = layouts.encode(),
-        cropOverscan = display.cropOverscan,
-        runAhead = display.runAhead,
-    )
+    /** How many settings of their own each game has (games with none are left out). */
+    fun ownCounts(): Flow<Map<Long, Int>> =
+        gameSettings.observeAll().map { rows -> rows.associate { it.gameId to PerGame.ownKeys(it).size }.filterValues { it > 0 } }
 }

@@ -1,0 +1,57 @@
+<en-US>
+New: Game settings. Give any game its own picture filter, aspect ratio, picture size, fast-forward speed, auto-resume, run-ahead, touch control style and touch layout. Long-press a game and tap "Game settings…", or open it from the in-game menu. Anything you don't change stays "Same as all games", and one tap goes back to your all-games settings.
+</en-US>
+<es-419>
+Novedad: ajustes por juego. Dale a cada juego su propio filtro de imagen, relación de aspecto, tamaño de imagen, velocidad de avance rápido, reanudación automática, run-ahead, estilo y diseño de los controles táctiles. Mantén presionado un juego y toca "Game settings…", o ábrelo desde el menú del juego. Lo que no cambies sigue "Same as all games".
+</es-419>
+<es-US>
+Novedad: ajustes por juego. Dale a cada juego su propio filtro de imagen, relación de aspecto, tamaño de imagen, velocidad de avance rápido, reanudación automática, run-ahead, estilo y diseño de los controles táctiles. Mantén presionado un juego y toca "Game settings…", o ábrelo desde el menú del juego. Lo que no cambies sigue "Same as all games".
+</es-US>
+<es-ES>
+Novedad: ajustes por juego. Dale a cada juego su propio filtro de imagen, relación de aspecto, tamaño de imagen, velocidad de avance rápido, reanudación automática, run-ahead, estilo y diseño de los controles táctiles. Mantén pulsado un juego y toca "Game settings…", o ábrelo desde el menú del juego. Lo que no cambies sigue "Same as all games".
+</es-ES>
+<pt-BR>
+Novidade: configurações por jogo. Dê a cada jogo seu próprio filtro de imagem, proporção, tamanho da imagem, velocidade de avanço rápido, retomada automática, run-ahead, estilo e layout dos controles de toque. Toque e segure um jogo e escolha "Game settings…", ou abra pelo menu do jogo. O que você não mudar continua "Same as all games".
+</pt-BR>
+<fr-FR>
+Nouveau : réglages par jeu. Donnez à chaque jeu son propre filtre d'image, format, taille d'image, vitesse d'avance rapide, reprise automatique, run-ahead, style et disposition des commandes tactiles. Appui long sur un jeu puis « Game settings… », ou depuis le menu en jeu. Ce que vous ne changez pas reste « Same as all games ».
+</fr-FR>
+<de-DE>
+Neu: Einstellungen pro Spiel. Gib jedem Spiel eigenen Bildfilter, Seitenverhältnis, Bildgröße, Vorspultempo, automatisches Fortsetzen, Run-Ahead sowie Stil und Anordnung der Touch-Steuerung. Lange auf ein Spiel tippen und „Game settings…" wählen oder im Spielmenü öffnen. Was du nicht änderst, bleibt „Same as all games".
+</de-DE>
+<it-IT>
+Novità: impostazioni per gioco. Dai a ogni gioco filtro immagine, proporzioni, dimensione immagine, velocità di avanzamento rapido, ripresa automatica, run-ahead, stile e disposizione dei comandi touch tutti suoi. Tieni premuto un gioco e tocca "Game settings…", oppure aprile dal menu di gioco. Ciò che non cambi resta "Same as all games".
+</it-IT>
+<ja-JP>
+新機能:ゲームごとの設定。画像フィルター、アスペクト比、画像サイズ、早送り速度、自動レジューム、ランアヘッド、タッチ操作のスタイルと配置をゲームごとに設定できます。ゲームを長押しして「Game settings…」をタップするか、ゲーム中のメニューから開きます。変更しない項目は「Same as all games」のままです。
+</ja-JP>
+<ko-KR>
+새 기능: 게임별 설정. 게임마다 화면 필터, 화면 비율, 화면 크기, 빨리 감기 속도, 자동 이어하기, 런어헤드, 터치 컨트롤 스타일과 배치를 따로 정할 수 있습니다. 게임을 길게 눌러 "Game settings…"를 누르거나 게임 중 메뉴에서 여세요. 바꾸지 않은 항목은 "Same as all games"로 유지됩니다.
+</ko-KR>
+<id>
+Baru: pengaturan per game. Beri setiap game filter gambar, rasio aspek, ukuran gambar, kecepatan maju cepat, lanjut otomatis, run-ahead, gaya dan tata letak kontrol sentuh sendiri. Tekan lama sebuah game lalu ketuk "Game settings…", atau buka dari menu dalam game. Yang tidak Anda ubah tetap "Same as all games".
+</id>
+<tr-TR>
+Yeni: oyuna özel ayarlar. Her oyuna kendi görüntü filtresini, en-boy oranını, görüntü boyutunu, hızlı ileri sarma hızını, otomatik devam etmeyi, run-ahead'i, dokunmatik kontrol stilini ve düzenini verin. Bir oyuna uzun basıp "Game settings…" seçeneğine dokunun veya oyun içi menüden açın. Değiştirmedikleriniz "Same as all games" kalır.
+</tr-TR>
+<pl-PL>
+Nowość: ustawienia dla każdej gry. Nadaj każdej grze własny filtr obrazu, proporcje, rozmiar obrazu, szybkość przewijania, automatyczne wznawianie, run-ahead oraz styl i układ sterowania dotykowego. Przytrzymaj grę i dotknij „Game settings…" albo otwórz je z menu w grze. To, czego nie zmienisz, zostaje „Same as all games".
+</pl-PL>
+<zh-TW>
+新功能：遊戲專屬設定。可為每款遊戲單獨設定畫面濾鏡、畫面比例、畫面大小、快轉速度、自動接續、run-ahead、觸控按鍵樣式與配置。長按遊戲並點選「Game settings…」，或從遊戲內選單開啟。沒有更改的項目維持「Same as all games」。
+</zh-TW>
+<vi>
+Mới: cài đặt riêng cho từng game. Đặt bộ lọc hình, tỉ lệ khung hình, kích thước hình, tốc độ tua nhanh, tự động tiếp tục, run-ahead, kiểu và bố cục nút cảm ứng cho từng game. Nhấn giữ một game rồi chạm "Game settings…", hoặc mở từ menu trong game. Những mục bạn không đổi vẫn là "Same as all games".
+</vi>
+<th>
+ใหม่: ตั้งค่าแยกรายเกม กำหนดฟิลเตอร์ภาพ อัตราส่วนภาพ ขนาดภาพ ความเร็วเร่งเกม เล่นต่ออัตโนมัติ run-ahead สไตล์และตำแหน่งปุ่มสัมผัสให้แต่ละเกมได้ กดค้างที่เกมแล้วแตะ "Game settings…" หรือเปิดจากเมนูในเกม สิ่งที่ไม่ได้เปลี่ยนจะยังเป็น "Same as all games"
+</th>
+<nl-NL>
+Nieuw: instellingen per game. Geef elke game een eigen beeldfilter, beeldverhouding, beeldgrootte, vooruitspoelsnelheid, automatisch hervatten, run-ahead, stijl en indeling van de touchknoppen. Houd een game ingedrukt en tik op "Game settings…", of open het vanuit het menu in de game. Wat je niet wijzigt, blijft "Same as all games".
+</nl-NL>
+<hi-IN>
+नया: हर गेम की अपनी सेटिंग। हर गेम के लिए अलग पिक्चर फ़िल्टर, आस्पेक्ट रेशियो, पिक्चर साइज़, फ़ास्ट-फ़ॉरवर्ड स्पीड, ऑटो-रिज़्यूम, run-ahead, टच बटन की शैली और लेआउट चुनें। किसी गेम को दबाए रखें और "Game settings…" पर टैप करें, या गेम के अंदर मेनू से खोलें। जो आप नहीं बदलते, वह "Same as all games" रहता है।
+</hi-IN>
+<ar>
+جديد: إعدادات لكل لعبة. اختر لكل لعبة مرشّح الصورة ونسبة العرض وحجم الصورة وسرعة التقديم السريع والاستئناف التلقائي وrun-ahead ونمط أزرار اللمس وترتيبها. اضغط مطولًا على لعبة ثم اختر "Game settings…"، أو افتحها من قائمة اللعبة. ما لا تغيّره يبقى "Same as all games".
+</ar>

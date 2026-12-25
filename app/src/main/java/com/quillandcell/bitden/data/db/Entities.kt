@@ -136,4 +136,14 @@ data class GameSettingsEntity(
     @ColumnInfo(name = "crop_overscan") val cropOverscan: Boolean? = null,
     /** 1 frame of run-ahead (lower input lag, ~2x CPU). */
     @ColumnInfo(name = "run_ahead") val runAhead: Boolean? = null,
+    // Added in schema v3 ("Game settings": one setting at a time):
+    /** Fast-forward speed, 2 or 4. */
+    @ColumnInfo(name = "ff_speed") val fastForwardSpeed: Int? = null,
+    /** Start from the auto-save instead of power-on. */
+    @ColumnInfo(name = "auto_resume") val autoResume: Boolean? = null,
+    /** Touch control style (TouchTheme name). */
+    @ColumnInfo(name = "touch_theme") val touchTheme: String? = null,
+    /** Picture size and position when held upright / sideways (PicturePlacement.encode()). */
+    @ColumnInfo(name = "picture_portrait") val picturePortrait: String? = null,
+    @ColumnInfo(name = "picture_landscape") val pictureLandscape: String? = null,
 )

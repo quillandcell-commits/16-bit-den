@@ -23,6 +23,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.quillandcell.bitden.settings.GameKey
+import com.quillandcell.bitden.input.LayoutPair
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -69,6 +75,10 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
     var cheatsOpen by remember { mutableStateOf(false) }
     var isLandscape by remember { mutableStateOf(true) }
     val proOpen by vm.proSheetOpen.collectAsStateWithLifecycle()
+    // "Game settings" (drawn by DenApp): the game stays paused while it's open.
+    val gameSettingsView by vm.gameSettings.collectAsStateWithLifecycle()
+    // A new touch layout waiting for "This game only" / "All games".
+    var pendingLayout by remember { mutableStateOf<LayoutPair?>(null) }
     val aim = remember { TouchAim(vm) }
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) { vm.sessionMessages.collect { snackbar.showSnackbar(it, duration = SnackbarDuration.Short) } }
@@ -76,11 +86,15 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
     ImmersiveMode()
 
     // The game pauses while any menu/editor is open.
-    val overlayOpen = menuOpen || editingLayout || controllerSetup || saveStatesOpen || cheatsOpen || proOpen
+    val overlayOpen = menuOpen || editingLayout || controllerSetup || saveStatesOpen || cheatsOpen || proOpen ||
+        gameSettingsView != null
+    // The Quick Menu stays up until Game settings has opened, so play doesn't resume in between.
+    LaunchedEffect(gameSettingsView != null) { if (gameSettingsView != null) menuOpen = false }
     LaunchedEffect(overlayOpen) { vm.setMenuOpen(overlayOpen) }
     LaunchedEffect(Unit) { vm.quickMenuRequests.collect { menuOpen = true } }
     BackHandler {
         when {
+            gameSettingsView != null -> vm.closeGameSettings()
             editingLayout -> editingLayout = false
             controllerSetup -> controllerSetup = false
             saveStatesOpen -> saveStatesOpen = false
@@ -166,8 +180,13 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
                     initial = layout,
                     landscape = landscape,
                     onSave = { edited ->
-                        vm.updateLayouts(running.settings.layouts.with(landscape, edited))
-                        editingLayout = false
+                        val layouts = running.settings.layouts.with(landscape, edited)
+                        if (running.gameId != null && GameKey.TOUCH_LAYOUT !in running.settings.own) {
+                            pendingLayout = layouts // ask: this game only, or all games?
+                        } else {
+                            vm.updateLayouts(layouts) // updates the game's own layout if it has one
+                            editingLayout = false
+                        }
                     },
                     onCancel = { editingLayout = false },
                     theme = TouchTheme.of(running.prefs.touchTheme),
@@ -199,9 +218,19 @@ fun EmulatorScreen(state: EmulatorState, vm: DenViewModel) {
                 onSaveStates = { menuOpen = false; saveStatesOpen = true },
                 onCheats = { menuOpen = false; cheatsOpen = true },
                 onUseFrameAsCover = { vm.useCurrentFrameAsCover() },
+                onGameSettings = { running.gameId?.let { vm.openGameSettings(it, running.title) } },
                 onUpgrade = { menuOpen = false; vm.openPro() },
             ),
             landscape = isLandscape,
+        )
+    }
+    pendingLayout?.let { layouts ->
+        ScopeDialog(
+            title = "Use this layout for…",
+            gameTitle = running?.title ?: "",
+            onThisGame = { vm.updateLayouts(layouts, thisGameOnly = true); pendingLayout = null; editingLayout = false },
+            onAllGames = { vm.updateLayouts(layouts); pendingLayout = null; editingLayout = false },
+            onDismiss = { pendingLayout = null }, // back to the editor
         )
     }
     if (controllerSetup) {
@@ -285,4 +314,27 @@ private fun ResumeNotice(vm: DenViewModel, modifier: Modifier) {
             TextButton(onClick = { vm.dismissResumeNotice() }) { Text("OK") }
         }
     }
+}
+
+/** "This game only" or "All games" for an in-game change to a setting the game has no own value for. */
+@Composable
+private fun ScopeDialog(title: String, gameTitle: String, onThisGame: () -> Unit, onAllGames: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column {
+                Column(Modifier.fillMaxWidth().clickable(onClick = onThisGame).padding(vertical = 10.dp)) {
+                    Text("This game only", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(gameTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Column(Modifier.fillMaxWidth().clickable(onClick = onAllGames).padding(vertical = 10.dp)) {
+                    Text("All games", style = MaterialTheme.typography.bodyLarge)
+                    Text("Every game without its own layout", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
 }

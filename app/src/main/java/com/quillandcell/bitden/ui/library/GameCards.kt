@@ -1,5 +1,6 @@
 package com.quillandcell.bitden.ui.library
 
+import com.quillandcell.bitden.ui.emulator.ownSettingsNote
 import android.text.format.DateUtils
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -182,6 +183,10 @@ class GameMenuActions(
     val onSetCover: (GameEntity) -> Unit,
     /** "Reset cover": back to the automatic cover. */
     val onResetCover: (GameEntity) -> Unit,
+    /** "Game settings…": this game's own picture, play and control choices. */
+    val onGameSettings: (GameEntity) -> Unit = {},
+    /** How many settings of its own each game has. */
+    val ownSettings: Map<Long, Int> = emptyMap(),
 )
 
 @Composable
@@ -194,6 +199,18 @@ private fun GameLongPressMenu(game: GameEntity, expanded: Boolean, onDismiss: ()
         if (game.coverPath != null) {
             DropdownMenuItem(text = { Text("Reset cover") }, onClick = { onDismiss(); menu.onResetCover(game) })
         }
+        val note = ownSettingsNote(menu.ownSettings[game.id] ?: 0)
+        DropdownMenuItem(
+            text = {
+                Column {
+                    Text("Game settings…")
+                    if (note != null) {
+                        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            },
+            onClick = { onDismiss(); menu.onGameSettings(game) },
+        )
         HorizontalDivider()
         DropdownMenuItem(text = { Text("Details…") }, onClick = { onDismiss(); menu.onDetails(game) })
     }

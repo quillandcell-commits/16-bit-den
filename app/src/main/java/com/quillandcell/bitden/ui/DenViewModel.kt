@@ -21,6 +21,11 @@ import com.quillandcell.bitden.input.PortDevices
 import com.quillandcell.bitden.input.TouchState
 import com.quillandcell.bitden.settings.AppPreferences
 import com.quillandcell.bitden.settings.DisplaySettings
+import com.quillandcell.bitden.settings.GameKey
+import com.quillandcell.bitden.settings.GameSettings
+import com.quillandcell.bitden.settings.ProFeature
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -192,9 +197,44 @@ class DenViewModel(private val app: DenApplication) : ViewModel() {
 
     fun updateDisplay(change: (DisplaySettings) -> DisplaySettings) = viewModelScope.launch { session.updateDisplay(change) }
 
-    fun updateLayouts(layouts: LayoutPair) = viewModelScope.launch { session.updateLayouts(layouts) }
+    /** [thisGameOnly]: the player picked "This game only" for a new layout. */
+    fun updateLayouts(layouts: LayoutPair, thisGameOnly: Boolean = false) =
+        viewModelScope.launch { session.updateLayouts(layouts, thisGameOnly) }
 
-    fun setPerGameSettings(enabled: Boolean) = viewModelScope.launch { session.setPerGameSettings(enabled) }
+    // ------------------------------------------------------------------ Game settings -----
+
+    private val _gameSettings = MutableStateFlow<GameSettingsView?>(null)
+    /** The open "Game settings" sheet, or null. */
+    val gameSettings: StateFlow<GameSettingsView?> = _gameSettings.asStateFlow()
+
+    /** How many settings of its own each game has ("N settings just for this game"). */
+    val gameSettingsCounts: StateFlow<Map<Long, Int>> =
+        app.settings.ownCounts().stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    fun openGameSettings(gameId: Long, title: String) = viewModelScope.launch {
+        _gameSettings.value = GameSettingsView(
+            gameId, title, app.settings.forGame(gameId), app.settings.globals(),
+            canUseShaderPack = app.entitlements.has(ProFeature.SHADER_PACK),
+        )
+    }
+
+    /** Gives the open game its own [value] for [key], or (null) "Same as all games". */
+    fun setGameSetting(key: GameKey, value: Any?) = viewModelScope.launch {
+        val v = _gameSettings.value ?: return@launch
+        val settings = app.settings.setOwn(v.gameId, key, value)
+        _gameSettings.value = v.copy(settings = settings, global = app.settings.globals())
+        session.reloadGameSettings(v.gameId)
+    }
+
+    /** "Use all-games settings". */
+    fun clearGameSettings() = viewModelScope.launch {
+        val v = _gameSettings.value ?: return@launch
+        val settings = app.settings.clearOwn(v.gameId)
+        _gameSettings.value = v.copy(settings = settings, global = settings)
+        session.reloadGameSettings(v.gameId)
+    }
+
+    fun closeGameSettings() { _gameSettings.value = null }
 
     fun updatePrefs(change: (AppPreferences) -> AppPreferences) = viewModelScope.launch { session.updatePrefs(change) }
     fun setPictureOrientation(landscape: Boolean) = session.setPictureOrientation(landscape)
@@ -262,3 +302,12 @@ class DenViewModel(private val app: DenApplication) : ViewModel() {
         const val TEST_PATTERN_ASSET = "testrom/den_test_pattern.sfc"
     }
 }
+
+/** What the "Game settings" sheet shows: one game's resolved settings and the global ones. */
+data class GameSettingsView(
+    val gameId: Long,
+    val title: String,
+    val settings: GameSettings,
+    val global: GameSettings,
+    val canUseShaderPack: Boolean,
+)

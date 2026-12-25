@@ -49,6 +49,8 @@ class QuickMenuActions(
     val onSaveStates: () -> Unit,
     val onCheats: () -> Unit,
     val onUseFrameAsCover: () -> Unit,
+    /** "Game settings": this game's own picture, play and control choices. */
+    val onGameSettings: () -> Unit,
     /** A locked Pro feature was tapped: show what Pro includes. */
     val onUpgrade: () -> Unit,
 )
@@ -225,6 +227,16 @@ fun QuickMenu(
 
             // ------------------------------------------------------------ controls
             Section("Controls")
+            if (state.gameId != null) {
+                Column(Modifier.fillMaxWidth().clickable(onClick = actions.onGameSettings).padding(vertical = 4.dp)) {
+                    Text("Game settings", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        ownSettingsNote(state.settings.own.size) ?: "Picture, speed and controls just for this game",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (state.settings.perGame) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilledTonalButton(onClick = actions.onEditLayout) { Text("Edit touch layout") }
                 FilledTonalButton(onClick = actions.onControllerSetup) { Text("Controller buttons") }
@@ -307,13 +319,6 @@ fun QuickMenu(
                 "Cuts one frame of input lag. Uses about twice the battery and CPU.",
                 d.runAhead,
             ) { on -> vm.updateDisplay { it.copy(runAhead = on) } }
-            if (state.gameId != null) {
-                SettingSwitch(
-                    "Custom settings for this game",
-                    "Picture, emulation and touch layout above apply to ${state.title} only",
-                    state.settings.perGame,
-                ) { on -> vm.setPerGameSettings(on) }
-            }
         }
     }
 }
